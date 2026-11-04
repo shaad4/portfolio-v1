@@ -70,25 +70,14 @@ textarea:-webkit-autofill:focus {
   color: inherit;
 }
 
-/* Disable selection box / focus ring outlines on inputs and interactive elements */
+/* Keep pointer interactions quiet and keyboard focus visible. */
 input, textarea, select, button {
   -webkit-tap-highlight-color: transparent;
 }
 
-input:focus,
-textarea:focus,
-button:focus,
-input:focus-visible,
-textarea:focus-visible,
-button:focus-visible {
-  outline: none !important;
-  box-shadow: none !important;
-  ring: none !important;
-}
-
-/* Apple-style focus ring — only visible on keyboard navigation */
 :focus-visible {
-  outline: none;
+  outline: 2px solid var(--text-muted) !important;
+  outline-offset: 4px;
 }
 
 .dark :focus-visible {
@@ -186,4 +175,63 @@ a, button, [role="button"] {
   * {
     cursor: none !important;
   }
+}
+
+/* Use the original Inter typography, served locally. */
+.portfolio-font { font-family: 'Inter Variable', Inter, Arial, sans-serif; }
+
+/* Illustrated work cards. All new visual styling stays inside this section. */
+.work-section {
+  --accent: #29946a;
+  --visual-line: #a5aaa5;
+  --visual-surface: #fcfcfc;
+  --visual-side: #e6e9e5;
+  --visual-grid: #d5dcd3;
+  scroll-margin-top: 24px;
+}
+.dark .work-section {
+  --accent: #6fc99d;
+  --visual-line: #8b9489;
+  --visual-surface: #30342f;
+  --visual-side: #242824;
+  --visual-grid: #566350;
+}
+.work-section .eyebrow { font: 11px ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.work-section .project-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+.work-section .project-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--border-main); border-radius: 12px; background: var(--card-bg); transition: border-color .2s, box-shadow .2s; scroll-margin-top: 24px; }
+.work-section .project-card:hover, .work-section .project-card:focus-within { border-color: var(--border-hover); box-shadow: 0 8px 25px #00000006; }
+.work-section .project-art { position: relative; height: clamp(220px,24vw,330px); background: #f6f6f6; border-bottom: 1px solid var(--border-main); }
+.dark .work-section .project-art { background: #1d1f1d; }
+.work-section .project-index { position: absolute; top: 17px; left: 22px; z-index: 1; font-size: 9px; pointer-events: none; }
+.work-section .project-release { position: absolute; bottom: 16px; left: 22px; display: flex; align-items: center; gap: 7px; color: var(--text-muted); font: 10px ui-monospace,monospace; }
+.work-section .status-dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.work-section .project-body { display: flex; flex-direction: column; flex: 1; padding: 25px; }
+.work-section .project-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.work-section .project-heading h3 { flex: 1; font-size: 25px; line-height: 1.25; font-weight: 600; letter-spacing: -.04em; }
+.work-section .project-heading h3 a { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.work-section .project-heading svg { color: var(--text-muted); transition: transform .2s,color .2s; }
+.work-section .project-heading a:hover svg { transform: translate(2px,-2px); color: var(--accent); }
+.work-section .project-description { margin-top: 14px; font-size: 15px; line-height: 1.85; color: var(--text-muted); }
+.work-section .project-highlight { display: flex; align-items: baseline; gap: 7px; margin-top: 18px; font-size: 12px; line-height: 1.8; }
+.work-section .project-highlight > span { color: var(--accent); font-size: 16px; }
+.work-section .project-stack { margin: 17px 0 23px; font: 12px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace; color: var(--text-muted); }
+.work-section .project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border-main); }
+.work-section .project-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 12px; }
+.work-section .project-links a:hover { color: var(--text-main); }
+.work-section .earlier-work { margin-top: 30px; }
+.work-section .earlier-work summary { display: flex; align-items: center; justify-content: space-between; padding: 17px 0; border-top: 1px solid var(--border-main); border-bottom: 1px solid var(--border-main); list-style: none; color: var(--text-muted); font-size: 14px; cursor: pointer; }
+.work-section .earlier-work summary::-webkit-details-marker { display: none; }
+.work-section .earlier-work summary .eyebrow { margin-left: 8px; }
+.work-section .earlier-work[open] summary { margin-bottom: 24px; }
+.work-section .earlier-work[open] summary > svg { transform: rotate(45deg); }
+.work-section .work-github { display: inline-flex; align-items: center; gap: 7px; margin-top: 25px; color: var(--text-muted); font-size: 13px; }
+.work-section .work-github:hover { color: var(--text-main); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 640px) {
+  .work-section .project-grid { grid-template-columns: 1fr; gap: 20px; }
+  .work-section .project-body { padding: 20px; }
+  .work-section .project-art { height: 220px; }
+  .work-section .project-description { font-size: 14px; }
+  .work-section .project-heading h3 { font-size: 24px; }
+  .work-section .project-stack { font-size: 11px; }
+  .work-section .project-highlight { font-size: 11px; }
 }

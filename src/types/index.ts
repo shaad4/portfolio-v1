@@ -1,12 +1,14 @@
 export interface Project {
   id: string;
+  kind: 'relay' | 'groven' | 'metups' | 'shoeverse' | 'hired';
   title: string;
   description: string;
   image: string;
+  highlight?: string;
   liveUrl?: string;
   githubUrl?: string;
   stars?: number;
-  status: 'live' | 'in-progress' | 'archived';
+  status: 'live' | 'completed' | 'in-progress' | 'archived';
   tags: string[];
 }
 
@@ -28,7 +30,7 @@ export interface Skill {
   name: string;
   icon: string;
   iconUrl?: string;
-  category: 'languages' | 'frontend' | 'backend' | 'tools' | 'design';
+  category: 'languages' | 'frontend' | 'backend' | 'architecture' | 'ai' | 'data' | 'tools' | 'design';
   color?: string;
 }
 
@@ -57,6 +59,7 @@ export interface PortfolioData {
   status: string;
   meetingLink: string;
   email: string;
+  resumeUrl: string;
   socials: {
     twitter: string;
     linkedin: string;
@@ -71,10 +74,11 @@ export interface PortfolioData {
   bio: {
     intro: string;
     details: string;
-    currentBuilding: {
+    recentProject: {
       name: string;
       description: string;
       url: string;
+      status: 'completed';
     };
     closing: string;
   };

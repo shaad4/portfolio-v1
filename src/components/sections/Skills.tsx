@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { BrainCircuit } from 'lucide-react';
 import { portfolioData } from '@/data/portfolioData';
 
 export function Skills() {
@@ -54,17 +55,17 @@ export function Skills() {
                   {skill.iconUrl ? (
                     <img
                       src={skill.iconUrl}
-                      alt={skill.name}
-                      className="w-3.5 h-3.5 sm:w-5 sm:h-5 object-contain flex-shrink-0"
+                      alt=""
+                      width={20}
+                      height={20}
+                      className={`w-3.5 h-3.5 sm:w-5 sm:h-5 object-contain flex-shrink-0 ${skill.color === '#000000' ? 'dark:invert' : ''}`}
                       aria-hidden="true"
                     />
                   ) : (
-                    <span
-                      className="w-3.5 h-3.5 sm:w-5 sm:h-5 rounded flex-shrink-0 flex items-center justify-center text-[10px] sm:text-xs font-bold text-white"
-                      style={{ backgroundColor: skill.color || '#3b82f6' }}
-                    >
-                      {skill.icon}
-                    </span>
+                    <BrainCircuit
+                      aria-hidden="true"
+                      className="w-3.5 h-3.5 sm:w-5 sm:h-5 text-violet-500 dark:text-violet-400"
+                    />
                   )}
                 </motion.div>
                 <span className="leading-none">{skill.name}</span>

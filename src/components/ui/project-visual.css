@@ -1,0 +1,172 @@
+.project-visual {
+  --pv-line: var(--visual-line, #a4aba7);
+  --pv-surface: var(--visual-surface, #f9faf8);
+  --pv-side: var(--visual-side, #e3e7e2);
+  --pv-grid: var(--visual-grid, #d6ddd7);
+  --pv-accent: var(--accent, #279875);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px 34px;
+  perspective: 800px;
+  overflow: hidden;
+}
+
+.project-visual-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: none;
+  overflow: visible;
+  transform: rotateX(var(--pv-rotate-x, 0deg)) rotateY(var(--pv-rotate-y, 0deg));
+  transition: transform 450ms cubic-bezier(0.2, 0.65, 0.25, 1);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.project-visual .pv-ground {
+  stroke: var(--pv-grid);
+  stroke-width: 0.65;
+  opacity: 0.26;
+}
+
+.project-visual .pv-shadow {
+  fill: var(--pv-line);
+  opacity: 0.075;
+  filter: blur(5px);
+}
+
+.project-visual .pv-surface {
+  fill: var(--pv-surface);
+  stroke: var(--pv-line);
+}
+
+.project-visual .pv-side {
+  fill: var(--pv-side);
+  stroke: var(--pv-line);
+}
+
+.project-visual .pv-line,
+.project-visual .pv-detail {
+  fill: none;
+  stroke: var(--pv-line);
+}
+
+.project-visual .pv-detail {
+  stroke-width: 0.9;
+  opacity: 0.7;
+}
+
+.project-visual .pv-tint {
+  fill: color-mix(in srgb, var(--pv-accent) 5%, var(--pv-surface));
+  stroke: var(--pv-line);
+  stroke-width: 0.9;
+}
+
+.project-visual .pv-accent-line,
+.project-visual .pv-accent-border {
+  stroke: var(--pv-accent);
+  opacity: 0.8;
+}
+
+.project-visual .pv-accent-line {
+  fill: none;
+  stroke-width: 1.2;
+}
+
+.project-visual .pv-dot {
+  fill: var(--pv-line);
+  stroke: none;
+  opacity: 0.7;
+}
+
+.project-visual .pv-status {
+  fill: var(--pv-accent);
+  stroke: none;
+  animation: pv-status 3.6s ease-in-out infinite;
+}
+
+.project-visual .pv-wire {
+  fill: none;
+  stroke: var(--pv-line);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.project-visual .pv-signal {
+  fill: none;
+  stroke: var(--pv-accent);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 32;
+  animation: pv-signal 5s linear infinite;
+}
+
+.project-visual .pv-route-underlay {
+  stroke: var(--pv-surface);
+  stroke-width: 7;
+}
+
+.project-visual .pv-route {
+  stroke: var(--pv-accent);
+  stroke-width: 1.3;
+  opacity: 0.45;
+}
+
+.project-visual .pv-float {
+  animation: pv-float 6s ease-in-out infinite;
+}
+
+.project-visual .pv-node {
+  animation: pv-node 5s ease-in-out infinite;
+}
+
+.project-visual .pv-delay-one {
+  animation-delay: -2s;
+}
+
+.project-visual .pv-delay-two {
+  animation-delay: -4s;
+}
+
+.project-visual[data-active="false"] *,
+.project-visual[data-active="false"] *::before,
+.project-visual[data-active="false"] *::after {
+  animation-play-state: paused;
+}
+
+@keyframes pv-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes pv-node {
+  0%, 30%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
+}
+
+@keyframes pv-status {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@keyframes pv-signal {
+  to { stroke-dashoffset: -72; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-visual-scene {
+    transform: none;
+    transition: none;
+  }
+
+  .project-visual * {
+    animation: none !important;
+  }
+}

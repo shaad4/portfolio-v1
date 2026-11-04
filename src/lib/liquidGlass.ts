@@ -67,6 +67,11 @@ export function applyLiquidGlass(el: HTMLElement, options: LiquidGlassOptions = 
   const supportsSVG = checkSVGBackdropSupport();
   const filterId = `lg-filter-${++uid}`;
   const defs = supportsSVG ? ensureDefs() : null;
+  const previousBackdropFilter = el.style.backdropFilter;
+  const previousWebkitFilter = el.style.getPropertyValue('-webkit-backdrop-filter');
+  let mapWidth = 0;
+  let mapHeight = 0;
+  let resizeTimer: ReturnType<typeof setTimeout> | undefined;
 
   let filterEl: SVGFilterElement | null = null;
   if (supportsSVG && defs) {
@@ -83,21 +88,24 @@ export function applyLiquidGlass(el: HTMLElement, options: LiquidGlassOptions = 
   function updateMap() {
     if (!supportsSVG || !filterEl) return;
 
-    const rect = el.getBoundingClientRect();
-    const w = Math.max(1, Math.round(rect.width));
-    const h = Math.max(1, Math.round(rect.height));
+    const w = Math.max(1, el.clientWidth);
+    const h = Math.max(1, el.clientHeight);
+    if (w === mapWidth && h === mapHeight) return;
 
     let computedRadius = radius;
     if (computedRadius === null) {
       const cs = window.getComputedStyle(el);
       computedRadius = parseFloat(cs.borderRadius) || Math.min(w, h) / 2;
     }
+    computedRadius = Math.min(computedRadius, w / 2, h / 2);
 
     const canvas = document.createElement('canvas');
     canvas.width = w;
     canvas.height = h;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    mapWidth = w;
+    mapHeight = h;
 
     // Red ramp X
     const gx = ctx.createLinearGradient(0, 0, w, 0);
@@ -132,7 +140,7 @@ export function applyLiquidGlass(el: HTMLElement, options: LiquidGlassOptions = 
 
     if (chroma !== 0) {
       filterEl.innerHTML = `
-        <feImage href="${mapUrl}" result="map" preserveAspectRatio="none"/>
+        <feImage href="${mapUrl}" x="0" y="0" width="${w}" height="${h}" result="map" preserveAspectRatio="none"/>
         <feDisplacementMap in="SourceGraphic" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="B" result="dispR"/>
         <feDisplacementMap in="SourceGraphic" in2="map" scale="${scale + chroma}" xChannelSelector="R" yChannelSelector="B" result="dispG"/>
         <feDisplacementMap in="SourceGraphic" in2="map" scale="${scale + chroma * 2}" xChannelSelector="R" yChannelSelector="B" result="dispB"/>
@@ -144,7 +152,7 @@ export function applyLiquidGlass(el: HTMLElement, options: LiquidGlassOptions = 
       `;
     } else {
       filterEl.innerHTML = `
-        <feImage href="${mapUrl}" result="map" preserveAspectRatio="none"/>
+        <feImage href="${mapUrl}" x="0" y="0" width="${w}" height="${h}" result="map" preserveAspectRatio="none"/>
         <feDisplacementMap in="SourceGraphic" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="B" result="dispOut"/>
       `;
     }
@@ -165,25 +173,34 @@ export function applyLiquidGlass(el: HTMLElement, options: LiquidGlassOptions = 
   if (supportsSVG) {
     updateMap();
     el.style.backdropFilter = `url(#${filterId}) blur(${blur}px) saturate(${saturate})`;
-    (el.style as any).webkitBackdropFilter = `url(#${filterId}) blur(${blur}px) saturate(${saturate})`;
+    el.style.setProperty('-webkit-backdrop-filter', `url(#${filterId}) blur(${blur}px) saturate(${saturate})`);
   } else {
     // Mobile / Safari / Firefox high-density frosted liquid glass fallback
     const mobileBlur = Math.max(20, blur * 6);
     el.style.backdropFilter = `blur(${mobileBlur}px) saturate(${saturate})`;
-    (el.style as any).webkitBackdropFilter = `blur(${mobileBlur}px) saturate(${saturate})`;
+    el.style.setProperty('-webkit-backdrop-filter', `blur(${mobileBlur}px) saturate(${saturate})`);
   }
 
   if (isHoverDevice) {
     el.addEventListener('pointermove', handlePointerMove);
   }
 
-  const ro = new ResizeObserver(() => updateMap());
+  // Magnification changes the dock dimensions continuously. Rebuild the map
+  // only once the spring settles, rather than allocate a canvas every frame.
+  const ro = new ResizeObserver(() => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(updateMap, 140);
+  });
   ro.observe(el);
 
   return {
     refresh: updateMap,
     destroy: () => {
       ro.disconnect();
+      clearTimeout(resizeTimer);
+      el.style.backdropFilter = previousBackdropFilter;
+      if (previousWebkitFilter) el.style.setProperty('-webkit-backdrop-filter', previousWebkitFilter);
+      else el.style.removeProperty('-webkit-backdrop-filter');
       if (isHoverDevice) {
         el.removeEventListener('pointermove', handlePointerMove);
       }

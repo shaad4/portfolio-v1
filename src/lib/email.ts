@@ -6,26 +6,43 @@ export type SendEmailPayload = {
   additionalMessage?: string;
 };
 
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[character]!);
+}
+
 export async function sendContactEmail(payload: SendEmailPayload) {
   const RESEND_API_KEY = process.env.RESEND_API_KEY;
-  const CONTACT_EMAIL = process.env.CONTACT_EMAIL || 'delivered@resend.dev';
+  const CONTACT_EMAIL = process.env.CONTACT_EMAIL;
   const FROM_EMAIL = process.env.FROM_EMAIL || 'onboarding@resend.dev'; // Resend's default allowed sender if unverified
 
-  if (!RESEND_API_KEY) {
-    console.warn("No RESEND_API_KEY found, skipping actual email send but simulating success.");
-    return true;
+  if (!RESEND_API_KEY || !CONTACT_EMAIL) {
+    throw new Error('Contact email is not configured.');
   }
 
+  const safe = {
+    name: escapeHtml(payload.name),
+    email: escapeHtml(payload.email),
+    reason: escapeHtml(payload.reason),
+    message: escapeHtml(payload.message),
+    additionalMessage: payload.additionalMessage ? escapeHtml(payload.additionalMessage) : '',
+  };
+
   const html = `
-    <h2>New portfolio message from ${payload.name}</h2>
-    <p><strong>Name:</strong> ${payload.name}</p>
-    <p><strong>Email:</strong> <a href="mailto:${payload.email}">${payload.email}</a></p>
-    <p><strong>Reason:</strong> ${payload.reason}</p>
+    <h2>New portfolio message from ${safe.name}</h2>
+    <p><strong>Name:</strong> ${safe.name}</p>
+    <p><strong>Email:</strong> ${safe.email}</p>
+    <p><strong>Reason:</strong> ${safe.reason}</p>
     <p><strong>Message:</strong></p>
-    <p style="white-space: pre-wrap;">${payload.message}</p>
+    <p style="white-space: pre-wrap;">${safe.message}</p>
     ${
-      payload.additionalMessage
-        ? `<p><strong>Additional Message:</strong></p><p style="white-space: pre-wrap;">${payload.additionalMessage}</p>`
+      safe.additionalMessage
+        ? `<p><strong>Additional Message:</strong></p><p style="white-space: pre-wrap;">${safe.additionalMessage}</p>`
         : ''
     }
     <p><small>Submitted at: ${new Date().toISOString()}</small></p>
@@ -44,11 +61,11 @@ export async function sendContactEmail(payload: SendEmailPayload) {
       reply_to: payload.email,
       html: html,
     }),
+    signal: AbortSignal.timeout(15_000),
   });
 
   if (!res.ok) {
-    const data = await res.json();
-    throw new Error(data.message || 'Failed to send email via Resend');
+    throw new Error('Email provider could not accept the message.');
   }
 
   return true;

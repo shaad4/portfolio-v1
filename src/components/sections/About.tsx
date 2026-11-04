@@ -51,7 +51,7 @@ export function About() {
             {bio.details}
           </motion.p>
 
-          {/* Currently building */}
+          {/* Recently completed */}
           <motion.p
             variants={{
               hidden: { opacity: 0, y: 20 },
@@ -59,9 +59,9 @@ export function About() {
             } as Variants}
             className="leading-relaxed"
           >
-            <span>Right now, I&apos;m building </span>
+            <span>I recently completed and deployed </span>
             <motion.a
-              href={bio.currentBuilding.url}
+              href={bio.recentProject.url}
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.04, y: -1 }}
@@ -74,9 +74,9 @@ export function About() {
                 alt="Relay Icon"
                 className="w-4 h-4 rounded-sm object-contain dark:invert"
               />
-              <span>{bio.currentBuilding.name}</span>
+              <span>{bio.recentProject.name}</span>
             </motion.a>
-            <span>{bio.currentBuilding.description}</span>
+            <span>{bio.recentProject.description}</span>
           </motion.p>
 
           {/* Closing */}

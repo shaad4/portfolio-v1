@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Send } from 'lucide-react';
 import { StepProps, ContactFormData } from './types';
 
@@ -14,16 +14,23 @@ const variants = {
 const transition = { duration: 0.4, ease: [0.16, 1, 0.3, 1] as const }; // Cinematic ease
 
 // Premium Blur-up Heading
-const CinematicHeading = ({ children, className }: { children: React.ReactNode, className?: string }) => (
-  <motion.h2
-    initial={{ opacity: 0, y: 15, filter: 'blur(8px)' }}
+const CinematicHeading = ({ children, className }: { children: React.ReactNode, className?: string }) => {
+  const shouldReduceMotion = useReducedMotion();
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    headingRef.current?.focus({ preventScroll: true });
+  }, []);
+  return <motion.h2
+    ref={headingRef}
+    tabIndex={-1}
+    initial={shouldReduceMotion ? false : { opacity: 0, y: 15, filter: 'blur(8px)' }}
     animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-    transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-    className={className}
+    transition={{ duration: shouldReduceMotion ? 0 : 0.8, delay: shouldReduceMotion ? 0 : 0.1, ease: [0.16, 1, 0.3, 1] }}
+    className={`min-w-0 [overflow-wrap:anywhere] ${className ?? ''}`}
   >
     {children}
-  </motion.h2>
-);
+  </motion.h2>;
+};
 
 // ----------------------------------------------------
 // Step 1: Name
@@ -33,12 +40,12 @@ export function StepName({ data, updateData, nextStep }: StepProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    inputRef.current?.focus();
+    inputRef.current?.focus({ preventScroll: true });
   }, []);
 
   const handleNext = () => {
-    if (data.name.trim().length < 2) {
-      setError("Hmm... could you enter your name? 🙂");
+    if (data.name.trim().length < 2 || data.name.length > 100) {
+      setError('Please enter a name between 2 and 100 characters.');
       return;
     }
     setError('');
@@ -46,7 +53,10 @@ export function StepName({ data, updateData, nextStep }: StepProps) {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') handleNext();
+    if (e.key === 'Enter' && !e.repeat && !e.nativeEvent.isComposing) {
+      e.preventDefault();
+      handleNext();
+    }
   };
 
   return (
@@ -57,6 +67,12 @@ export function StepName({ data, updateData, nextStep }: StepProps) {
           <input
             ref={inputRef}
             type="text"
+            name="name"
+            aria-label="Your name"
+            aria-invalid={!!error}
+            aria-describedby={error ? 'contact-name-error' : undefined}
+            autoComplete="name"
+            maxLength={100}
             value={data.name}
             onChange={(e) => updateData({ name: e.target.value })}
             onKeyDown={handleKeyDown}
@@ -71,7 +87,7 @@ export function StepName({ data, updateData, nextStep }: StepProps) {
             <Send className="w-4 h-4 sm:w-5 sm:h-5 ml-[2px] mt-[1px]" />
           </button>
         </div>
-        {error && <span className="text-red-500 text-sm font-medium animate-in fade-in">{error}</span>}
+        {error && <span id="contact-name-error" role="alert" className="text-red-500 text-sm font-medium animate-in fade-in">{error}</span>}
       </div>
     </motion.div>
   );
@@ -88,14 +104,13 @@ const REASONS = [
 ];
 
 export function StepReason({ data, updateData, nextStep }: StepProps) {
-  const [error, setError] = useState('');
+  const selectedRef = useRef(false);
 
   const handleSelect = (reason: string) => {
+    if (selectedRef.current) return;
+    selectedRef.current = true;
     updateData({ reason });
-    setError('');
-    setTimeout(() => {
-      nextStep();
-    }, 250);
+    nextStep();
   };
 
   return (
@@ -113,6 +128,7 @@ export function StepReason({ data, updateData, nextStep }: StepProps) {
             whileHover={{ scale: 1.015, x: 2 }}
             whileTap={{ scale: 0.985 }}
             onClick={() => handleSelect(r)}
+            aria-pressed={data.reason === r}
             className={`p-4 sm:p-5 text-left rounded-xl transition-all duration-200 text-base sm:text-lg flex items-center justify-between font-medium outline-none focus:outline-none focus-visible:outline-none ${
               data.reason === r
                 ? 'bg-[#37352f] dark:bg-white text-white dark:text-black font-semibold'
@@ -124,7 +140,6 @@ export function StepReason({ data, updateData, nextStep }: StepProps) {
           </motion.button>
         ))}
       </div>
-      {error && <span className="text-red-500 text-sm font-medium animate-in fade-in">{error}</span>}
     </motion.div>
   );
 }
@@ -137,12 +152,12 @@ export function StepEmail({ data, updateData, nextStep }: StepProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    inputRef.current?.focus();
+    inputRef.current?.focus({ preventScroll: true });
   }, []);
 
   const handleNext = () => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(data.email)) {
+    if (!emailRegex.test(data.email.trim()) || data.email.length > 254) {
       setError("That email doesn't look quite right. Could you check it?");
       return;
     }
@@ -151,7 +166,10 @@ export function StepEmail({ data, updateData, nextStep }: StepProps) {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') handleNext();
+    if (e.key === 'Enter' && !e.repeat && !e.nativeEvent.isComposing) {
+      e.preventDefault();
+      handleNext();
+    }
   };
 
   return (
@@ -165,6 +183,14 @@ export function StepEmail({ data, updateData, nextStep }: StepProps) {
           <input
             ref={inputRef}
             type="email"
+            name="email"
+            aria-label="Your email address"
+            aria-invalid={!!error}
+            aria-describedby={error ? 'contact-email-error' : undefined}
+            autoComplete="email"
+            autoCapitalize="none"
+            spellCheck={false}
+            maxLength={254}
             value={data.email}
             onChange={(e) => updateData({ email: e.target.value })}
             onKeyDown={handleKeyDown}
@@ -179,7 +205,7 @@ export function StepEmail({ data, updateData, nextStep }: StepProps) {
             <Send className="w-4 h-4 sm:w-5 sm:h-5 ml-[2px] mt-[1px]" />
           </button>
         </div>
-        {error && <span className="text-red-500 text-sm font-medium animate-in fade-in">{error}</span>}
+        {error && <span id="contact-email-error" role="alert" className="text-red-500 text-sm font-medium animate-in fade-in">{error}</span>}
       </div>
     </motion.div>
   );
@@ -193,7 +219,7 @@ export function StepMessage({ data, updateData, nextStep }: StepProps) {
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    inputRef.current?.focus();
+    inputRef.current?.focus({ preventScroll: true });
   }, []);
 
   const handleNext = () => {
@@ -210,7 +236,8 @@ export function StepMessage({ data, updateData, nextStep }: StepProps) {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !e.repeat && !e.nativeEvent.isComposing) {
+      e.preventDefault();
       handleNext();
     }
   };
@@ -225,6 +252,11 @@ export function StepMessage({ data, updateData, nextStep }: StepProps) {
         <div className="relative w-full">
           <textarea
             ref={inputRef}
+            name="message"
+            aria-label="Your message"
+            aria-invalid={!!error}
+            aria-describedby="contact-message-hint"
+            maxLength={2000}
             value={data.message}
             onChange={(e) => updateData({ message: e.target.value })}
             onKeyDown={handleKeyDown}
@@ -242,9 +274,9 @@ export function StepMessage({ data, updateData, nextStep }: StepProps) {
         </div>
         <div className="flex justify-between items-center mt-2">
           {error ? (
-            <span className="text-red-500 text-sm font-medium animate-in fade-in">{error}</span>
+            <span id="contact-message-hint" role="alert" className="text-red-500 text-sm font-medium animate-in fade-in">{error}</span>
           ) : (
-            <span className="text-neutral-400 text-sm font-mono">Press Cmd/Ctrl + Enter to continue</span>
+            <span id="contact-message-hint" className="text-neutral-400 text-sm font-mono">Press Cmd/Ctrl + Enter to continue · {data.message.length}/2000</span>
           )}
         </div>
       </div>
@@ -271,11 +303,11 @@ export function StepReview({ data, prevStep, submitForm, isSubmitting, error }: 
       <div className="space-y-6 text-lg">
         <div>
           <span className="text-[#787774] dark:text-neutral-400 text-xs uppercase tracking-wider block mb-1 font-mono">Name</span>
-          <p className="font-medium text-[#37352f] dark:text-white text-xl sm:text-2xl">{data.name}</p>
+          <p className="font-medium text-[#37352f] dark:text-white text-xl sm:text-2xl [overflow-wrap:anywhere]">{data.name}</p>
         </div>
         <div>
           <span className="text-[#787774] dark:text-neutral-400 text-xs uppercase tracking-wider block mb-1 font-mono">Email</span>
-          <p className="font-medium text-[#37352f] dark:text-white text-xl sm:text-2xl">{data.email}</p>
+          <p className="font-medium text-[#37352f] dark:text-white text-xl sm:text-2xl [overflow-wrap:anywhere]">{data.email}</p>
         </div>
         <div>
           <span className="text-[#787774] dark:text-neutral-400 text-xs uppercase tracking-wider block mb-1 font-mono">Reason</span>
@@ -283,17 +315,17 @@ export function StepReview({ data, prevStep, submitForm, isSubmitting, error }: 
         </div>
         <div>
           <span className="text-[#787774] dark:text-neutral-400 text-xs uppercase tracking-wider block mb-1 font-mono">Message</span>
-          <p className="font-medium text-[#37352f] dark:text-white text-xl sm:text-2xl line-clamp-3">{data.message}</p>
+          <p className="font-medium text-[#37352f] dark:text-white text-xl sm:text-2xl whitespace-pre-wrap break-words">{data.message}</p>
         </div>
       </div>
 
       {error && (
-        <div className="p-4 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/50">
+        <div role="alert" className="p-4 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-900/50">
           {error}
         </div>
       )}
 
-      <div className="flex items-center gap-4 mt-4">
+      <div className="flex flex-wrap items-center gap-4 mt-4">
         <button
           onClick={prevStep}
           disabled={isSubmitting}
@@ -304,6 +336,7 @@ export function StepReview({ data, prevStep, submitForm, isSubmitting, error }: 
         <button
           onClick={submitForm}
           disabled={isSubmitting}
+          aria-busy={isSubmitting}
           className="px-8 py-3 rounded-xl bg-[#151515] dark:bg-white text-white dark:text-black font-medium hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:hover:scale-100 flex items-center justify-center min-w-[140px]"
         >
           {isSubmitting ? "Sending... ✨" : "Send it 🚀"}
@@ -314,20 +347,20 @@ export function StepReview({ data, prevStep, submitForm, isSubmitting, error }: 
 }
 
 // ----------------------------------------------------
-// Step 7: Success
+// Step 6: Success
 // ----------------------------------------------------
 
 const Confetti = () => {
   const colors = ['#10B981', '#3B82F6', '#F59E0B', '#EF4444', '#8B5CF6'];
   return (
-    <div className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden z-0">
+    <div aria-hidden="true" className="absolute inset-0 pointer-events-none flex items-center justify-center overflow-hidden z-0 motion-reduce:hidden">
       {[...Array(40)].map((_, i) => {
         const color = colors[i % colors.length];
-        const angle = (Math.random() * 360) * (Math.PI / 180);
-        const distance = 100 + Math.random() * 300;
+        const angle = (i * 137.5) * (Math.PI / 180);
+        const distance = 100 + (i * 73) % 300;
         const x = Math.cos(angle) * distance;
         const y = Math.sin(angle) * distance;
-        const size = Math.random() * 8 + 4;
+        const size = 4 + i % 8;
         
         return (
           <motion.div
@@ -340,7 +373,7 @@ const Confetti = () => {
               opacity: [1, 1, 0] 
             }}
             transition={{ 
-              duration: 1.5 + Math.random(), 
+              duration: 1.5 + (i % 10) / 10,
               ease: "easeOut",
               delay: 0.2
             }}

@@ -1,10 +1,15 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { useEffect, useState, useSyncExternalStore } from 'react';
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+
+const subscribeToMount = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 export function CustomCursor() {
-  const [isMounted, setIsMounted] = useState(false);
+  const isMounted = useSyncExternalStore(subscribeToMount, getClientSnapshot, getServerSnapshot);
+  const shouldReduceMotion = useReducedMotion();
   const [isPointer, setIsPointer] = useState(false);
   
   // Track mouse position
@@ -17,8 +22,6 @@ export function CustomCursor() {
   const cursorY = useSpring(mouseY, springConfig);
 
   useEffect(() => {
-    setIsMounted(true);
-    
     const updateMousePosition = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
@@ -32,13 +35,15 @@ export function CustomCursor() {
       setIsPointer(computedStyle.cursor === 'pointer');
     };
 
-    window.addEventListener('mousemove', (e) => {
+    const handleMouseMove = (e: MouseEvent) => {
       updateMousePosition(e);
       updateCursorType();
-    });
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
 
     return () => {
-      window.removeEventListener('mousemove', updateMousePosition);
+      window.removeEventListener('mousemove', handleMouseMove);
     };
   }, [mouseX, mouseY]);
 
@@ -48,8 +53,8 @@ export function CustomCursor() {
     <motion.div
       className="fixed top-0 left-0 z-[9999999] pointer-events-none hidden md:block"
       style={{
-        x: cursorX,
-        y: cursorY,
+        x: shouldReduceMotion ? mouseX : cursorX,
+        y: shouldReduceMotion ? mouseY : cursorY,
       }}
     >
       {/* The Figma-style macOS arrow cursor (Enlarged further) */}
@@ -59,7 +64,7 @@ export function CustomCursor() {
         viewBox="0 0 24 24"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className={`drop-shadow-md transition-transform duration-150 ${isPointer ? 'scale-90' : 'scale-100'} fill-black stroke-white dark:fill-white dark:stroke-black`}
+        className={`drop-shadow-md transition-transform duration-150 motion-reduce:transition-none ${isPointer ? 'scale-90' : 'scale-100'} fill-black stroke-white dark:fill-white dark:stroke-black`}
         style={{
           // Slightly adjust origin so the tip matches the exact mouse coordinates
           transformOrigin: 'top left',

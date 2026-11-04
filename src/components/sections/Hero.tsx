@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import { portfolioData } from '@/data/portfolioData';
+import { ArrowUpRight, Download } from 'lucide-react';
 
 const SPRING = { type: 'spring', stiffness: 380, damping: 30 } as const;
 const ease = [0.16, 1, 0.3, 1] as [number, number, number, number];
@@ -105,6 +106,14 @@ export function Hero() {
               <span>open to work</span>
             </div>
           </div>
+        </motion.div>
+        <motion.div variants={item} className="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs sm:text-sm font-mono text-[#787774] dark:text-neutral-400">
+          <a href={portfolioData.resumeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-[#37352f] dark:hover:text-white transition-colors">
+            <Download className="w-4 h-4" /> View résumé
+          </a>
+          <a href="#project-relay" className="inline-flex items-center gap-2 hover:text-[#37352f] dark:hover:text-white transition-colors">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Just shipped: Relay <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
         </motion.div>
       </motion.div>
     </section>

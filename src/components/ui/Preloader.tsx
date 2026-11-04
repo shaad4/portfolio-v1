@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 const greetings = [
   "Hello",
@@ -19,18 +19,21 @@ const greetings = [
 ];
 
 export function Preloader() {
+  const shouldReduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [show, setShow] = useState(true);
 
   useEffect(() => {
-    // Only run on mount to prevent infinite loops in Strict Mode
-    if (index === 0 && show) {
-      document.body.style.overflow = 'hidden';
-      // Pre-load the first state to avoid initial flash
-    }
-  }, []);
+    if (!show || shouldReduceMotion) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [show, shouldReduceMotion]);
 
   useEffect(() => {
+    if (shouldReduceMotion) return;
     if (index < greetings.length - 1) {
       const timer = setTimeout(() => {
         setIndex((prev) => prev + 1);
@@ -43,14 +46,9 @@ export function Preloader() {
       }, 800);
       return () => clearTimeout(timer);
     }
-  }, [index]);
+  }, [index, shouldReduceMotion]);
 
-  // Restore scroll when preloader unmounts
-  useEffect(() => {
-    if (!show) {
-      document.body.style.overflow = 'unset';
-    }
-  }, [show]);
+  if (shouldReduceMotion) return null;
 
   return (
     <AnimatePresence>

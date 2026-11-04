@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useMemo, useState, useRef, useSyncExternalStore } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface ContributionDay {
@@ -35,7 +35,11 @@ function getLevelColor(level: number) {
 
 function formatDate(dateStr: string) {
   const d = new Date(dateStr);
-  return d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  return d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+}
+
+function formatRangeDate(dateStr: string) {
+  return new Date(dateStr).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 }
 
 function getMonthLabels(weeks: ContributionWeek[]) {
@@ -43,7 +47,7 @@ function getMonthLabels(weeks: ContributionWeek[]) {
   let lastMonth = -1;
   weeks.forEach((week, i) => {
     if (!week.days.length) return;
-    const month = new Date(week.days[0].date).getMonth();
+    const month = new Date(week.days[0].date).getUTCMonth();
     if (month !== lastMonth) {
       labels.push({ label: MONTHS[month], index: i });
       lastMonth = month;
@@ -52,48 +56,66 @@ function getMonthLabels(weeks: ContributionWeek[]) {
   return labels;
 }
 
+function subscribeMobile(onChange: () => void) {
+  const query = window.matchMedia('(max-width: 639px)');
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
+
+function getMobileSnapshot() {
+  return window.matchMedia('(max-width: 639px)').matches;
+}
+
+function getServerMobileSnapshot() {
+  return false;
+}
+
 function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 639px)');
-    setIsMobile(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, []);
-  return isMobile;
+  return useSyncExternalStore(subscribeMobile, getMobileSnapshot, getServerMobileSnapshot);
 }
 
 export function GithubGraph() {
   const [data, setData] = useState<GraphData | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(false);
   const [loading, setLoading] = useState(true);
   const [hovered, setHovered] = useState<ContributionDay | null>(null);
   const isMobile = useIsMobile();
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    fetch('/api/github-graph')
-      .then((r) => r.json())
-      .then((json) => {
-        if (json.error) setError(json.error);
-        else setData(json);
+    const controller = new AbortController();
+    fetch('/api/github-graph', { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) throw new Error('Contributions unavailable');
+        const json: GraphData = await response.json();
+        if (!Array.isArray(json.weeks) || !json.weeks.length || !Number.isInteger(json.totalContributions)) {
+          throw new Error('Contributions unavailable');
+        }
+        if (!controller.signal.aborted) setData(json);
       })
-      .catch((e) => setError(e.message))
-      .finally(() => setLoading(false));
+      .catch(() => {
+        if (!controller.signal.aborted) setError(true);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+    return () => controller.abort();
   }, []);
 
   // Slice to last 26 weeks on mobile, full 52 on desktop
-  const visibleWeeks = data
+  const visibleWeeks = useMemo(() => data
     ? isMobile
       ? data.weeks.slice(-MOBILE_WEEKS)
       : data.weeks
-    : [];
+    : [], [data, isMobile]);
 
   const monthLabels = visibleWeeks.length ? getMonthLabels(visibleWeeks) : [];
-  const latestWeek = data?.weeks?.[data.weeks.length - 1];
+  const firstDay = visibleWeeks[0]?.days[0];
+  const latestWeek = visibleWeeks[visibleWeeks.length - 1];
   const latestDay = latestWeek?.days?.[latestWeek.days.length - 1];
-  const currentYear = latestDay?.date?.slice(0, 4) ?? new Date().getFullYear().toString();
+  const dateRange = firstDay && latestDay
+    ? `${formatRangeDate(firstDay.date)} – ${formatRangeDate(latestDay.date)}`
+    : '';
 
   // Contribution count in visible range
   const visibleContributions = visibleWeeks
@@ -117,7 +139,7 @@ export function GithubGraph() {
     <section id="github-graph" className="py-16 px-4 sm:px-8 md:px-10 max-w-[1760px] mx-auto border-t border-neutral-200 dark:border-neutral-800">
       <div className="space-y-6">
         <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#37352f] dark:text-white">
-          Github Graph
+          GitHub Activity
         </h2>
 
         <motion.div
@@ -132,12 +154,12 @@ export function GithubGraph() {
             <div className="space-y-0.5">
               <p className="font-bold text-sm sm:text-lg text-[#37352f] dark:text-white font-mono leading-tight">
                 {loading && 'Loading contributions...'}
-                {error && 'Unable to load contributions'}
+                {error && 'Activity temporarily unavailable'}
                 {data && `${(isMobile ? visibleContributions : data.totalContributions).toLocaleString()} contributions`}
               </p>
               {data && (
                 <p className="text-[11px] sm:text-xs font-mono text-[#787774] dark:text-neutral-400">
-                  {isMobile ? 'Last 6 months' : currentYear} · github.com/shaad4
+                  {dateRange} · github.com/shaad4
                 </p>
               )}
             </div>
@@ -205,14 +227,7 @@ export function GithubGraph() {
           {/* Error state */}
           {error && !loading && (
             <div className="py-8 text-center text-sm font-mono text-[#787774] dark:text-neutral-400 space-y-2">
-              <p>⚠️ Could not fetch GitHub data.</p>
-              <p className="text-xs opacity-70">{error}</p>
-              <p className="text-xs">
-                Make sure{' '}
-                <code className="bg-neutral-100 dark:bg-neutral-800 px-1 py-0.5 rounded">GITHUB_TOKEN</code>
-                {' '}is set in{' '}
-                <code className="bg-neutral-100 dark:bg-neutral-800 px-1 py-0.5 rounded">.env.local</code>
-              </p>
+              <p>GitHub’s contribution calendar couldn’t be loaded. View my activity using the profile link below.</p>
             </div>
           )}
 
@@ -227,14 +242,14 @@ export function GithubGraph() {
                 <div
                   className="relative h-4 sm:h-5 min-w-max sm:min-w-0"
                   style={{
-                    width: isMobile ? `${visibleWeeks.length * 23.5}px` : '100%',
+                    width: isMobile ? `${visibleWeeks.length * 28 - 6}px` : '100%',
                   }}
                 >
                   {monthLabels.map(({ label, index }) => (
                     <span
                       key={`${label}-${index}`}
                       className="absolute text-[10px] sm:text-xs font-mono text-[#787774] dark:text-neutral-400 tracking-wide"
-                      style={{ left: `${(index / visibleWeeks.length) * 100}%` }}
+                      style={{ left: isMobile ? `${index * 28}px` : `calc(${index / visibleWeeks.length * 100}% + ${index / visibleWeeks.length * 8}px)` }}
                     >
                       {label}
                     </span>
@@ -257,6 +272,10 @@ export function GithubGraph() {
                     week.days.map((day, dIndex) => (
                       <div
                         key={`${wIndex}-${dIndex}`}
+                        style={{ gridColumn: wIndex + 1, gridRow: new Date(day.date).getUTCDay() + 1 }}
+                        title={`${day.count} contribution${day.count === 1 ? '' : 's'} on ${formatDate(day.date)}`}
+                        role="img"
+                        aria-label={`${day.count} contribution${day.count === 1 ? '' : 's'} on ${formatDate(day.date)}`}
                         onClick={() => handleCellClick(day)}
                         onMouseEnter={() => {
                           if (!isMobile) setHovered(day);
@@ -295,7 +314,7 @@ export function GithubGraph() {
             >
               @shaad4 ↗
             </a>
-            <span>{isMobile ? 'Last 6 months' : `${currentYear} activity`}</span>
+            <span>{data ? (isMobile ? 'Last 26 weeks' : dateRange) : 'Code & experiments'}</span>
           </div>
         </motion.div>
       </div>

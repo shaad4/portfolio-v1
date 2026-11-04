@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import '@fontsource-variable/inter';
 import './globals.css';
 import { ThemeProvider } from '@/providers/ThemeProvider';
 import { CustomCursor } from '@/components/ui/CustomCursor';
 import { Preloader } from '@/components/ui/Preloader';
 import { ContactFlow } from '@/components/contact-flow/ContactFlow';
 
-const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://shaad.site'),
   title: 'Shaad | Full-Stack Developer',
   description: 'Portfolio of Mohammed Shaad N — Full-Stack Developer building scalable backend systems and practical web products with Python, Django, FastAPI, and React.',
   keywords: ['Full Stack Developer', 'Backend Developer', 'Python', 'Django', 'FastAPI', 'React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
@@ -48,7 +48,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.className} min-h-screen antialiased selection:bg-neutral-800 selection:text-white dark:selection:bg-neutral-200 dark:selection:text-black`} style={{ backgroundColor: 'var(--bg-body)', color: 'var(--text-main)' }}>
+      <body className="portfolio-font min-h-screen antialiased selection:bg-neutral-800 selection:text-white dark:selection:bg-neutral-200 dark:selection:text-black" style={{ backgroundColor: 'var(--bg-body)', color: 'var(--text-main)' }}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <Preloader />
           <CustomCursor />

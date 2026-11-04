@@ -1,16 +1,5 @@
 import { PortfolioData } from '@/types';
 
-// NOTE ON ICONS:
-// iconUrl values use the Simple Icons CDN: https://cdn.simpleicons.org/<slug>/<hexcolor>
-// This returns a real, brand-accurate SVG for each logo — no local image files needed.
-// A few entries (Django REST Framework, Microservices, WebSockets, ASGI, CI/CD, System
-// Design, DSA) don't have an official brand mark, so they fall back to the closest
-// related brand icon or keep the emoji. Swap any slug at https://simpleicons.org if you
-// want a different match.
-//
-// If your `PortfolioData` / `Skill` type is strict (no excess properties allowed), add
-// `iconUrl?: string;` to the Skill interface in '@/types' so these compile cleanly.
-
 export const portfolioData: PortfolioData = {
   name: 'Mohammed Shaad N',
   handle: '@buildwithshaad',
@@ -19,12 +8,13 @@ export const portfolioData: PortfolioData = {
   title: "Hi, I'm Shaad",
   tagline: 'I turn problems into products.',
   subtitle:
-    'Full Stack Developer building practical software with Python, FastAPI, Django, React, and modern web technologies.',
+    'Python backend & full-stack developer building SaaS products, distributed systems, and AI workflows that run in the real world.',
 
   status: "psst... i'm open to work",
 
   meetingLink: 'https://cal.com',
   email: 'mohammedshaadn@gmail.com',
+  resumeUrl: '/Mohammed_Shaad_N_Resume.pdf',
 
   githubFollowers: 0,
 
@@ -38,68 +28,66 @@ export const portfolioData: PortfolioData = {
   // PROJECTS
   projects: [
     {
+      id: 'relay',
+      kind: 'relay',
+      title: 'Relay',
+      description:
+        'AI workflow automation with a durable execution engine, document retrieval, and human approvals. Seven FastAPI services connect through Kafka and gRPC.',
+      image: '/relay-icon.png',
+      liveUrl: 'https://relay.shaad.site',
+      githubUrl: 'https://github.com/shaad4/relay-workflow-automation',
+      status: 'completed',
+      highlight: 'RAG + MCP · Deployed on Oracle Cloud with K3s',
+      tags: ['FastAPI', 'Next.js', 'PostgreSQL', 'Kafka', 'gRPC', 'pgvector', 'MCP', 'K3s'],
+    },
+    {
       id: 'groven',
+      kind: 'groven',
       title: 'Groven',
       description:
-        'A production multi-tenant SaaS platform running 100+ tenant workspaces on one codebase. Real-time notifications, subscription billing, background job processing, AI-generated summaries, and full PWA support architected to onboard tenants without re-architecting the system.',
+        'A multi-tenant client management platform with provider dashboards, client portals, real-time messaging, and subscription billing.',
       image: '/projects/groven.png',
       liveUrl: 'https://groven.in',
       githubUrl: 'https://github.com/shaad4/groven-platform',
       status: 'live',
-      tags: [
-        'Django',
-        'DRF',
-        'PostgreSQL',
-        'Redis',
-        'Celery',
-        'Docker',
-        'AWS',
-        'WebSockets',
-        'Stripe',
-      ],
+      highlight: 'Tenant-scoped access · Stripe billing · AWS deployment',
+      tags: ['Django', 'DRF', 'React', 'PostgreSQL', 'Redis', 'Celery', 'Stripe', 'AWS'],
     },
-
+    {
+      id: 'hired',
+      kind: 'hired',
+      title: 'HireD',
+      description:
+        'Driver and trip management across admin, partner, and mobile apps. Led backend and documentation in a five-person buildathon team, delivering 21 management APIs.',
+      image: '',
+      status: 'completed',
+      highlight: 'Backend & documentation lead · Byte-Club buildathon',
+      tags: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'React', 'Supabase', 'Docker'],
+    },
     {
       id: 'metups',
+      kind: 'metups',
       title: 'MetUps',
       description:
-        'A real-time meetup platform built on 14 independent microservices talking over gRPC, with RabbitMQ handling async messaging, JWT securing every request, WebSockets powering live updates, and Elasticsearch + Redis keeping search and response times fast at scale.',
+        'A real-time meetup platform with independent auth, event, RSVP, and notification services. Event messaging, live updates, and full-text search keep everything connected.',
       image: '/projects/metups.png',
-      liveUrl: '',
       githubUrl: 'https://github.com/shaad4/metups-microservice',
-      status: 'live',
-      tags: [
-        'Django',
-        'DRF',
-        'gRPC',
-        'RabbitMQ',
-        'Celery',
-        'Redis',
-        'Elasticsearch',
-        'Docker',
-        'WebSockets',
-      ],
+      status: 'completed',
+      highlight: 'Independent services · Real-time updates · Full-text search',
+      tags: ['Django', 'React', 'gRPC', 'RabbitMQ', 'Redis', 'Elasticsearch', 'Docker'],
     },
-
     {
       id: 'shoeverse',
+      kind: 'shoeverse',
       title: 'Shoeverse',
       description:
-        'A complete Django e-commerce platform auth, payments, wallet system, coupon engine, wishlists, and an admin dashboard built to actually run a store, not just showcase one.',
+        'A Django e-commerce platform with payments, a wallet, coupons, wishlists, and an admin dashboard for managing the store.',
       image: '/projects/shoeverse.png',
-      liveUrl: '',
       githubUrl: 'https://github.com/shaad4/shoeverse-ecommerce',
-      status: 'live',
-      tags: [
-        'Django',
-        'PostgreSQL',
-        'E-Commerce',
-        'Payments',
-        'PWA',
-        'SEO',
-      ],
+      status: 'completed',
+      highlight: 'Storefront, checkout, and operations in one platform',
+      tags: ['Django', 'PostgreSQL', 'Payments', 'E-Commerce', 'PWA'],
     },
-
   ],
 
   // EXPERIENCE
@@ -115,11 +103,10 @@ export const portfolioData: PortfolioData = {
       logoBg: 'bg-blue-600',
       logoText: 'BC',
       description: [
-        'Shipped full-stack applications end-to-end with Django, React, and PostgreSQL — from database schema design to deployed, working UI.',
-        'Architected and deployed microservices-based systems using gRPC, RabbitMQ, Celery, and Elasticsearch.',
-        'Built and consumed REST APIs with Django REST Framework, wiring React frontends into multiple backend services in production-like setups.',
-        'Deployed full-stack applications on AWS (EC2, S3, RDS) using Docker-based containerization for consistent, repeatable releases.',
-        'Ran Agile workflows — sprint planning, code review, iterative delivery — the way real product teams operate.',
+        'Project-based training in Python full-stack development, API design, distributed systems, and deployment.',
+        'Built and deployed SaaS products and AI workflow automation using Django, FastAPI, React, and PostgreSQL.',
+        'Worked with event messaging, background jobs, and containerized services across AWS and Oracle Cloud.',
+        'Practiced code review, sprint planning, testing, and iterative delivery.',
       ],
       skills: [
         'Python',
@@ -127,8 +114,10 @@ export const portfolioData: PortfolioData = {
         'Django',
         'DRF',
         'React',
+        'Next.js',
         'PostgreSQL',
         'Docker',
+        'K3s',
         'AWS',
         'Microservices',
       ],
@@ -149,273 +138,178 @@ export const portfolioData: PortfolioData = {
     },
   ],
 
-  // SKILLS
+  // Core skills — supporting tools are listed with their projects.
   skills: [
-    // Languages
     {
-      name: 'Python',
-      icon: '🐍',
-      iconUrl: 'https://cdn.simpleicons.org/python/3776AB',
-      category: 'languages',
-      color: '#3776AB',
+      "name": "Python",
+      "icon": "python",
+      "iconUrl": "/skills/python.svg",
+      "category": "languages",
+      "color": "#3776AB"
     },
     {
-      name: 'JavaScript',
-      icon: 'JS',
-      iconUrl: 'https://cdn.simpleicons.org/javascript/F7DF1E',
-      category: 'languages',
-      color: '#F7DF1E',
+      "name": "JavaScript",
+      "icon": "javascript",
+      "iconUrl": "/skills/javascript.svg",
+      "category": "languages",
+      "color": "#F7DF1E"
     },
     {
-      name: 'SQL',
-      icon: 'SQL',
-      iconUrl: 'https://cdn.simpleicons.org/postgresql/4479A1', // no generic "SQL" brand mark exists; using a DB icon as a stand-in
-      category: 'languages',
-      color: '#4479A1',
-    },
-
-    // Backend
-    {
-      name: 'Django',
-      icon: 'DJ',
-      iconUrl: 'https://cdn.simpleicons.org/django/092E20',
-      category: 'backend',
-      color: '#092E20',
+      "name": "Django",
+      "icon": "django",
+      "iconUrl": "/skills/django.svg",
+      "category": "backend",
+      "color": "#44B78B"
     },
     {
-      name: 'Django REST Framework',
-      icon: 'DRF',
-      iconUrl: 'https://cdn.simpleicons.org/django/A30000', // DRF has no separate brand mark; reuses Django's mark
-      category: 'backend',
-      color: '#A30000',
+      "name": "FastAPI",
+      "icon": "fastapi",
+      "iconUrl": "/skills/fastapi.svg",
+      "category": "backend",
+      "color": "#009688"
     },
     {
-      name: 'FastAPI',
-      icon: '⚡',
-      iconUrl: 'https://cdn.simpleicons.org/fastapi/009688',
-      category: 'backend',
-      color: '#009688',
+      "name": "React",
+      "icon": "react",
+      "iconUrl": "/skills/react.svg",
+      "category": "frontend",
+      "color": "#61DAFB"
     },
     {
-      name: 'REST APIs',
-      icon: 'API',
-      iconUrl: 'https://cdn.simpleicons.org/openapiinitiative/777777', // closest widely-recognized API brand mark
-      category: 'backend',
-      color: '#777777',
+      "name": "Next.js",
+      "icon": "nextdotjs",
+      "iconUrl": "/skills/nextdotjs.svg",
+      "category": "frontend",
+      "color": "#000000"
     },
     {
-      name: 'Microservices',
-      icon: 'μS',
-      iconUrl: 'https://api.iconify.design/carbon/microservices-1.svg?color=%236B7280',
-      category: 'backend',
-      color: '#6B7280',
+      "name": "Tailwind CSS",
+      "icon": "tailwindcss",
+      "iconUrl": "/skills/tailwindcss.svg",
+      "category": "frontend",
+      "color": "#06B6D4"
     },
     {
-      name: 'gRPC',
-      icon: 'gRPC',
-      iconUrl: 'https://api.iconify.design/logos/grpc.svg',
-      category: 'backend',
-      color: '#4285F4',
-    },
-
-    // Messaging / Real-time
-    {
-      name: 'RabbitMQ',
-      icon: 'MQ',
-      iconUrl: 'https://cdn.simpleicons.org/rabbitmq/FF6600',
-      category: 'backend',
-      color: '#FF6600',
+      "name": "PostgreSQL",
+      "icon": "postgresql",
+      "iconUrl": "/skills/postgresql.svg",
+      "category": "data",
+      "color": "#4169E1"
     },
     {
-      name: 'Celery',
-      icon: 'C',
-      iconUrl: 'https://cdn.simpleicons.org/celery/37814A',
-      category: 'backend',
-      color: '#37814A',
+      "name": "MongoDB",
+      "icon": "mongodb",
+      "iconUrl": "/skills/mongodb.svg",
+      "category": "data",
+      "color": "#47A248"
     },
     {
-      name: 'WebSockets',
-      icon: 'WS',
-      iconUrl: 'https://api.iconify.design/logos/websocket.svg',
-      category: 'backend',
-      color: '#777777',
+      "name": "Redis",
+      "icon": "redis",
+      "iconUrl": "/skills/redis.svg",
+      "category": "data",
+      "color": "#FF4438"
     },
     {
-      name: 'Daphne / ASGI',
-      icon: 'ASGI',
-      iconUrl: 'https://cdn.simpleicons.org/django/6B7280', // ASGI/Daphne has no brand mark; Django mark used as nearest association
-      category: 'backend',
-      color: '#6B7280',
+      "name": "Kafka",
+      "icon": "apachekafka",
+      "iconUrl": "/skills/apachekafka.svg",
+      "category": "architecture",
+      "color": "#000000"
     },
     {
-      name: 'Redis',
-      icon: 'RD',
-      iconUrl: 'https://cdn.simpleicons.org/redis/DC382D',
-      category: 'backend',
-      color: '#DC382D',
-    },
-
-    // Databases / Search
-    {
-      name: 'PostgreSQL',
-      icon: 'PG',
-      iconUrl: 'https://cdn.simpleicons.org/postgresql/336791',
-      category: 'backend',
-      color: '#336791',
+      "name": "RabbitMQ",
+      "icon": "rabbitmq",
+      "iconUrl": "/skills/rabbitmq.svg",
+      "category": "architecture",
+      "color": "#FF6600"
     },
     {
-      name: 'MongoDB',
-      icon: 'M',
-      iconUrl: 'https://cdn.simpleicons.org/mongodb/47A248',
-      category: 'backend',
-      color: '#47A248',
+      "name": "Celery",
+      "icon": "celery",
+      "iconUrl": "/skills/celery.svg",
+      "category": "architecture",
+      "color": "#37814A"
     },
     {
-      name: 'Elasticsearch',
-      icon: 'ES',
-      iconUrl: 'https://cdn.simpleicons.org/elasticsearch/FEC514',
-      category: 'backend',
-      color: '#FEC514',
-    },
-
-    // Frontend
-    {
-      name: 'React',
-      icon: '⚛️',
-      iconUrl: 'https://cdn.simpleicons.org/react/61DAFB',
-      category: 'frontend',
-      color: '#61DAFB',
+      "name": "gRPC",
+      "icon": "grpc",
+      "iconUrl": "/skills/grpc.svg",
+      "category": "backend",
+      "color": "#4285F4"
     },
     {
-      name: 'Next.js',
-      icon: '▲',
-      iconUrl: 'https://cdn.simpleicons.org/nextdotjs/000000/FFFFFF', // black in light mode, white in dark mode
-      category: 'frontend',
-      color: '#FFFFFF',
+      "name": "Docker",
+      "icon": "docker",
+      "iconUrl": "/skills/docker.svg",
+      "category": "tools",
+      "color": "#2496ED"
     },
     {
-      name: 'Vite',
-      icon: '⚡',
-      iconUrl: 'https://cdn.simpleicons.org/vite/646CFF',
-      category: 'frontend',
-      color: '#646CFF',
+      "name": "Kubernetes (K3s)",
+      "icon": "kubernetes",
+      "iconUrl": "/skills/kubernetes.svg",
+      "category": "tools",
+      "color": "#326CE5"
     },
     {
-      name: 'Shopify Hydrogen',
-      icon: 'SH',
-      iconUrl: 'https://cdn.simpleicons.org/shopify/96BF48', // Hydrogen has no separate mark; uses the Shopify logo
-      category: 'frontend',
-      color: '#96BF48',
-    },
-
-    // Cloud / DevOps
-    {
-      name: 'AWS',
-      icon: 'AWS',
-      iconUrl: 'https://api.iconify.design/logos/aws.svg',
-      category: 'tools',
-      color: '#FF9900',
+      "name": "AWS",
+      "icon": "aws",
+      "iconUrl": "/skills/aws.svg",
+      "category": "tools",
+      "color": "#FF9900"
     },
     {
-      name: 'Docker',
-      icon: '🐳',
-      iconUrl: 'https://cdn.simpleicons.org/docker/2496ED',
-      category: 'tools',
-      color: '#2496ED',
+      "name": "Git",
+      "icon": "git",
+      "iconUrl": "/skills/git.svg",
+      "category": "tools",
+      "color": "#F05032"
     },
     {
-      name: 'Kubernetes',
-      icon: 'K8s',
-      iconUrl: 'https://cdn.simpleicons.org/kubernetes/326CE5',
-      category: 'tools',
-      color: '#326CE5',
+      "name": "GitHub Actions",
+      "icon": "githubactions",
+      "iconUrl": "/skills/githubactions.svg",
+      "category": "tools",
+      "color": "#2088FF"
     },
     {
-      name: 'Nginx',
-      icon: 'N',
-      iconUrl: 'https://cdn.simpleicons.org/nginx/009639',
-      category: 'tools',
-      color: '#009639',
+      "name": "Pytest",
+      "icon": "pytest",
+      "iconUrl": "/skills/pytest.svg",
+      "category": "tools",
+      "color": "#0A9EDC"
     },
     {
-      name: 'CI/CD',
-      icon: '⚙️',
-      iconUrl: 'https://cdn.simpleicons.org/githubactions/777777', // CI/CD as a practice has no brand mark; GitHub Actions used as representative
-      category: 'tools',
-      color: '#777777',
+      "name": "MCP",
+      "icon": "modelcontextprotocol",
+      "iconUrl": "/skills/modelcontextprotocol.svg",
+      "category": "ai",
+      "color": "#000000"
     },
     {
-      name: 'Linux',
-      icon: '🐧',
-      iconUrl: 'https://cdn.simpleicons.org/linux/FCC624',
-      category: 'tools',
-      color: '#FCC624',
-    },
-    {
-      name: 'Git',
-      icon: '🌿',
-      iconUrl: 'https://cdn.simpleicons.org/git/F05032',
-      category: 'tools',
-      color: '#F05032',
-    },
-    {
-      name: 'GitHub',
-      icon: 'GH',
-      iconUrl: 'https://cdn.simpleicons.org/github/000000/FFFFFF',
-      category: 'tools',
-      color: '#FFFFFF',
-    },
-
-    // Testing
-    {
-      name: 'Pytest',
-      icon: 'PT',
-      iconUrl: 'https://cdn.simpleicons.org/pytest/0A9EDC',
-      category: 'tools',
-      color: '#0A9EDC',
-    },
-    {
-      name: 'Jest',
-      icon: 'J',
-      iconUrl: 'https://cdn.simpleicons.org/jest/C21325',
-      category: 'tools',
-      color: '#C21325',
-    },
-
-    // Architecture / Concepts
-    {
-      name: 'System Design',
-      icon: 'SD',
-      iconUrl: 'https://api.iconify.design/carbon/chart-network.svg?color=%23777777',
-      category: 'tools',
-      color: '#777777',
-    },
-    {
-      name: 'Data Structures & Algorithms',
-      icon: 'DSA',
-      iconUrl: 'https://api.iconify.design/carbon/data-structured.svg?color=%23777777',
-      category: 'tools',
-      color: '#777777',
-    },
+      "name": "RAG",
+      "icon": "brain-circuit",
+      "category": "ai",
+      "color": "#8B5CF6"
+    }
   ],
 
   // ABOUT
   bio: {
     intro:
-      "Hey, I'm Shaad  a Full-Stack Developer who turns real problems into simple, reliable software.",
-
+      "I'm Shaad, a Python backend and full-stack developer based in Kerala, India.",
     details:
-      "I enjoy building with Python, Django, FastAPI, React, and databases, while constantly learning how to build better systems.",
-
-    currentBuilding: {
+      'I build software from the API and database up to the interface. My work spans multi-tenant SaaS, distributed services, and AI automation, with a focus on reliable execution, testing, and thoughtful access control.',
+    recentProject: {
       name: 'Relay',
       description:
-        ', a multi-tenant AI workflow automation platform focused on FastAPI, microservices, event-driven architecture, RAG, and distributed systems.',
-      url: 'https://github.com/shaad4/relay-workflow-automation',
+        ', a completed AI workflow platform with durable execution, RAG, and an MCP server for ChatGPT and Claude. Built with FastAPI and Next.js, and deployed on Oracle Cloud with K3s.',
+      url: 'https://relay.shaad.site',
+      status: 'completed',
     },
-
     closing:
-      "Always building. Always learning. Open to interesting problems and opportunities.",
+      'BCA graduate. Third place at the Codex Community Hackathon, Calicut. Always learning, and open to meaningful work.',
   },
 
   // FOOTER
@@ -423,6 +317,10 @@ export const portfolioData: PortfolioData = {
     craftedBy: 'Mohammed Shaad N',
 
     inspiredBy: [
+      {
+        name: 'Mohith',
+        url: 'https://www.mohith.xyz/',
+      },
       {
         name: 'Vercel',
         url: 'https://vercel.com',
