@@ -1,21 +1,4 @@
-.play {
-  display: inline-flex;
-  gap: .35rem;
-  align-items: center;
-  min-height: 2.75rem;
-  margin-block: -.5rem;
-  color: var(--text-main);
-  font-weight: 490;
-  text-decoration: underline dashed #8e97a38f;
-  text-underline-offset: .21em;
-  transition: color .2s;
-}
-.play img { transition: transform .4s var(--spring); }
-.play:is(:focus-visible, [data-pressed]) { color: var(--accent); text-decoration-style: solid; }
-.play:is(:focus-visible, [data-pressed]) img { transform: translateY(-10%) rotate(25deg); }
 @media (hover: hover) {
-  .play:hover { color: var(--accent); text-decoration-style: solid; }
-  .play:hover img { transform: translateY(-10%) rotate(25deg); }
   .head button:hover { background: var(--card-hover); }
   .net button:hover::before { background: white; }
 }

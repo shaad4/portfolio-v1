@@ -1,8 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import Image from 'next/image';
-import { useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import styles from './Football.module.css';
 
@@ -25,34 +24,27 @@ function ShootoutSkeleton() {
 
 const Shootout = dynamic(() => import('./Shootout'), { loading: ShootoutSkeleton });
 
-export function Football() {
+export function Football({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    dialog.current?.showModal();
+  }, []);
+
+  function close() {
+    dialog.current?.close();
+  }
 
   return (
-    <>
-      <p>
-        I love football.{' '}
-        <button type="button" className={styles.play} aria-haspopup="dialog"
-          onClick={() => {
-            setPlaying(true);
-            dialog.current?.showModal();
-          }}>
-          Play a penalty shootout
-          <Image src="/favicon.svg" unoptimized width={17} height={17} alt="" draggable={false} />
-        </button>
-      </p>
-      <dialog ref={dialog} className={styles.dialog} aria-label="Penalty shootout"
-        onClose={() => setPlaying(false)}
-        onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
-        <div>
-          <div className={styles.head}>
-            <strong>Penalty shootout</strong>
-            <button type="button" aria-label="Close shootout" onClick={() => dialog.current?.close()}><X size={19} /></button>
-          </div>
-          {playing && <Shootout onDone={() => dialog.current?.close()} />}
+    <dialog ref={dialog} className={styles.dialog} aria-label="Penalty shootout"
+      onClose={onClose} onClick={event => { if (event.target === event.currentTarget) close(); }}>
+      <div>
+        <div className={styles.head}>
+          <strong>Penalty shootout</strong>
+          <button type="button" aria-label="Close shootout" onClick={close}><X size={19} /></button>
         </div>
-      </dialog>
-    </>
+        <Shootout onDone={close} />
+      </div>
+    </dialog>
   );
 }
