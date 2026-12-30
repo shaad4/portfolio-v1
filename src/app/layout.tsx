@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import '@fontsource-variable/inter';
 import './globals.css';
+import { TouchFeedback } from '@/components/ui/TouchFeedback';
 import { ThemeProvider } from '@/providers/ThemeProvider';
 import { portfolioData } from '@/data/portfolioData';
 
@@ -33,6 +34,7 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+          <TouchFeedback />
           {children}
           {preview}
         </ThemeProvider>

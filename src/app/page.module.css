@@ -40,14 +40,9 @@
   border-radius: .55rem;
   transition: background-color .24s, color .22s, transform .25s var(--spring);
 }
-.tabs button[aria-selected=false]:hover { color: var(--text-main); background: color-mix(in srgb, var(--card-hover) 68%, transparent); }
 .tabs button[aria-selected=true] { color: var(--text-main); }
-.tabs button:active { transform: scale(.94); }
+.tabs button:is(:active, [data-pressed]) { transform: scale(.94); }
 .tabs svg { transition: transform .42s var(--spring); }
-.tabs button:nth-child(1):hover svg { transform: rotate(-90deg); }
-.tabs button:nth-child(2):hover svg { transform: translateY(-1px) rotate(-10deg); }
-.tabs button:nth-child(3):hover svg { transform: scaleY(1.25); }
-.tabs button:nth-child(4):hover svg { transform: translateY(-2px); }
 
 .panel { animation: enter .32s var(--ease); }
 @keyframes enter { from { opacity: .2; transform: translateY(4px); } }
@@ -67,4 +62,12 @@
 @container (max-width: 330px) {
   .tabs button { padding-inline: .45rem; }
   .tabs button svg { display: none; }
+}
+
+@media (hover: hover) {
+  .tabs button[aria-selected=false]:hover { color: var(--text-main); background: color-mix(in srgb, var(--card-hover) 68%, transparent); }
+  .tabs button:nth-child(1):hover svg { transform: rotate(-90deg); }
+  .tabs button:nth-child(2):hover svg { transform: translateY(-1px) rotate(-10deg); }
+  .tabs button:nth-child(3):hover svg { transform: scaleY(1.25); }
+  .tabs button:nth-child(4):hover svg { transform: translateY(-2px); }
 }
