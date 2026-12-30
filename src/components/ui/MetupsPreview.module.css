@@ -1,0 +1,110 @@
+.preview {
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 1.65;
+  background: radial-gradient(ellipse at 75% 0%, #7796fe, transparent 60%),
+    linear-gradient(140deg, #3d66e9, #1439b2 70%, #071467);
+  color: #182039;
+  line-height: 1;
+}
+
+.ticket {
+  grid-area: 1 / 1;
+  width: 72cqw;
+  height: 34cqw;
+  transform: translate(5%, -13%) rotate(10deg);
+  filter: drop-shadow(0 .3cqw .4cqw #07134a44) drop-shadow(0 3cqw 3cqw #08144955);
+  transition: transform .55s var(--spring);
+}
+.ticket + .ticket { transform: translate(-4%, 13%) rotate(-7deg); }
+
+/* Cut the notches into the paper so the ticket behind shows through. */
+.paper {
+  display: grid;
+  height: 100%;
+  grid-template-columns: 75% 25%;
+  border-radius: 2.2cqw;
+  background: #ffa178;
+  box-shadow: inset 0 .25cqw .3cqw #fff8;
+  mask: radial-gradient(circle at 75% 0, transparent 1.65cqw, black 1.8cqw) top / 100% 51% no-repeat,
+    radial-gradient(circle at 75% 100%, transparent 1.65cqw, black 1.8cqw) bottom / 100% 51% no-repeat;
+}
+.ticket + .ticket .paper { background: #fffcef; }
+.event {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3.8cqw 4cqw 4.3cqw;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .45cqw;
+  margin-left: -1.2cqw;
+  font-size: 6cqw;
+  font-weight: 680;
+  letter-spacing: -.065em;
+}
+.brand svg { width: 7.5cqw; height: 7.5cqw; color: #1650f2; }
+.calendar {
+  position: absolute;
+  top: 3.8cqw;
+  right: 4cqw;
+  width: 8.4cqw;
+  border-radius: 1cqw;
+  border: .26cqw solid #1650f2;
+  text-align: center;
+  font-size: 4cqw;
+  font-weight: 650;
+  letter-spacing: -.055em;
+  line-height: 1.28;
+}
+.calendar span {
+  display: block;
+  background: #1650f2;
+  color: #fffcef;
+  font: 600 1.95cqw/1.4 monospace;
+  letter-spacing: .08em;
+}
+.event strong {
+  margin-top: 2cqw;
+  font-size: 5.5cqw;
+  letter-spacing: -.055em;
+  font-weight: 560;
+}
+.info {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  font-size: 2.8cqw;
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+.info svg { width: 3.1cqw; height: 3.1cqw; }
+.info svg + svg { margin-left: 2cqw; }
+.stub {
+  display: flex;
+  flex-direction: column;
+  gap: 1.85cqw;
+  margin-block: 2.8cqw;
+  padding: 1.8cqw 2.6cqw;
+  border-left: .35cqw dashed #18203955;
+  font: 2cqw monospace;
+  letter-spacing: .08em;
+  text-align: center;
+  background: linear-gradient(90deg, #1820390d, transparent 15%);
+}
+.barcode {
+  flex: 1;
+  background: repeating-linear-gradient(currentColor 0 .35cqw, transparent .35cqw .84cqw,
+    currentColor .84cqw 1.63cqw, transparent 1.63cqw 1.94cqw, currentColor 1.94cqw 2.21cqw,
+    transparent 2.21cqw 2.55cqw, currentColor 2.55cqw 3.04cqw, transparent 3.04cqw 3.68cqw);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .preview:hover .ticket { transform: translate(7%, -15%) rotate(12deg); }
+  .preview:hover .ticket + .ticket { transform: translate(-6%, 15%) rotate(-9deg); }
+}
