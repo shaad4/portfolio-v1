@@ -68,7 +68,7 @@ export function ProjectDialog({ children }: { children: ReactNode }) {
             <X size={18} strokeWidth={1.8} />
           </button>
         </div>
-        {children}
+        <div className={styles.content}>{children}</div>
       </div>
     </dialog>
   );

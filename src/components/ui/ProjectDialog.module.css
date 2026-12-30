@@ -7,6 +7,7 @@
   max-width: none;
   max-height: 91dvh;
   border: none;
+  padding: 0;
   border-radius: 1.3rem;
   background: var(--bg-body);
   color: var(--text-main);
@@ -22,6 +23,7 @@
 .dialog[data-closing=true] { animation: exit .16s ease-in both; }
 .dialog[data-closing=true]::backdrop { animation: fade .16s ease-in reverse both; }
 .body { position: relative; padding: .5rem; }
+.content { isolation: isolate; }
 .controls { position: sticky; top: .65rem; z-index: 1; height: 0; }
 .grip { display: none; }
 .close {
@@ -49,14 +51,31 @@
     width: 100%;
     max-height: 92dvh;
     border-radius: 1.3rem 1.3rem 0 0;
-    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+@media (max-width: 36rem), (pointer: coarse) and (max-height: 32rem) {
+  /* Clip the sheet once and scroll only the project below the drag handle. */
+  .dialog { overflow: hidden; }
+  .body {
+    display: flex;
+    flex-direction: column;
+    max-height: inherit;
+    padding: 0;
+  }
+  .content {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: .75rem calc(1rem + env(safe-area-inset-bottom));
+    padding: .5rem .5rem calc(.75rem + env(safe-area-inset-bottom));
+    mask-image: linear-gradient(transparent, black .5rem);
   }
   .dialog:not(:has(.grip:active)) { transition: translate .28s var(--ease); }
   .controls {
+    position: relative;
     top: 0;
+    flex: none;
     height: 2.75rem;
-    margin-top: -.5rem;
-    background: var(--bg-body);
+    margin-inline: .5rem;
   }
   .grip {
     position: absolute;
