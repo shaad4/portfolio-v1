@@ -23,11 +23,11 @@
 .dialog[data-closing=true] { animation: exit .16s ease-in both; }
 .dialog[data-closing=true]::backdrop { animation: fade .16s ease-in reverse both; }
 .body { position: relative; padding: .5rem; }
+.controls { position: sticky; top: .65rem; z-index: 1; height: 0; }
+.grip { display: none; }
 .close {
   position: absolute;
-  top: 1.15rem;
-  right: 1.15rem;
-  z-index: 1;
+  right: .65rem;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -52,5 +52,35 @@
     border-radius: 1.3rem 1.3rem 0 0;
     padding-bottom: env(safe-area-inset-bottom);
   }
-  .close { width: 2.5rem; height: 2.5rem; }
+  .dialog:not(:has(.grip:active)) { transition: translate .28s var(--ease); }
+  .controls {
+    top: 0;
+    height: 2.75rem;
+    margin-top: -.5rem;
+    background: var(--bg-body);
+  }
+  .grip {
+    position: absolute;
+    inset: 0 15%;
+    display: grid;
+    place-items: center;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+  }
+  .grip::before {
+    content: '';
+    width: 2.5rem;
+    height: .28rem;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--muted) 35%, transparent);
+  }
+  .close {
+    right: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: transparent;
+    color: var(--secondary);
+    box-shadow: none;
+  }
 }
