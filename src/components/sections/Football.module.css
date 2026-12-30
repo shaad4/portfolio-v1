@@ -65,7 +65,8 @@
 
 .dialog {
   margin: auto;
-  width: min(30rem, 95vw);
+  width: min(30rem, 95vw, max(19rem, 150dvh - 12rem));
+  max-height: calc(100dvh - 1rem);
   max-width: none;
   border-radius: 1.2rem;
   background: var(--bg-body);
@@ -96,7 +97,7 @@
   border-radius: 50%;
 }
 .head button:hover { background: var(--card-hover); }
-.board { flex-wrap: wrap; padding: .65rem .4rem; font-size: .86rem; }
+.board { flex-wrap: wrap; padding: .375rem .4rem; font-size: .86rem; }
 .pips { gap: .25rem; }
 .pips i {
   display: grid;
@@ -112,12 +113,14 @@
 .pips [data-goal=false] { background: var(--secondary); color: var(--bg-body); }
 .again {
   justify-content: center;
-  min-height: 2.75rem;
-  border-radius: .75rem;
+  min-height: 2.4rem;
+  padding-inline: .72rem;
+  border-radius: .6rem;
   color: var(--bg-body);
   background: var(--text-main);
-  width: 100%;
 }
+.again svg { transition: rotate .4s var(--ease); }
+.again:is(:hover, :focus-visible) svg { rotate: -65deg; }
 .field {
   position: relative;
   isolation: isolate;
@@ -194,8 +197,9 @@
   .cheer { animation: cheer .3s var(--spring); }
 }
 @keyframes cheer { from { scale: .8; opacity: 0; } }
-@media (width < 25rem) {
+@media (width < 25rem), (height < 24rem) {
   .board { font-size: .77rem; padding-inline: .1rem; }
+  .again { font-size: .75rem; padding-inline: .55rem; gap: .3rem; }
   .pips { gap: .2rem; }
   .pips i { width: 1rem; height: 1rem; }
   .cheer { font-size: .88rem; gap: .5rem; }
