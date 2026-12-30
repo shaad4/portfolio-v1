@@ -71,6 +71,9 @@
   width: 100%;
   aspect-ratio: 3;
   user-select: none;
+  /* Keep the boat, reflections and broken blocks in the same muted palette. */
+  filter: saturate(.26) contrast(.85) brightness(1.025);
+  mask-image: linear-gradient(transparent, #000b 28%, #000e 58%, black 86%);
 }
 .scene [data-terrain] {
   pointer-events: none;
@@ -83,14 +86,6 @@
 .scene [data-terrain=night] {
   opacity: var(--dusk);
   transition: opacity .65s ease-in-out;
-}
-/* Blend the entire sky, including the foreground palms, into the page. */
-.scene::after {
-  content: '';
-  pointer-events: none;
-  position: absolute;
-  inset: 0 0 69%;
-  background: linear-gradient(var(--bg-body), color-mix(in srgb, var(--bg-body) 82%, transparent) 18%, transparent);
 }
 .birds {
   pointer-events: none;
