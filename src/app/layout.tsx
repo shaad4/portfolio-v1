@@ -25,14 +25,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
+  preview,
 }: Readonly<{
   children: React.ReactNode;
+  preview: React.ReactNode;
 }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           {children}
+          {preview}
         </ThemeProvider>
       </body>
     </html>
