@@ -6,6 +6,7 @@ const cues = {
   'portfolio:kick': 'kick',
   'portfolio:save': 'save',
   'portfolio:goal': 'goal',
+  'portfolio:perfect': 'perfect',
   'portfolio:burst': 'burst',
 } as const;
 type Cue = (typeof cues)[keyof typeof cues];
@@ -36,7 +37,7 @@ function makePlayer(context: AudioContext) {
   const samples = noise.getChannelData(0);
   for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
 
-  function hit(frequency: number, volume: number, duration: number, delay = 0) {
+  function hit(frequency: number, volume: number, duration: number, delay = 0, attack = .002) {
     const start = context.currentTime + delay;
     const source = context.createBufferSource();
     const tone = context.createBiquadFilter();
@@ -45,7 +46,7 @@ function makePlayer(context: AudioContext) {
     tone.type = 'lowpass';
     tone.frequency.value = frequency;
     gain.gain.setValueAtTime(0, start);
-    gain.gain.linearRampToValueAtTime(volume, start + .002);
+    gain.gain.linearRampToValueAtTime(volume, start + attack);
     gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
     source.connect(tone).connect(gain).connect(context.destination);
     source.start(start, Math.random() * (1 - duration), duration);
@@ -85,6 +86,14 @@ function makePlayer(context: AudioContext) {
         hit(950, .21, .18);
         hit(4300, .085, .29, .04);
         hit(2700, .044, .21, .12);
+        break;
+      case 'perfect':
+        // A swell of crowd noise followed by a short scatter of applause.
+        hit(1200, .11, .94, .06, .24);
+        hit(2100, .065, .91, .19, .26);
+        for (let i = 0; i < 18; i++) {
+          hit(1400 + Math.random() * 2000, .08, .1, .13 + i * .047 + Math.random() * .04);
+        }
         break;
       case 'burst':
         hit(460, .43, .3);
