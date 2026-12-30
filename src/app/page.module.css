@@ -54,7 +54,12 @@
     grid-template-columns: 31% minmax(0, 1fr);
   }
 }
+.compactSkeleton { display: none; }
 @media (max-width: 36rem) {
+  .fullSkeleton { display: none; }
+  .compactSkeleton { display: block; padding-top: .5rem; }
+  .pendingTabs { min-height: 2.95rem; }
+  .pendingTabs span { margin-inline: .25rem; height: .875rem; }
   .portfolio { gap: 1.65rem; }
   .tabs { justify-content: space-between; gap: .3rem; border-bottom: 1px solid var(--border-main); margin-bottom: 1rem; }
   .tabs::before { top: auto; bottom: -1px; height: 2px; background: var(--text-main); }
