@@ -1,20 +1,21 @@
+import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { moreWork, portfolioData, projects } from '@/data/portfolioData';
+import { moreWork, projects } from '@/data/portfolioData';
 import type { Project } from '@/types';
 import { ProjectVisual } from '@/components/ui/ProjectVisual';
 import styles from './Projects.module.css';
 
 function ProjectCard({ project }: { project: Project }) {
   const { id, title, liveUrl, githubUrl, highlight } = project;
-  const url = liveUrl ?? githubUrl ?? `${portfolioData.resumeUrl}#page=2`;
+  const url = `/work/${id}`;
 
   return (
     <article className={styles.project} id={`project-${id}`}>
-      <a href={url} className={styles.cover} aria-label={`View ${title}`}>
+      <Link href={url} className={styles.cover} aria-label={`Read about ${title}`}>
         <ProjectVisual kind={id} />
-      </a>
+      </Link>
       <div className={styles.caption}>
-        <h3><a href={url}>{title} <ArrowUpRight size="0.85em" /></a></h3>
+        <h3><Link href={url}>{title} <ArrowUpRight size="0.85em" /></Link></h3>
         {liveUrl && <a href={liveUrl} aria-label={`Visit ${title} live site`}>Live <ArrowUpRight size={16} /></a>}
         {githubUrl && <a href={githubUrl} aria-label={`View ${title} source code`}>Code <ArrowUpRight size={16} /></a>}
       </div>

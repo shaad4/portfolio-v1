@@ -6,6 +6,7 @@ export interface Project {
   liveUrl?: string;
   githubUrl?: string;
   tags: string[];
+  notes: { heading: string; body: string }[];
 }
 
 export interface ContributionDay {
