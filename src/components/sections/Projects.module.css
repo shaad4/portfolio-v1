@@ -65,7 +65,7 @@
 
 @media (max-width: 36rem) {
   .grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-  .heading { margin-bottom: .65rem; }
+  .heading { margin-bottom: .45rem; }
   .caseLink h3 { margin-top: .2rem; }
   .destinations { font-size: .875rem; gap: .75rem; }
   .project:first-child p { font-size: 1rem; }
