@@ -1,0 +1,28 @@
+.portrait {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 2px 1px #16162316);
+}
+:global(.dark) .portrait {
+  filter: drop-shadow(1px 0 #a1abc5) drop-shadow(-1px 0 #a1abc5) drop-shadow(0 -1px #a1abc5) drop-shadow(0 1px #a1abc5);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eyes { transform-origin: 50% 14px; animation: blink 5.6s infinite; }
+  .head { transform-origin: 50% 20px; transition: transform .32s var(--spring); }
+  button:focus-visible .head { transform: translateY(-1px); }
+  button[data-pressed] .head { transform: translateY(1px); }
+  @media (hover: hover) {
+    button:hover .head { transform: rotate(-6deg) translateY(-1px); }
+  }
+  .portrait[data-talking=true] .head { animation: nod .36s var(--ease); }
+}
+@keyframes blink {
+  0%, 45%, 48%, 94%, 97%, 100% { transform: scaleY(1); }
+  46%, 47%, 95%, 96% { transform: scaleY(.28); }
+}
+@keyframes nod {
+  35% { transform: translateY(1px); }
+  65% { transform: translateY(-1.5px); }
+}
