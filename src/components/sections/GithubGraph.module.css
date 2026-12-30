@@ -204,3 +204,29 @@
   .readout strong { font-size: .8rem; }
 }
 @keyframes reveal { from { opacity: 0; transform: translateY(6px); } }
+
+.pendingTotal, .pendingViews {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  color: var(--muted);
+}
+.pendingTotal span { width: min(8.5rem, 41cqi); height: .88rem; }
+.pendingViews span { width: min(4.6rem, 18cqi); height: 1.9rem; border-radius: .48rem; }
+.pendingWeek { position: absolute; top: .75rem; display: grid; gap: .6rem; width: min(8rem, 32cqi); }
+.pendingWeek span { height: .65rem; width: 62%; }
+.pendingWeek span + span { height: .8rem; width: 90%; }
+.pendingRidge {
+  position: absolute;
+  inset: 10% 0 0;
+  clip-path: polygon(0 92%, 8% 90%, 16% 82%, 23% 85%, 31% 72%, 37% 76%, 46% 54%, 51% 65%,
+    59% 45%, 63% 52%, 72% 25%, 76% 39%, 83% 22%, 86% 31%, 93% 5%, 100% 30%, 100% 100%, 0 100%);
+}
+.pendingMonths {
+  margin-top: .42rem;
+  height: 1.1rem;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+.pendingMonths span { width: min(1.25rem, 5cqi); height: .55rem; }
