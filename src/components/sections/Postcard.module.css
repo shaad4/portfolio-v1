@@ -49,12 +49,12 @@
   transition: background .2s;
 }
 .close:hover { background: var(--card-hover); }
-.card header, .card header a, .bottom, .send, .extra summary { display: flex; align-items: center; }
-.card header, .bottom { justify-content: space-between; }
-.card header { margin: 0 1.8rem 1.45rem 0; }
+.heading, .heading a, .bottom, .send, .extra summary { display: flex; align-items: center; }
+.heading, .bottom { justify-content: space-between; }
+.heading { margin: 0 1.8rem 1.45rem 0; }
 .card h2, .sent h3 { font: 500 2.4rem/1.1 Caveat, cursive; letter-spacing: -.025em; color: var(--ink); }
-.card header a { font-size: .875rem; gap: .18rem; margin-top: .3rem; color: var(--secondary); }
-.card header a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.heading a { font-size: .875rem; gap: .18rem; margin-top: .3rem; color: var(--secondary); }
+.heading a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
 .postage {
   position: relative;
   flex: none;
@@ -183,8 +183,8 @@
   .paper { padding: 1.3rem 1.1rem; }
   .pair { grid-template-columns: 1fr; }
   .card h2, .sent h3 { font-size: 1.9rem; }
-  .card header { margin: 0 2.15rem 1.25rem 0; }
-  .card header a { font-size: .8125rem; }
+  .heading { margin: 0 2.15rem 1.25rem 0; }
+  .heading a { font-size: .8125rem; }
   .postage { width: 3.6rem; }
   .stamp { padding: .36rem; }
   .postage svg { display: none; }
@@ -200,7 +200,7 @@
 @media (max-height: 45rem) {
   .card { --gap: .65rem; max-height: 97dvh; }
   .paper { padding-block: 1rem; }
-  .card header { margin-bottom: .875rem; }
+  .heading { margin-bottom: .875rem; }
   .paper label { gap: .24rem; }
   .card textarea[name=message] { height: 5.25rem; }
   .bottom { padding-top: .55rem; }

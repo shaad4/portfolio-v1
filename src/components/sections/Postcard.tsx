@@ -101,7 +101,7 @@ export function Postcard() {
         <button type="button" className={styles.close} aria-label="Close contact form" onClick={() => dialog.current?.close()}>
           <X size={18} aria-hidden="true" />
         </button>
-        <header>
+        <div className={styles.heading}>
           <div>
             <h2 id="card-title">A note for Shaad</h2>
             <a href={`mailto:${portfolioData.email}`}>{portfolioData.email} <ArrowUpRight size={14} aria-hidden="true" /></a>
@@ -115,7 +115,7 @@ export function Postcard() {
               <path d="M1 6Q13 -1 25 6T49 6T73 6T97 6M1 16Q13 9 25 16T49 16T73 16T97 16M1 26Q13 19 25 26T49 26T73 26T97 26" />
             </svg>
           </div>
-        </header>
+        </div>
         {state === 'sent' ? (
           <div className={styles.sent} role="status">
             <MailCheck size={48} strokeWidth={1.5} aria-hidden="true" />
