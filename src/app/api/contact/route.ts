@@ -1,16 +1,33 @@
 import { NextResponse } from 'next/server';
-import { sendContactEmail } from '@/lib/email';
+import { sendContactEmail, type SendEmailPayload } from '@/lib/email';
 import { reasons } from '@/data/contact';
 
 const validReasons = new Set(reasons);
+const liveContact = new URL('https://www.shaadn.in/api/contact');
+const forwarded = 'X-Portfolio-Forwarded';
 
-function configured() {
-  return Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_EMAIL);
+// A preview can use the portfolio's existing delivery service without copying
+// production secrets. Never forward a forwarded request or retry a Resend call.
+function canForward(request: Request) {
+  const { hostname } = new URL(request.url);
+  if (request.headers.has(forwarded) || hostname === liveContact.hostname || process.env.VERCEL_ENV === 'production') {
+    return false;
+  }
+  return process.env.VERCEL_ENV === 'preview' || hostname.endsWith('--preview.chatgpt.site') ||
+    ['localhost', '127.0.0.1', '[::1]', '0.0.0.0'].includes(hostname);
 }
 
-// Only expose delivery availability so a preview can offer a mail draft up front.
-export function GET() {
-  return NextResponse.json({ available: configured() }, { headers: { 'Cache-Control': 'no-store' } });
+async function sendViaPortfolio(payload: SendEmailPayload) {
+  const result = await fetch(liveContact, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', [forwarded]: '1' },
+    body: JSON.stringify(payload),
+    redirect: 'error',
+    signal: AbortSignal.timeout(18_000),
+  });
+  if (!result.ok || (await result.json())?.success !== true) {
+    throw new Error('The portfolio did not confirm delivery.');
+  }
 }
 
 export async function POST(request: Request) {
@@ -47,23 +64,25 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Additional message must be no longer than 2000 characters.' }, { status: 400 });
   }
 
-  if (!configured()) {
-    return NextResponse.json({ error: 'The contact form is temporarily unavailable. Please use the email link instead.' }, { status: 503 });
-  }
-
+  const payload = {
+    name: name.trim(),
+    email: email.trim(),
+    reason,
+    message: message.trim(),
+    additionalMessage: additionalMessage?.trim(),
+  };
   try {
-    await sendContactEmail({
-      name: name.trim(),
-      email: email.trim(),
-      reason,
-      message: message.trim(),
-      additionalMessage: additionalMessage?.trim(),
-    });
-
+    if (process.env.RESEND_API_KEY && process.env.CONTACT_EMAIL) {
+      await sendContactEmail(payload);
+    } else if (canForward(request)) {
+      await sendViaPortfolio(payload);
+    } else {
+      return NextResponse.json({ error: 'Sending is temporarily unavailable. Please try again later.' }, { status: 503 });
+    }
     return NextResponse.json({ success: true });
   } catch {
     return NextResponse.json(
-      { error: 'Your message could not be sent. Please try again or use the email link instead.' },
+      { error: 'Delivery could not be confirmed. Your draft is still here.' },
       { status: 502 },
     );
   }
