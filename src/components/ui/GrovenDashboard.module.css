@@ -1,0 +1,207 @@
+.window {
+  container-type: inline-size;
+  width: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #f6f9f8;
+  color: #142321;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 24% 76%;
+  min-height: 60.6cqw;
+}
+
+.window small {
+  display: block;
+  color: #586762;
+  font-size: 1.9cqw;
+  font-weight: 430;
+  letter-spacing: -.01em;
+}
+
+.bar, .sidebar > div, .heading, .heading span, .requests > div {
+  display: flex;
+  align-items: center;
+}
+
+.bar {
+  justify-content: space-between;
+  height: max(1.5rem, 5.4cqw);
+  padding: 0 3cqw;
+  background: #edf3f1;
+  color: #52645e;
+  font-size: max(.6rem, 1.78cqw);
+}
+
+.bar i {
+  width: 1.8cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ff6559;
+  box-shadow: 3cqw 0 #f8bd38, 6cqw 0 #2ac14e;
+}
+
+.sidebar {
+  padding: 2cqw;
+  color: #3e514c;
+  background: white;
+  box-shadow: .2cqw 0 #071f1410;
+}
+
+.sidebar > div {
+  height: 6.7cqw;
+  padding: 0 1.5cqw;
+  gap: 1.6cqw;
+  font-size: 2.1cqw;
+}
+
+.sidebar svg, .heading svg { width: 2.7cqw; height: 2.7cqw; }
+.sidebar .brand {
+  height: 9cqw;
+  margin-bottom: 2cqw;
+  padding: 0 .6cqw;
+  font-size: 2.8cqw;
+  font-weight: 670;
+  letter-spacing: -.045em;
+  color: #13231f;
+}
+
+.brand svg {
+  width: 5.8cqw;
+  height: 5.8cqw;
+  border-radius: 1.5cqw;
+  background: #008567;
+  color: white;
+}
+
+.brand + div {
+  color: #00664c;
+  background: #e0f5ec;
+  border-radius: 1.3cqw;
+}
+
+.body {
+  display: grid;
+  grid-template-rows: 6cqw 1fr 14cqw;
+  gap: 2.2cqw;
+  padding: 3cqw;
+}
+
+.heading {
+  justify-content: space-between;
+  font-size: 3.7cqw;
+  font-weight: 640;
+  letter-spacing: -.045em;
+}
+
+.heading span {
+  gap: 1cqw;
+  color: #47625a;
+  font-size: 1.95cqw;
+  font-weight: 510;
+  letter-spacing: -.01em;
+}
+
+.requests, .stats > div {
+  background: white;
+  border-radius: 1.7cqw;
+  box-shadow: 0 .4cqw 1.2cqw #052c2005, 0 0 0 .18cqw #082f2110;
+}
+
+.requests { display: grid; grid-auto-rows: minmax(3rem, 1fr); padding-inline: 2.3cqw; }
+.requests > div {
+  --ink: #036f64;
+  --tint: #ddf7f1;
+  font-size: 2.35cqw;
+  gap: 1.7cqw;
+  font-weight: 580;
+}
+.requests > div + div { box-shadow: 0 -.18cqw #e9eeec; }
+.requests > div:nth-child(2) { --ink: #783faf; --tint: #f1e9ff; }
+.requests > div:last-child { --ink: #22703d; --tint: #e4f7e8; }
+.requests small { margin-top: .4cqw; }
+
+.requests > div > svg, .status {
+  color: var(--ink);
+  background: var(--tint);
+}
+
+.requests > div > svg {
+  width: 6.2cqw;
+  height: 6.2cqw;
+  padding: 1.45cqw;
+  border-radius: 1.5cqw;
+}
+
+.status {
+  margin-left: auto;
+  padding: .8cqw 1.6cqw;
+  border-radius: 4cqw;
+  font-size: 1.8cqw;
+  font-weight: 520;
+}
+
+.requests button {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .2rem;
+  min-width: 5rem;
+  min-height: 2.5rem;
+  background: #007558;
+  color: white;
+  border-radius: .5rem;
+  font-size: .7rem;
+  font-weight: 550;
+  transition: background-color .2s, transform .25s var(--spring);
+}
+
+.requests button svg { width: .85rem; height: .85rem; }
+.requests .undo { color: #006349; background: #e0f5ec; }
+.requests button:hover { background: #005c44; }
+.requests .undo:hover { background: #cdeddf; }
+.requests button:active { transform: scale(.95); }
+.requests button:focus-visible { outline: 2px solid #007558; outline-offset: 2px; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6cqw; }
+.stats > div {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  padding: 2cqw;
+  font-size: 3.8cqw;
+  font-weight: 640;
+  letter-spacing: -.05em;
+}
+.stats small { grid-column: 1 / -1; }
+.stats svg { justify-self: end; width: 8.8cqw; color: #009475; }
+
+.stats span { animation: count .3s var(--ease); }
+@keyframes count { from { opacity: .25; transform: translateY(.25em); } }
+
+/* Keep the approval action readable on phones by collapsing navigation to icons. */
+@container (width < 420px) {
+  .workspace { grid-template-columns: 11% 89%; }
+  .sidebar { padding-inline: 1.25cqw; }
+  .sidebar > div { justify-content: center; height: max(1.8rem, 9cqw); }
+  .sidebar span { display: none; }
+  .sidebar div:not(.brand) svg { width: 4cqw; height: 4cqw; }
+  .body { grid-template-rows: 1.6rem 1fr max(3.5rem, 15cqw); }
+  .heading { font-size: max(.85rem, 4.35cqw); }
+  .requests > div { font-size: max(.69rem, 3.5cqw); }
+  .status, .heading span, .window small { font-size: max(.58rem, 2.85cqw); }
+  .stats > div { font-size: max(.95rem, 5.3cqw); }
+  .stats svg { width: 9.5cqw; }
+}
+
+@container (width < 292px) {
+  .requests > div > svg, .heading span { display: none; }
+  .requests button { min-width: 4.3rem; font-size: .65rem; }
+}

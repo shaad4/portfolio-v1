@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { GrovenDashboard } from './GrovenDashboard';
 import type { Project } from '@/types';
 import { LoopPreview } from './LoopPreview';
 import { RelayPreview } from './RelayPreview';
@@ -14,15 +15,7 @@ export function ProjectVisual({ kind }: { kind: Project['id'] }) {
   if (kind === 'groven') {
     return (
       <div className={styles.groven}>
-        <div className={styles.dashboard}>
-          <Image
-            src="/projects/groven.png"
-            width={1777}
-            height={885}
-            sizes="(min-width: 56rem) 900px, 160vw"
-            alt="Groven dashboard showing client requests, status and active projects"
-          />
-        </div>
+        <div className={styles.dashboard}><GrovenDashboard /></div>
       </div>
     );
   }
