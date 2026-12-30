@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Image from 'next/image';
-import { ArrowUpRight, Check, ChevronDown, CircleAlert, LoaderCircle, Mail, MailCheck, Plus, UserRound, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, LoaderCircle, MailCheck, Plus, X } from 'lucide-react';
 import { portfolioData } from '@/data/portfolioData';
 import { reasons } from '@/data/contact';
 import styles from './Postcard.module.css';
@@ -98,77 +98,55 @@ export function Postcard() {
       onClose={close}
       onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
       <div className={styles.paper}>
-        <button type="button" className={styles.close} aria-label="Close contact form" onClick={() => dialog.current?.close()}>
-          <X size={18} aria-hidden="true" />
-        </button>
         <div className={styles.heading}>
+          <button type="button" className={styles.close} aria-label="Close contact form" onClick={() => dialog.current?.close()}>
+            <X size={17} aria-hidden="true" />
+          </button>
+          <div className={styles.stamp} aria-hidden="true">
+            <Image alt="" src="/kerala.webp" width={1152} height={576} sizes="96px" />
+          </div>
           <div>
             <h2 id="card-title">A note for Shaad</h2>
-            <a href={`mailto:${portfolioData.email}`}>{portfolioData.email} <ArrowUpRight size={14} aria-hidden="true" /></a>
-          </div>
-          <div className={styles.postage} aria-hidden="true">
-            <div className={styles.stamp}>
-              <Image alt="" src="/kerala.webp" width={1152} height={576} sizes="112px" />
-              <span>KERALA · IN</span>
-            </div>
-            <svg viewBox="0 0 96 34" fill="none" stroke="currentColor" strokeWidth="1.6">
-              <path d="M1 6Q13 -1 25 6T49 6T73 6T97 6M1 16Q13 9 25 16T49 16T73 16T97 16M1 26Q13 19 25 26T49 26T73 26T97 26" />
-            </svg>
+            <a href={`mailto:${portfolioData.email}`}>{portfolioData.email} <ArrowUpRight size={13} aria-hidden="true" /></a>
           </div>
         </div>
         {state === 'sent' ? (
           <div className={styles.sent} role="status">
-            <MailCheck size={48} strokeWidth={1.5} aria-hidden="true" />
+            <MailCheck size={32} strokeWidth={1.5} aria-hidden="true" />
             <h3>Thanks for writing!</h3>
             <p>Your message is on its way to Shaad.</p>
-            <button type="button" autoFocus className={styles.send} onClick={() => dialog.current?.close()}>
-              <Check size={16} aria-hidden="true" /> Done
-            </button>
+            <button type="button" autoFocus className={styles.send} onClick={() => dialog.current?.close()}>Done</button>
           </div>
         ) : (
           <form onSubmit={submit} onChange={() => { if (error && state === 'ready') setError(''); }}>
             <fieldset disabled={state === 'sending'}>
-              <div className={styles.pair}>
-                <label>Your name
-                  <span className={styles.control}>
-                    <UserRound size={17} aria-hidden="true" />
-                    <input name="name" autoComplete="name" placeholder="Alex Morgan" pattern=".*\S.*" minLength={2} maxLength={100} required />
-                  </span>
-                </label>
-                <label>Your email
-                  <span className={styles.control}>
-                    <Mail size={17} aria-hidden="true" />
-                    <input name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required />
-                  </span>
-                </label>
-              </div>
-              <label>What’s this about?
-                <span className={styles.control}>
-                  <select name="reason" defaultValue={reasons[1]}>
-                    {reasons.map(reason => <option key={reason}>{reason}</option>)}
-                  </select>
-                  <ChevronDown size={16} aria-hidden="true" />
-                </span>
+              <label>Name
+                <input name="name" autoComplete="name" placeholder="Alex Morgan" pattern=".*\S.*" minLength={2} maxLength={100} required />
               </label>
-              <label>Message
-                <textarea name="message" placeholder="Hi Shaad, let’s talk about…" rows={4} onChange={event => setLength(event.target.value.length)}
-                  minLength={5} maxLength={2000} required />
+              <label>Email
+                <input name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required />
               </label>
-              <div className={styles.extra}>
-                <details>
-                  <summary><Plus size={16} aria-hidden="true" />{hasPostscript ? 'Your P.S.' : 'Add a P.S.'}</summary>
-                  <textarea name="additionalMessage" aria-label="Postscript" placeholder="One more thing…" maxLength={2000} rows={2}
-                    onChange={event => setHasPostscript(Boolean(event.target.value.trim()))} />
-                </details>
-                <span>{length} / 2000</span>
-              </div>
+              <label>Subject
+                <select name="reason" defaultValue={reasons[1]}>
+                  {reasons.map(reason => <option key={reason}>{reason}</option>)}
+                </select>
+                <ChevronDown size={15} aria-hidden="true" />
+              </label>
+              <textarea name="message" aria-label="Message" placeholder="Hi Shaad…" rows={5}
+                onChange={event => setLength(event.target.value.length)} minLength={5} maxLength={2000} required />
             </fieldset>
-            {error && <p className={styles.error} role="alert"><CircleAlert size={16} aria-hidden="true" />{error}</p>}
-            <div className={styles.bottom}>
-              <span>{state === 'email' ? 'Finish sending in your email app.' : 'To Kerala, India'}</span>
+            {error && <p className={styles.error} role="alert">{error}</p>}
+            <div className={styles.actions}>
+              <details>
+                <summary><Plus size={15} aria-hidden="true" />{hasPostscript ? 'Your P.S.' : 'Add a P.S.'}</summary>
+                <textarea name="additionalMessage" aria-label="Postscript" placeholder="One more thing…" maxLength={2000} rows={2}
+                  disabled={state === 'sending'} onChange={event => setHasPostscript(Boolean(event.target.value.trim()))} />
+              </details>
+              <span>{length} / 2000</span>
               <button className={styles.send} type="submit" disabled={state === 'sending' || state === 'checking'}>
-                {state === 'sending' ? <LoaderCircle size={17} aria-hidden="true" /> : <Mail size={17} aria-hidden="true" />}
+                {state === 'sending' && <LoaderCircle size={15} aria-hidden="true" />}
                 {state === 'sending' ? 'Sending…' : state === 'email' ? 'Open email app' : 'Send note'}
+                {state === 'email' && <ArrowUpRight size={15} aria-hidden="true" />}
               </button>
             </div>
           </form>
