@@ -8,7 +8,7 @@ import styles from './Football.module.css';
 
 const targets = ['far left', 'left', 'center', 'right', 'far right'];
 
-export default function Shootout() {
+export default function Shootout({ onDone }: { onDone: () => void }) {
   const pitch = useRef<HTMLCanvasElement>(null);
   const net = useRef<HTMLDivElement>(null);
   const game = useRef<ReturnType<typeof penaltyGame> | null>(null);
@@ -109,13 +109,7 @@ export default function Shootout() {
           {message} <span>{result.speed} km/h</span>
         </div>}
       </div>
-      <Scorecard shots={shots} result={result} charging={charging} onReplay={() => {
-        game.current?.reset();
-        setShots([]);
-        setBusy(false);
-        setResult(null);
-        net.current?.querySelectorAll('button')[2].focus();
-      }} />
+      <Scorecard shots={shots} result={result} charging={charging} onDone={onDone} />
     </>
   );
 }

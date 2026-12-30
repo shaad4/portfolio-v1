@@ -8,7 +8,17 @@
   filter: drop-shadow(1px 0 #a1abc5) drop-shadow(-1px 0 #a1abc5) drop-shadow(0 -1px #a1abc5) drop-shadow(0 1px #a1abc5);
 }
 
+.wave { display: none; }
+@media (width < 56rem) {
+  .portrait[data-talking=false] .wave { display: block; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  @media (width < 56rem) {
+    .wave { transform-origin: 24px 25px; animation: raise 6s .6s both infinite; }
+    .hand { transform-origin: 30px 20px; animation: wave 6s .6s infinite; }
+    .portrait[data-talking=false] .head { animation: tilt 6s .6s infinite; }
+  }
   .eyes { transform-origin: 50% 14px; animation: blink 5.6s infinite; }
   .head { transform-origin: 50% 20px; transition: transform .32s var(--spring); }
   button:focus-visible .head { transform: translateY(-1px); }
@@ -25,4 +35,18 @@
 @keyframes nod {
   35% { transform: translateY(1px); }
   65% { transform: translateY(-1.5px); }
+}
+
+@keyframes raise {
+  0%, 25%, 100% { opacity: 0; transform: rotate(50deg) scale(.55); }
+  4%, 21% { opacity: 1; transform: none; }
+}
+@keyframes wave {
+  4%, 12%, 20% { transform: rotate(22deg); }
+  8%, 16% { transform: rotate(-20deg); }
+  0%, 24%, 100% { transform: none; }
+}
+@keyframes tilt {
+  0%, 24%, 100% { transform: none; }
+  6%, 18% { transform: translateY(-1px) rotate(-7deg); }
 }

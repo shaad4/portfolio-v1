@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useRef, type PointerEvent } from 'react';
+import { useEffect, useRef, type PointerEvent, type Ref } from 'react';
 import { burstDuration, drawBurst, drawCracks, fragments } from './blockEffects';
 import { backwaterScene } from './backwaterScene';
 import { silhouette } from './backwaterWorld';
 import styles from './BlockBurst.module.css';
 
 const holdTime = 520;
+const repeatDelay = 1100;
 const firmPressure = .75;
 
 type Point = { x: number; y: number };
@@ -19,7 +20,15 @@ function vibrate() {
   }
 }
 
-export function BlockBurst({ onTap, night }: { night: boolean; onTap: (point: Point) => void }) {
+type Props = {
+  night: boolean;
+  onTap: (point: Point) => void;
+  /** Return true to keep mining while the pointer stays down. */
+  onBlast: (keyboard: boolean) => boolean;
+  terrainRef: Ref<HTMLButtonElement>;
+};
+
+export function BlockBurst({ onTap, onBlast, night, terrainRef }: Props) {
   const terrain = useRef<HTMLCanvasElement>(null);
   const scene = useRef<ReturnType<typeof backwaterScene> | null>(null);
 
@@ -33,10 +42,24 @@ export function BlockBurst({ onTap, night }: { night: boolean; onTap: (point: Po
   const canvas = useRef<HTMLCanvasElement>(null);
   const outline = useRef<SVGSVGElement>(null);
   const frame = useRef(0);
-  const press = useRef<(Point & { id: number; firm: boolean }) | null>(null);
+  const press = useRef<(Point & { id: number; firm: boolean; blasted: boolean }) | null>(null);
+  const repeat = useRef(0);
   const pendingPulse = useRef<number | null>(null);
 
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  useEffect(() => {
+    function stop() {
+      window.clearTimeout(repeat.current);
+      cancelAnimationFrame(frame.current);
+      if (canvas.current) canvas.current.width = 1;
+      press.current = null;
+      pendingPulse.current = null;
+    }
+    window.addEventListener('blur', stop);
+    return () => {
+      window.removeEventListener('blur', stop);
+      stop();
+    };
+  }, []);
 
   function pointAt(event: PointerEvent<HTMLButtonElement>) {
     const world = scene.current, ground = terrain.current, mark = outline.current;
@@ -61,10 +84,11 @@ export function BlockBurst({ onTap, night }: { night: boolean; onTap: (point: Po
     const ground = terrain.current;
     if (!ctx || !world || !ground) return;
     outline.current!.style.display = 'none';
-    cancelAnimationFrame(frame.current);
     const bounds = layer.parentElement!.getBoundingClientRect();
     const pixel = bounds.width / ground.width;
-    const target = world.pick((x - bounds.left) / pixel, (y - bounds.top) / pixel);
+    const target = world.strikeAt((x - bounds.left) / pixel, (y - bounds.top) / pixel);
+    if (!target) return;
+    cancelAnimationFrame(frame.current);
     const size = Math.max(196, 384 * pixel);
     const scale = pixel * 480 / size;
     layer.style.width = size + 'px';
@@ -76,7 +100,9 @@ export function BlockBurst({ onTap, night }: { night: boolean; onTap: (point: Po
     const shape = target.id.startsWith('sky/') ? new Path2D('M-16 -16h32v32h-32Z') : world.face;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const burst = () => {
-      press.current = null;
+      const cluster = world.cluster(target);
+      if (press.current) press.current.blasted = true;
+      if (!cluster.length) return;
       window.dispatchEvent(new Event('portfolio:burst'));
       if (!reduced) {
         // A first touch can unlock vibration only on release.
@@ -84,9 +110,12 @@ export function BlockBurst({ onTap, night }: { night: boolean; onTap: (point: Po
           pendingPulse.current = pointer;
         } else vibrate();
       }
-      const cluster = world.cluster(target);
       const pieces = reduced ? null : fragments(ground, target, cluster, scale);
       world.mine(cluster, reduced);
+      const keepDigging = onBlast(pointer === undefined);
+      if (keepDigging && pointer !== undefined) {
+        repeat.current = window.setTimeout(() => start(x, y, pointer, 0), repeatDelay);
+      }
       ctx.clearRect(-240, -288, 480, 480);
       if (!pieces) return;
       const begin = performance.now();
@@ -101,7 +130,6 @@ export function BlockBurst({ onTap, night }: { night: boolean; onTap: (point: Po
     };
 
     if (pointer === undefined || duration === 0) return burst();
-    press.current = { id: pointer, x, y, firm: duration < holdTime };
     const begin = performance.now();
     const charge = (now: number) => {
       const progress = (now - begin) / duration;
@@ -114,8 +142,11 @@ export function BlockBurst({ onTap, night }: { night: boolean; onTap: (point: Po
 
   function cancel(event: PointerEvent<HTMLButtonElement>) {
     if (pendingPulse.current === event.pointerId) pendingPulse.current = null;
-    if (press.current?.id !== event.pointerId) return;
+    const point = press.current;
+    if (point?.id !== event.pointerId) return;
+    window.clearTimeout(repeat.current);
     press.current = null;
+    if (point.blasted) return;
     cancelAnimationFrame(frame.current);
     canvas.current!.width = 1;
   }
@@ -123,15 +154,16 @@ export function BlockBurst({ onTap, night }: { night: boolean; onTap: (point: Po
   return (
     <>
       <canvas className={styles.landscape} ref={terrain} aria-hidden />
-      <button type="button" className={styles.terrain} data-silent=""
+      <button type="button" ref={terrainRef} className={styles.terrain} data-silent=""
         aria-label="Hold to break blocks in the Kerala backwaters"
         onContextMenu={event => event.preventDefault()}
         onPointerDown={event => {
-          if (event.button !== 0 || !event.isPrimary) return;
+          if (event.button !== 0 || !event.isPrimary || press.current) return;
           event.currentTarget.setPointerCapture(event.pointerId);
           // Some touchscreens report maximum pressure for every contact, even a tap.
           const firm = event.pressure >= firmPressure;
           const duration = event.pointerType === 'touch' ? 185 : 0;
+          press.current = { id: event.pointerId, x: event.clientX, y: event.clientY, firm, blasted: false };
           start(event.clientX, event.clientY, event.pointerId, firm ? duration : holdTime);
         }}
         onPointerMove={event => {
@@ -139,7 +171,7 @@ export function BlockBurst({ onTap, night }: { night: boolean; onTap: (point: Po
           const point = press.current;
           if (point?.id !== event.pointerId) return;
           if (Math.hypot(event.clientX - point.x, event.clientY - point.y) > 14) cancel(event);
-          else if (!point.firm && event.pressure >= firmPressure) start(point.x, point.y, point.id, 0);
+          else if (!point.blasted && !point.firm && event.pressure >= firmPressure) start(point.x, point.y, point.id, 0);
         }}
         onPointerUp={event => {
           if (pendingPulse.current === event.pointerId) {
@@ -149,13 +181,17 @@ export function BlockBurst({ onTap, night }: { night: boolean; onTap: (point: Po
           const point = press.current;
           if (point?.id !== event.pointerId) return;
           cancel(event);
+          if (point.blasted) return;
           const rect = event.currentTarget.getBoundingClientRect();
           onTap({ x: (point.x - rect.left) / rect.width, y: (point.y - rect.top) / rect.height });
         }}
         onPointerCancel={cancel} onLostPointerCapture={cancel}
+        onKeyDown={event => {
+          if (event.key === 'Enter' && event.repeat) event.preventDefault();
+        }}
         onClick={event => {
           // Keyboard and assistive activation don't require a timed hold.
-          if (event.detail !== 0) return;
+          if (event.detail !== 0 || press.current) return;
           const box = event.currentTarget.getBoundingClientRect();
           start(box.left + box.width * .13, box.top + box.height * .85);
         }}>

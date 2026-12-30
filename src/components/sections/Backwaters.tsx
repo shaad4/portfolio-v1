@@ -1,9 +1,12 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useTheme } from 'next-themes';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowUp, Mail } from 'lucide-react';
+import { Football } from './Football';
+import { blastGoal, streakWindow, useBlastStreak } from './useBlastStreak';
 import styles from './Backwaters.module.css';
 
 const BlockBurst = lazy(() => import('./BlockBurst').then(module => ({ default: module.BlockBurst })));
@@ -12,6 +15,22 @@ export function Backwaters() {
   const { resolvedTheme } = useTheme();
   const [across, setAcross] = useState(false);
   const [inverted, setInverted] = useState(false);
+
+  const { count, record, reset } = useBlastStreak();
+  const unlocked = count === blastGoal;
+  const terrain = useRef<HTMLButtonElement>(null);
+  const play = useRef<HTMLButtonElement>(null);
+  const fromKeyboard = useRef(false);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    if (unlocked && fromKeyboard.current) play.current?.focus();
+  }, [unlocked]);
+
+  function onBlast(keyboard: boolean) {
+    fromKeyboard.current = keyboard;
+    return record();
+  }
 
   const scene = useRef<HTMLDivElement>(null);
   const [nearby, setNearby] = useState(false);
@@ -61,12 +80,26 @@ export function Backwaters() {
               Day view
             </span>
           </button>
-          <span className={styles.hint}>
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M3 1h6v1h2v1h2v2h1v2h1v6h-1v-3h-1V8h-2V6H9V4H7V3H5V2H3zM8 6h2v2H8v2H6v2H4v2H2v1H0v-2h2v-2h2V9h2V7h2z" />
-            </svg>
-            Hold to blast
-          </span>
+          <div className={styles.hint}>
+            {unlocked ? (
+              <button ref={play} type="button" className={styles.reward} aria-haspopup="dialog"
+                aria-label="Play one penalty shootout, five kicks"
+                onKeyDown={event => { if (event.key === 'Enter' && event.repeat) event.preventDefault(); }}
+                onClick={() => setPlaying(true)}>
+                <Image src="/favicon.svg" width={17} height={17} unoptimized alt="" />
+                Shootout
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l9-6z" /></svg>
+              </button>
+            ) : (
+              <span key={count} className={count ? styles.streak : undefined}
+                style={{ animationDuration: streakWindow + 'ms' }}>
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M3 1h6v1h2v1h2v2h1v2h1v6h-1v-3h-1V8h-2V6H9V4H7V3H5V2H3zM8 6h2v2H8v2H6v2H4v2H2v1H0v-2h2v-2h2V9h2V7h2z" />
+                </svg>
+                {count ? `Streak ${count}/${blastGoal}` : 'Hold to blast'}
+              </span>
+            )}
+          </div>
         </div>
         <div className={styles.links}>
           <a href="#connect" aria-haspopup="dialog" aria-label="Write a note">
@@ -75,12 +108,16 @@ export function Backwaters() {
           <Link href="#top" prefetch={false} aria-label="Back to top"><span>Back to top</span> <ArrowUp size={15} /></Link>
         </div>
       </div>
+      <span className="sr-only" role="status">
+        {unlocked ? 'Penalty shootout unlocked. One round of five kicks.' :
+          count > 0 ? `${count} of ${blastGoal} blasts. Keep going!` : ''}
+      </span>
       <div ref={scene} className={styles.scene}>
         {nearby ? (
           <Suspense fallback={shoreline}>
             <div className={styles.glints} />
             <div className={styles.boat} />
-            <BlockBurst night={(resolvedTheme === 'dark') !== inverted} onTap={({ x, y }) => {
+            <BlockBurst terrainRef={terrain} onBlast={onBlast} night={(resolvedTheme === 'dark') !== inverted} onTap={({ x, y }) => {
               // The short-tap targets follow the channel and lighthouse in both scenes.
               if (x > .23 && x < .81 && y > .62 && y < .87) setAcross(value => !value);
               if (x > .8 && x < .91 && y > .12 && y < .62) setInverted(value => !value);
@@ -88,6 +125,11 @@ export function Backwaters() {
           </Suspense>
         ) : shoreline}
       </div>
+      {playing && <Football onClose={() => {
+        setPlaying(false);
+        reset();
+        terrain.current?.focus({ preventScroll: true });
+      }} />}
     </footer>
   );
 }

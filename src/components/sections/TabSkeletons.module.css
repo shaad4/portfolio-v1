@@ -56,7 +56,7 @@ li .paragraph span:first-child { width: 46%; }
   li .paragraph span:nth-child(2):not(:last-child) { display: none; }
 }
 @container (min-width: 34rem) {
-  .copy > .paragraph span:nth-child(2):not(:last-child),
+  .copy > .paragraph span:nth-child(2),
   .copy > .paragraph span:nth-last-child(4) { display: none; }
   /* The photo leaves less space for the introduction. */
   .copy .copy > .paragraph span:nth-last-child(4) { display: block; }

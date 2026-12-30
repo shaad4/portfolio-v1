@@ -1,4 +1,4 @@
-import { Check, RotateCcw, Trophy, X } from 'lucide-react';
+import { Check, Trophy, X } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { rounds, type Result } from './penalty';
 import styles from './Scorecard.module.css';
@@ -7,7 +7,7 @@ type Props = {
   shots: Result[];
   result: Result | null;
   charging: boolean;
-  onReplay: () => void;
+  onDone: () => void;
 };
 
 function PerfectGame() {
@@ -32,7 +32,7 @@ function PerfectGame() {
   );
 }
 
-export function Scorecard({ shots, result, charging, onReplay }: Props) {
+export function Scorecard({ shots, result, charging, onDone }: Props) {
   const goals = shots.filter(shot => shot.goal).length;
   const finished = shots.length === rounds;
   const perfect = goals === rounds;
@@ -58,8 +58,8 @@ export function Scorecard({ shots, result, charging, onReplay }: Props) {
           })}
         </ol>
         {finished ? (
-          <button type="button" className={styles.again} onClick={onReplay}>
-            <RotateCcw size={14} /> Play again
+          <button type="button" className={styles.done} onClick={onDone}>
+            Done
           </button>
         ) : (
           <div className={styles.instructions}>

@@ -43,6 +43,17 @@ export function PixelShaad({ talking }: { talking: boolean }) {
         <path fill="#514958" d="M4 6h3V5h2v1H8v1H4zM10 3h2V2h3v1h-2v1h-3zM19 4h2v1h-2z" />
         <path fill="#242333" d="M10 6h2V5h2v1h-1v1h-3zM6 8h2v1H6zM20 8h2v2h-1V9h-1z" />
       </g>
+      {/* The mobile greeting pivots at the cuff, just outside the shoulder. */}
+      <g className={styles.wave}>
+        <path fill="#191b2c" d="M23 23h3v-2h2v-2h4v5h-2v2h-7z" />
+        <path fill="#688de0" d="M25 24h2v-2h3v1h-1v2h-4z" />
+        <path fill="#dae7ff" d="M27 21h2v1h2v1h-2v-1h-2z" />
+        <g className={styles.hand}>
+          <path fill="#211b26" d="M26 14h2v-4h2V9h3v1h2v2h1v5h-1v2h-2v2h-5v-3h-1v-1h-1z" />
+          <path fill="#cb7950" d="M27 15h2v-4h1v4h1v-5h1v5h1v-4h1v4h1v2h-1v1h-2v2h-3v-3h-1v-1h-1z" />
+          <path fill="#ffbf83" d="M27 15h2v-4h1v4h1v-5h1v5h1v-4h1v5h-1v1h-1v1h-3v-2h-2z" />
+        </g>
+      </g>
     </svg>
   );
 }

@@ -3,19 +3,52 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { ArrowUpRight, RefreshCw, X } from 'lucide-react';
 import { PixelShaad } from '@/components/ui/PixelShaad';
-import { techFacts } from '@/data/techFacts';
+import { techFacts, type TechFact } from '@/data/techFacts';
+import { createFactDeck, factDay } from '@/lib/factDeck';
 import styles from './AvatarFacts.module.css';
 
 export function AvatarFacts() {
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const id = useId();
-  const [index, setIndex] = useState(-1);
+  const deck = useRef(createFactDeck(techFacts));
+  const [fact, setFact] = useState<TechFact | null>(null);
   const [open, setOpen] = useState(false);
-  const fact = techFacts[index];
+
+  useEffect(() => {
+    const controller = new AbortController();
+    let timer: number;
+    let requestedDay: number;
+
+    async function refresh() {
+      const now = Date.now();
+      const { day, nextMidnight } = factDay(now);
+      if (day === requestedDay) return;
+      requestedDay = day;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(refresh, nextMidnight - now + 50);
+
+      try {
+        const response = await fetch('/api/facts', { signal: controller.signal });
+        if (!response.ok) return;
+        const data = await response.json();
+        if (data.day === day && Array.isArray(data.facts)) deck.current.add(day, data.facts);
+      } catch {
+        // The daily selection of bundled facts is always available.
+      }
+    }
+
+    refresh();
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', refresh);
+      controller.abort();
+    };
+  }, []);
 
   function next() {
-    setIndex(current => (current + 1) % techFacts.length);
+    setFact(deck.current.draw(factDay(Date.now()).day));
     setOpen(true);
   }
 
@@ -46,7 +79,7 @@ export function AvatarFacts() {
       <button type="button" ref={trigger} className={styles.trigger} aria-expanded={open}
         aria-controls={id} onClick={next}
         aria-label={open ? 'Did you know? Show another tech fact' : 'Did you know? Show a tech fact'}>
-        <PixelShaad key={index} talking={open} />
+        <PixelShaad key={fact?.url} talking={open} />
         <span className={styles.hint} aria-hidden="true">
           <svg viewBox="0 0 42 26" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
             <path d="M40 5C29 3 11 4 3 22m-1-9 1 10 10-5" />
@@ -55,7 +88,7 @@ export function AvatarFacts() {
         </span>
       </button>
       <div id={id} hidden={!open} className={styles.bubble}>
-        {open && (
+        {open && fact && (
           <>
             <div className={styles.heading}>
               <svg width="17" height="17" viewBox="0 0 17 17" fill="currentColor" aria-hidden="true">
@@ -64,7 +97,7 @@ export function AvatarFacts() {
               {fact.topic}
               <button type="button" aria-label="Close fact" onClick={close}><X size={17} /></button>
             </div>
-            <p key={index}>{fact.text}</p>
+            <p key={fact.url}>{fact.text}</p>
             <div className={styles.actions}>
               <a href={fact.url} target="_blank" rel="noopener noreferrer" aria-label={`Source: ${fact.source} (opens in a new tab)`}>
                 {fact.source} <ArrowUpRight size={14} />
@@ -74,7 +107,7 @@ export function AvatarFacts() {
           </>
         )}
       </div>
-      <span role="status" className="sr-only">{open && fact.text}</span>
+      <span role="status" className="sr-only">{open && fact?.text}</span>
     </div>
   );
 }

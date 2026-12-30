@@ -1,5 +1,12 @@
-// Keep the football opener personal, then mix in computing history between AI stories.
-export const techFacts = [
+export type TechFact = {
+  topic: string;
+  text: string;
+  source: string;
+  url: string;
+};
+
+// These also work instantly before the daily research feed arrives.
+export const techFacts: TechFact[] = [
   {
     topic: 'AI & football',
     text: 'Liverpool FC experts preferred an AI’s suggested setup to the one used on the pitch for 45 of 50 corner kicks.',
@@ -89,5 +96,41 @@ export const techFacts = [
     text: 'An AI discovered a faster way to sort tiny lists. Its code sped up sorting short lists in a widely used C++ library by up to 70%.',
     source: 'Google DeepMind',
     url: 'https://deepmind.google/blog/alphadev-discovers-faster-sorting-algorithms/',
+  },
+  {
+    topic: 'AI & space',
+    text: 'On two drives, NASA’s Perseverance rover travelled 456 metres on Mars using waypoints planned by AI.',
+    source: 'NASA JPL',
+    url: 'https://www.jpl.nasa.gov/news/nasas-perseverance-rover-completes-first-ai-planned-drive-on-mars/',
+  },
+  {
+    topic: 'AI & sport',
+    text: 'A table tennis robot beat every beginner it faced. Overall, it won 13 of 29 matches against humans.',
+    source: 'Research paper',
+    url: 'https://arxiv.org/abs/2408.03906',
+  },
+  {
+    topic: 'AI & poetry',
+    text: 'In one experiment, Claude planned the rhyme “rabbit” before it even began writing that line of poetry.',
+    source: 'Anthropic',
+    url: 'https://www.anthropic.com/research/tracing-thoughts-language-model',
+  },
+  {
+    topic: 'AI & nature',
+    text: 'DolphinGemma predicts the next sound in a dolphin call much like a chatbot predicts the next word.',
+    source: 'Google',
+    url: 'https://blog.google/innovation-and-ai/products/dolphingemma/',
+  },
+  {
+    topic: 'AI agents',
+    text: 'When Anthropic put an AI in charge of a small shop, it gave away a tungsten cube for free.',
+    source: 'Anthropic',
+    url: 'https://www.anthropic.com/research/project-vend-1',
+  },
+  {
+    topic: 'AI & computing',
+    text: 'An AI found a way to schedule jobs that freed up an average of 0.7% of Google’s global computing capacity.',
+    source: 'Google DeepMind',
+    url: 'https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/',
   },
 ];
