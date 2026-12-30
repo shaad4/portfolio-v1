@@ -5,7 +5,7 @@ export function ProjectSkeleton({ preview = false }: { preview?: boolean }) {
     <div role="status" className={styles.detail}>
       <span className="sr-only" id="project-title">Loading project</span>
       <div aria-hidden="true">
-        <div className={`skeleton ${styles.visual} aspect-[1.55] min-h-64`} />
+        <div className={`skeleton ${styles.visual} w-full aspect-[1.55] min-h-64`} />
         <div className={styles.body}>
           <div className={styles.header}>
             <span className="skeleton h-6 w-[30%] max-w-32" />
