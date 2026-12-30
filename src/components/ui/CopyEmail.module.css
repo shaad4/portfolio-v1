@@ -1,8 +1,8 @@
 .copy { position: relative; display: grid; place-items: center; color: var(--muted); width: 1.9rem; height: 1.9rem; border-radius: 6px; }
 .copy[data-pressed] { background: var(--card-hover); }
 .copy svg { animation: pop .3s var(--spring); }
+.copy span { position: absolute; }
 .copy span:not(:empty) {
-  position: absolute;
   display: flex;
   align-items: center;
   right: 0;
