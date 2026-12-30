@@ -18,6 +18,17 @@ export function Postcard() {
 
   useEffect(() => {
     const card = dialog.current!;
+    async function checkDelivery() {
+      try {
+        const response = await fetch('/api/contact', { signal: AbortSignal.timeout(5000) });
+        if (response.ok && (await response.json()).available) {
+          setState('ready');
+          return;
+        }
+      } catch { /* Offline visitors can keep writing and use their email app. */ }
+      setState('email');
+    }
+
     function sync() {
       if (window.location.hash === '#connect') {
         if (!card.open) card.showModal();
@@ -31,17 +42,6 @@ export function Postcard() {
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
   }, []);
-
-  async function checkDelivery() {
-    try {
-      const response = await fetch('/api/contact', { signal: AbortSignal.timeout(5000) });
-      if (response.ok && (await response.json()).available) {
-        setState('ready');
-        return;
-      }
-    } catch { /* Offline visitors can keep writing and use their email app. */ }
-    setState('email');
-  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
