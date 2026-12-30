@@ -2,55 +2,44 @@
   position: absolute;
   display: grid;
   place-items: center;
-  top: -.25rem;
-  left: -5rem;
-  width: 3.5rem;
-  height: 3.5rem;
+  top: 0;
+  left: -4rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: 50%;
   touch-action: manipulation;
   user-select: none;
 }
-.kick img { width: 78%; position: relative; }
-.hint {
-  position: absolute;
-  top: 100%;
-  right: 82%;
-  display: flex;
-  align-items: flex-end;
-  gap: .2rem;
-  white-space: nowrap;
-  color: var(--accent);
-  font: 500 1.1rem/1 Caveat, cursive;
-  transform: rotate(-9deg);
+.kick img {
+  width: 2rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #fff9;
   transition: transform .35s var(--spring);
 }
-.hint svg { transform: translateY(-.22rem); }
-.kick:is(:hover,:focus-visible) .hint { transform: rotate(-5deg) translate(2px,-3px); }
-@media (width < 84rem) {
-  .hint { display: none; }
+.hint {
+  position: absolute;
+  top: calc(100% + .45rem);
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: .75rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
 }
+.kick:is(:hover,:focus-visible) .hint { opacity: 1; }
+.kick:is(:hover,:focus-visible) img { transform: translateY(-8%) rotate(18deg); }
+.kick:active img { transform: scale(.9); }
 @media (max-width: 74rem) {
   .kick { left: auto; right: .75rem; }
 }
 @media (width < 56rem) {
-  .kick { width: 2.75rem; height: 2.75rem; left: -.3rem; top: -4rem; }
+  .kick { top: -4rem; left: -.5rem; right: auto; }
+  .kick img { width: 1.7rem; }
+  .hint { left: calc(100% + .5rem); top: auto; }
 }
-@media (24rem <= width < 56rem) {
-  .hint {
-    display: flex;
-    top: 42%;
-    left: 104%;
-    right: auto;
-    gap: .1rem;
-    font-size: 1rem;
-    transform: rotate(-5deg);
-  }
-  .hint svg { order: -1; width: 1.6rem; transform: scaleX(-1); }
+@media (width < 24rem) {
+  .hint { display: none; }
 }
-.turf { position: absolute; bottom: 0; width: 100%; }
-.kick img { transition: transform .45s var(--spring); }
-.kick:is(:hover,:focus-visible) img { transform: translateY(-16%) rotate(24deg); }
-.kick:active img { transform: scale(.9); }
 
 .dialog {
   margin: auto;

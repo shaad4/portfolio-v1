@@ -108,19 +108,8 @@ export function Football() {
           setPlaying(true);
           dialog.current?.showModal();
         }}>
-        <span className={styles.hint} aria-hidden="true">
-          kick me
-          <svg width="39" height="22" viewBox="0 0 39 22" fill="none" stroke="currentColor"
-            strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M1 9Q22 31 37 2M29 5l8-3 .5 9"/>
-          </svg>
-        </span>
-        <svg className={styles.turf} aria-hidden viewBox="0 0 60 16" fill="none" strokeLinecap="round">
-          <ellipse cx="30" cy="11" rx="23" ry="4" fill="#40b078" opacity=".2"/>
-          <ellipse cx="30" cy="10" rx="16" ry="3" fill="#1f433f" opacity=".35"/>
-          <path d="M10 10L6 5M12 10L11 3M47 10L50 4M49 11L55 8" stroke="#32a16c" strokeWidth="2"/>
-        </svg>
-        <Image src="/favicon.svg" width={44} height={44} alt="" draggable={false} />
+        <span className={styles.hint} aria-hidden="true">Kick me</span>
+        <Image src="/favicon.svg" width={32} height={32} alt="" draggable={false} />
       </button>
       <dialog ref={dialog} className={styles.dialog} aria-label="Penalty shootout"
         onClose={() => setPlaying(false)}
