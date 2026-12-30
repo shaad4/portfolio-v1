@@ -11,11 +11,13 @@ function ProjectCard({ project }: { project: Project }) {
 
   return (
     <article className={styles.project} id={`project-${id}`}>
-      <Link href={url} className={styles.cover} aria-label={`Read about ${title}`}>
-        <ProjectVisual kind={id} />
+      <Link href={url} className={styles.caseLink}>
+        <div className={styles.cover} aria-hidden="true">
+          <ProjectVisual kind={id} />
+        </div>
+        <h3>{title} <ArrowUpRight size="0.85em" /></h3>
       </Link>
-      <div className={styles.caption}>
-        <h3><Link href={url}>{title} <ArrowUpRight size="0.85em" /></Link></h3>
+      <div className={styles.destinations}>
         {liveUrl && <a href={liveUrl} aria-label={`Visit ${title} live site`}>Live <ArrowUpRight size={16} /></a>}
         {githubUrl && <a href={githubUrl} aria-label={`View ${title} source code`}>Code <ArrowUpRight size={16} /></a>}
       </div>

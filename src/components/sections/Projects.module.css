@@ -1,4 +1,4 @@
-.heading, .caption, .caption a, .heading a, .more a {
+.heading, .destinations, .destinations a, .caseLink h3, .heading a, .more a {
   display: flex;
   align-items: center;
 }
@@ -7,13 +7,13 @@
 .heading h2 { display: flex; align-items: center; flex: 1; gap: inherit; }
 .heading h2::after { content: ''; flex: 1; height: 1px; background: var(--border-main); }
 
-.heading h2, .more h2, .caption h3 {
+.heading h2, .more h2, .caseLink h3 {
   font-size: clamp(1.25rem, 1.8vw, 1.5rem);
   font-weight: 650;
   letter-spacing: -.04em;
 }
 
-.heading a, .caption a {
+.heading a, .destinations a {
   min-height: 2.75rem;
   gap: .3em;
   font-weight: 500;
@@ -29,18 +29,25 @@
 .project:first-child h3 { font-size: clamp(1.375rem, 2.1vw, 1.75rem); }
 .cover { display: block; border-radius: .85rem; overflow: hidden; }
 
-.caption {
-  flex-wrap: wrap;
-  gap: 0 1rem;
+.project { display: grid; align-content: start; }
+.caseLink, .destinations { grid-area: 1 / 1; }
+.caseLink h3 {
+  width: fit-content;
+  min-height: 2.75rem;
+  gap: .12em;
   margin-top: .5rem;
-  font-size: .9375rem;
 }
 
-.caption h3 { margin-right: auto; }
-.caption h3 a { font-weight: inherit; gap: .12em; }
+.destinations {
+  place-self: end;
+  font-size: .9375rem;
+  gap: 1rem;
+  z-index: 1;
+}
+
 .project p, .more span { color: var(--secondary); line-height: 1.5; }
 .project:first-child p { font-size: 1.125rem; }
-.heading a:hover, .caption a:hover, .more a:hover strong {
+.heading a:hover, .caseLink:hover h3, .destinations a:hover, .more a:hover strong {
   text-decoration: underline;
   text-underline-offset: .22em;
 }
@@ -59,7 +66,8 @@
 @media (max-width: 36rem) {
   .grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .heading { margin-bottom: .65rem; }
-  .caption { margin-top: .2rem; font-size: .875rem; gap: .75rem; }
+  .caseLink h3 { margin-top: .2rem; }
+  .destinations { font-size: .875rem; gap: .75rem; }
   .project:first-child p { font-size: 1rem; }
   .more a { display: grid; grid-template-columns: 1fr auto; gap: .25rem; }
   .more svg { grid-column: 2; grid-row: 1; }
