@@ -38,11 +38,13 @@ export function Hero({ onStack }: { onStack: () => void }) {
         <p>
           I build web interfaces and AI agents from{' '}
           <span className={styles.place}>Kerala, India
-            <span aria-hidden="true"><Image src="/kerala.webp" width={196} height={98} alt="" /></span>
+            <span aria-hidden="true"><Image src="/kerala.webp" width={196} height={98} sizes="192px" alt="" /></span>
           </span>.
         </p>
         <p>
-          I built <Link scroll={false} href="/work/relay">Relay<span className={styles.relay} aria-hidden /></Link> so people can review AI actions before they run, and{' '}
+          I built <Link scroll={false} href="/work/relay">
+            Relay<span className={styles.relay} aria-hidden><Image src="/relay-icon.png" width={48} height={44} alt="" /></span>
+          </Link> so people can review AI actions before they run, and{' '}
           <Link scroll={false} href="/work/groven">
             Groven<span aria-hidden><Image src="/groven-icon.png" width={32} height={32} alt="" /></span>
           </Link> to keep client projects in one place.

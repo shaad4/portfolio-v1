@@ -47,7 +47,7 @@
   transition: transform .32s var(--spring), opacity .18s;
 }
 .intro a:is(:hover,:focus-visible) span { transform: translate(-50%, 0) rotate(-8deg); opacity: 1; }
-.relay { background: white url('/relay-icon.png') center / 80% auto no-repeat; }
+.relay { display: grid; place-items: center; padding: .2rem; background: white; }
 .intro a img { display: block; width: 100%; height: auto; }
 .invite, .invite a, .available { display: flex; align-items: center; }
 .invite {

@@ -13,7 +13,7 @@ export function Projects({ list = false, onAbout }: { list?: boolean; onAbout?: 
       {visible.map(({ id, title, highlight, category, liveUrl, githubUrl }) => (
         <article id={`project-${id}`} className={styles.project} key={id}>
           <Link className={styles.open} href={`/work/${id}`} scroll={false}>
-            <div className={styles.cover}><Cover id={id} /></div>
+            <div className={styles.cover}><Cover id={id} compact={list} /></div>
             <div className={styles.caption}>
               <h2>{title}</h2>
               <p>{list ? highlight : category}</p>
@@ -31,7 +31,7 @@ export function Projects({ list = false, onAbout }: { list?: boolean; onAbout?: 
       {!list && onAbout && (
         <button type="button" onClick={onAbout} className={styles.postcard}>
           <span className={styles.photo}>
-            <Image src="/kerala.webp" alt="" width={1152} height={576} sizes="260px" />
+            <Image src="/kerala.webp" alt="" width={1152} height={576} sizes="192px" />
             <span>Kerala, India</span>
           </span>
           <span className={styles.postmark} aria-hidden="true">IN · KL</span>

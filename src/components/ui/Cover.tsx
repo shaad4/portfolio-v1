@@ -55,19 +55,32 @@ function Tickets() {
   );
 }
 
-export function Cover({ id }: { id: Project['id'] }) {
+const photos: Partial<Record<Project['id'], string>> = {
+  relay: '/projects/motion.webp',
+  groven: '/projects/grove.webp',
+  shoeverse: '/projects/stride.webp',
+  loop: '/projects/loop.webp',
+};
+
+export function Cover({ id, compact }: { id: Project['id']; compact: boolean }) {
+  const photo = photos[id];
+  const sizes = compact ? '(max-width: 40rem) 24vw, 160px' : '(max-width: 40rem) calc(50vw - 27px), 300px';
   return (
     <div className={`${styles.cover} ${styles[id]}`} aria-hidden="true">
+      {photo && (
+        <Image className={styles.photo} src={photo} alt="" fill sizes={sizes}
+          loading={!compact && (id === 'relay' || id === 'groven') ? 'eager' : 'lazy'} />
+      )}
       {id === 'relay' && (
         <span className={styles.relayLogo}>
-          <Image src="/relay-icon.png" width={76} height={70} alt="" />Relay
+          <Image src="/relay-icon.png" width={48} height={44} alt="" />Relay
         </span>
       )}
       {id === 'groven' && (
         <>
           <span className={styles.groveLogo}>Groven</span>
           <div className={styles.dashboard}>
-            <Image src="/projects/groven.png" width={1777} height={885} sizes="(max-width: 40rem) 65vw, 460px" alt="" />
+            <Image src="/projects/groven.png" width={1777} height={885} sizes={compact ? '180px' : '(max-width: 40rem) 53vw, 350px'} alt="" />
           </div>
         </>
       )}
