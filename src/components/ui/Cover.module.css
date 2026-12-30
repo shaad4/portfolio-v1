@@ -133,6 +133,18 @@
   border-left: .45cqw dashed #1f21354d;
   background: repeating-linear-gradient(#162137 0 .5cqw, transparent .5cqw 1cqw, #162137 1cqw 1.3cqw, transparent 1.3cqw 1.6cqw, #162137 1.6cqw 2.7cqw, transparent 2.7cqw 3cqw) right / 65% 100% no-repeat;
 }
+.shoeverse { --photo: url('/projects/stride.webp'); background: #ffced9; }
+.shoeLogo {
+  position: absolute;
+  top: 7%;
+  left: 6%;
+  color: #221628;
+  font-weight: 800;
+  font-size: 5.4cqw;
+  letter-spacing: -.06em;
+  transform: skew(-10deg);
+}
+
 .loop {
   background: #ffe387 url('/projects/loop.webp') center / 100% 100%;
   color: #251c2b;
