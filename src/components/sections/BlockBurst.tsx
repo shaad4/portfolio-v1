@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type PointerEvent } from 'react';
-import { drawBurst, drawCracks, fragments } from './blockEffects';
+import { burstDuration, drawBurst, drawCracks, fragments } from './blockEffects';
 import styles from './BlockBurst.module.css';
 
 const holdTime = 520;
@@ -35,7 +35,7 @@ export function BlockBurst({ onTap }: { onTap: (point: Point) => void }) {
       const pieces = fragments(layer, x, y, size / 480);
       const begin = performance.now();
       function render(now: number) {
-        const time = Math.max(0, now - begin) / (reduced ? 550 : 1350);
+        const time = Math.max(0, now - begin) / (reduced ? 550 : burstDuration);
         ctx!.clearRect(-240, -288, 480, 480);
         if (time >= 1) return;
         drawBurst(ctx!, pieces, time, reduced);
