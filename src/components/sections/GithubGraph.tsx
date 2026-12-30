@@ -1,10 +1,11 @@
 'use client';
 
 import { memo, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Grid3X3, Mountain } from 'lucide-react';
 import { GithubIcon } from '@/components/ui/GithubIcon';
 import { portfolioData } from '@/data/portfolioData';
 import type { ContributionDay } from '@/types';
+import { ContributionRidge } from './ContributionRidge';
 import styles from './GithubGraph.module.css';
 
 interface GraphData {
@@ -118,6 +119,7 @@ function Calendar({ weeks }: Pick<GraphData, 'weeks'>) {
 }
 
 export function GithubGraph() {
+  const [daily, setDaily] = useState(false);
   const [data, setData] = useState<GraphData | null>(null);
   const [unavailable, setUnavailable] = useState(false);
 
@@ -137,18 +139,30 @@ export function GithubGraph() {
     <section className={styles.activity} aria-label="GitHub activity" id="github-graph">
       <div className={styles.heading}>
         <h2>
-          {data ? <>{data.totalContributions.toLocaleString('en-US')} contributions <span>in the last year</span></>
+          <GithubIcon size={18} />
+          {data ? <>{data.totalContributions.toLocaleString('en-US')} contributions</>
             : 'GitHub activity'}
         </h2>
-        <a href={portfolioData.socials.github} aria-label="View shaad4 on GitHub">
-          <GithubIcon /> shaad4 <ArrowUpRight size={14} aria-hidden="true" />
-        </a>
+        {data && (
+          <div className={styles.views} role="group" aria-label="Contribution view">
+            <button type="button" aria-pressed={!daily} onClick={() => setDaily(false)}><Mountain size={15} />Weekly</button>
+            <button type="button" aria-pressed={daily} onClick={() => setDaily(true)}><Grid3X3 size={13} />Daily</button>
+          </div>
+        )}
       </div>
-      {data ? <Calendar weeks={data.weeks} /> : (
+      {data ? (
+        daily ? <Calendar weeks={data.weeks} /> : <ContributionRidge weeks={data.weeks} />
+      ) : (
         <p role="status" className={styles.message}>
           {unavailable ? 'Activity is temporarily unavailable.' : 'Loading contributions…'}
         </p>
       )}
+      <div className={styles.credit}>
+        <span>Past year on GitHub</span>
+        <a href={portfolioData.socials.github} aria-label="View shaad4 on GitHub">
+          @shaad4 <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      </div>
     </section>
   );
 }

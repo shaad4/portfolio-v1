@@ -5,8 +5,7 @@
   --high: #30a454;
   --peak: #16743c;
   margin-top: 2.5rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--border-main);
+
   font-size: .875rem;
   font-weight: 400;
   container-type: inline-size;
@@ -20,7 +19,7 @@
   --peak: #73d389;
 }
 
-.heading, .heading a {
+.heading, .heading h2, .credit, .credit a {
   display: flex;
   align-items: center;
   gap: .375rem;
@@ -33,12 +32,12 @@
 }
 
 .heading h2 { color: var(--text-main); font-size: .9375rem; }
-.heading a { min-height: 2rem; color: var(--secondary); }
-.heading a:hover { color: var(--text-main); text-decoration: underline; text-underline-offset: .22em; }
+.credit a { min-height: 2rem; color: var(--secondary); }
+.credit a:hover { color: var(--text-main); text-decoration: underline; text-underline-offset: .22em; }
 .heading span, .months, .message { color: var(--muted, var(--secondary)); }
 
 .wrapper { position: relative; }
-.calendar { padding: 0 2px 5px; }
+.calendar { padding: .65rem 2px 5px; }
 .message { min-height: max(6rem, 13cqi + 1.75rem); }
 .months {
   display: grid;
@@ -129,12 +128,78 @@
 }
 
 @container (max-width: 25rem) {
-  .heading span { display: none; }
+  .views button svg { display: none; }
   .heading h2 { font-size: .875rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .days button { transition: transform 120ms ease; }
   .days button:is(:hover, :focus-visible) { transform: scale(1.1); }
-  .heading a { transition: color 150ms ease; }
+  .credit a { transition: color 150ms ease; }
 }
+
+.views { display: flex; gap: .125rem; }
+.views button {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: .8rem;
+  min-height: 2.1rem;
+  padding-inline: .58rem;
+  color: var(--muted);
+  border-radius: .48rem;
+  transition: color .2s, background .2s;
+}
+.views button[aria-pressed=true] { color: var(--text-main); background: var(--card-hover); }
+.views button:hover { color: var(--text-main); }
+.credit { justify-content: space-between; margin-top: .55rem; color: var(--muted); font-size: .8rem; }
+.ridge {
+  --summit: #59c4a8;
+  --foothill: #bbebc6;
+  --pine: #08735e;
+  animation: reveal .45s var(--ease);
+}
+:global(.dark) .ridge { --summit: #55ddaf; --foothill: #1f645c; --pine: #26896d; }
+.plot { position: relative; height: clamp(7rem, 21cqi, 9rem); }
+.plot input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.plot:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: .35rem; }
+.pin {
+  position: absolute;
+  width: .55rem;
+  aspect-ratio: 1;
+  background: var(--pine);
+  border: 2px solid var(--bg-body);
+  box-shadow: 0 0 0 1px var(--pine);
+  border-radius: 100%;
+  translate: -50% -50%;
+}
+.pin svg { position: absolute; bottom: .4rem; left: 0; color: #d45328; fill: #ff9562; }
+.readout {
+  position: absolute;
+  pointer-events: none;
+  top: .35rem;
+  display: grid;
+  justify-items: start;
+  font-size: .75rem;
+  line-height: 1.55;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--bg-body) 94%, transparent);
+  padding: .2rem .45rem .2rem 0;
+  border-radius: .4rem;
+}
+.readout[data-right=true] { right: 0; padding-inline: .45rem 0; justify-items: end; }
+.readout strong { font-size: .9125rem; font-weight: 510; color: var(--text-main); }
+.ridge .months { margin-top: .42rem; height: 1.1rem; font-size: .72rem; }
+@container (width < 335px) {
+  .views button { font-size: .75rem; padding-inline: .4rem; }
+  .readout strong { font-size: .8rem; }
+}
+@keyframes reveal { from { opacity: 0; transform: translateY(6px); } }
