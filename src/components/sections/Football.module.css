@@ -25,14 +25,15 @@
   bottom: calc(100% + .65rem);
   white-space: nowrap;
   color: var(--accent);
-  font: 500 1.22rem/1 Caveat, cursive;
-  rotate: -6deg;
+  font: italic 600 .99rem/1.2 "Shantell Sans", cursive;
+  letter-spacing: -.035em;
+  rotate: -7deg;
   transition: translate .32s var(--spring);
 }
 .hint svg {
   width: 2.45rem;
   translate: 0 .34rem;
-  stroke-width: 1.65;
+  stroke-width: 1.95;
 }
 .kick:is(:hover,:focus-visible) .hint { translate: 3px -2px; }
 .kick:is(:hover,:focus-visible) img { transform: translateY(-8%) rotate(18deg); }
@@ -49,18 +50,18 @@
   .hint {
     bottom: auto;
     left: calc(100% + .35rem);
-    font-size: 1.1rem;
+    font-size: .94rem;
   }
   .hint svg {
     width: 1.9rem;
-    transform: rotate(34deg);
+    transform: rotate(46deg);
     translate: 0 .1rem;
     stroke-width: 2;
   }
 }
 @media (width < 23rem) {
-  .hint { left: 100%; font-size: 1rem; gap: .15rem; }
-  .hint svg { width: 1.45rem; }
+  .hint { left: 100%; font-size: .82rem; gap: .15rem; }
+  .hint svg { width: 1.2rem; stroke-width: 2.9; }
 }
 
 .dialog {

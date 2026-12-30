@@ -127,13 +127,14 @@
 .links a:is(:hover,:focus-visible) { color: var(--accent); }
 .github { display: flex; gap: .55rem; }
 .github .activity {
-  font: 500 1.2rem/1 Caveat, cursive;
+  font: italic 600 .96rem/1.2 "Shantell Sans", cursive;
   color: var(--accent);
-  letter-spacing: 0;
-  transform: translateY(4px) rotate(-5deg);
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  transform: translateY(3px) rotate(-4deg);
   transition: transform .4s var(--spring);
 }
-.github .activity svg { width: 3.4rem; height: 1.5rem; stroke-width: 1.45; color: inherit; }
+.github .activity svg { width: 3rem; height: 1.5rem; stroke-width: 2.15; color: inherit; }
 .github .activity:hover { transform: translate(2px,5px) rotate(-2deg); }
 .activity:hover path { animation: draw .65s var(--ease); stroke-dasharray: 120; }
 @keyframes draw { from { stroke-dashoffset: 120; } }
@@ -176,13 +177,26 @@
   .profile { font-size: 1rem; }
   .intro { gap: .8rem; margin-top: 1.25rem; }
   .invite { margin-top: 1.2rem; }
-  .links { flex-direction: row; flex-wrap: wrap; gap: 0 1.2rem; margin-top: 1.15rem; font-size: .9375rem; }
+  .links { flex-direction: row; flex-wrap: wrap; gap: 0 clamp(.55rem, 3vw, 1.2rem); margin-top: 1.15rem; font-size: .9375rem; }
   .links a, .contact, .contact button { min-height: 2.45rem; }
   .contact { order: 1; flex-basis: 100%; }
-  .pdf, .github .activity { display: none; }
+  .pdf { display: none; }
+  .github { gap: .35rem; }
+  .github .activity { font-size: .85rem; gap: .17rem; }
+  .github .activity svg { width: 1.9rem; stroke-width: 2.8; }
   .intro p { position: relative; }
   .place { position: static; }
   .place span { left: 1.5rem; width: 9.2rem; bottom: 100%; }
+}
+@media (width < 25.5rem) {
+  .links { justify-content: space-between; font-size: clamp(.83rem, 3.65vw, .9375rem); column-gap: .5rem; }
+  .github .activity { font-size: .8rem; }
+  .github .activity svg { width: 1.35rem; }
+}
+@media (width < 22.75rem) {
+  .github .activity svg { display: none; }
+  .links { font-size: .83rem; column-gap: .48rem; }
+  .links a { gap: .14rem; }
 }
 @media (max-width: 23rem), (56rem <= width < 63rem) {
   .invite { column-gap: .8rem; font-size: .84rem; }

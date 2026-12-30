@@ -1,6 +1,15 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Subset for the two prompts and Kerala photo captions. */
+@font-face {
+  font-family: "Shantell Sans";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./fonts/shantell-hints.woff2") format("woff2");
+}
+
 :root {
   --bg-body: #fff;
   --text-main: #171719;

@@ -80,7 +80,7 @@ export function Hero({ onStack }: { onStack: () => void }) {
             <svg aria-hidden="true" viewBox="0 0 62 26" fill="none" stroke="currentColor" strokeLinecap="round">
               <path d="M60 12C43 24 34 22 33 14C32 5 44 2 41 11C37 23 13 21 2 8M3 16 2 8l9-1"/>
             </svg>
-            see activity
+            See activity
           </a>
         </div>
       </nav>
