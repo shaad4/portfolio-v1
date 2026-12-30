@@ -3,7 +3,7 @@ import type { Project } from '@/types';
 import { RelayPreview } from './RelayPreview';
 import styles from './ProjectVisual.module.css';
 
-export function ProjectVisual({ kind }: { kind: Project['kind'] }) {
+export function ProjectVisual({ kind }: { kind: Project['id'] }) {
   if (kind === 'relay') return <RelayPreview />;
 
   if (kind === 'groven') {
