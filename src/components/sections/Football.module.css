@@ -1,73 +1,23 @@
-.kick {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  top: 0;
-  left: -4rem;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 50%;
-  touch-action: manipulation;
-  user-select: none;
-}
-.kick img {
-  width: 2.5rem;
-  border-radius: 50%;
-  box-shadow: 0 0 0 .6px #85858f59, 0 3px 4px #12141a26;
-  transition: transform .4s var(--spring);
-}
-.hint {
-  position: absolute;
-  display: flex;
+.play {
+  display: inline-flex;
+  gap: .35rem;
   align-items: center;
-  gap: .3rem;
-  left: 1.75rem;
-  bottom: calc(100% + .65rem);
-  white-space: nowrap;
-  color: var(--accent);
-  font: italic 600 .99rem/1.2 "Shantell Sans", cursive;
-  letter-spacing: -.035em;
-  rotate: -7deg;
-  transition: translate .32s var(--spring);
+  min-height: 2.75rem;
+  margin-block: -.5rem;
+  color: var(--text-main);
+  font-weight: 490;
+  text-decoration: underline dashed #8e97a38f;
+  text-underline-offset: .21em;
+  transition: color .2s;
 }
-.hint svg {
-  width: 2.45rem;
-  translate: 0 .34rem;
-  stroke-width: 1.95;
-}
-.kick:is([data-pressed],:focus-visible) .hint { translate: 3px -2px; }
-.kick:focus-visible img { transform: translateY(-8%) rotate(18deg); }
+.play img { transition: transform .4s var(--spring); }
+.play:is(:focus-visible, [data-pressed]) { color: var(--accent); text-decoration-style: solid; }
+.play:is(:focus-visible, [data-pressed]) img { transform: translateY(-10%) rotate(25deg); }
 @media (hover: hover) {
-  .kick:hover .hint { translate: 3px -2px; }
-  .kick:hover img { transform: translateY(-8%) rotate(18deg); }
+  .play:hover { color: var(--accent); text-decoration-style: solid; }
+  .play:hover img { transform: translateY(-10%) rotate(25deg); }
   .head button:hover { background: var(--card-hover); }
   .net button:hover::before { background: white; }
-}
-.kick:is(:active, [data-pressed]) img { transform: scale(.89) rotate(-8deg); }
-
-@media (56rem <= width <= 74rem) {
-  .kick { left: auto; right: .45rem; }
-  .hint { left: auto; right: 1.7rem; flex-direction: row-reverse; rotate: 5deg; }
-  .hint svg { transform: scaleX(-1); }
-}
-@media (width < 56rem) {
-  .kick { top: -4rem; left: -.5rem; }
-  .kick img { width: 2.1rem; }
-  .hint {
-    bottom: auto;
-    left: calc(100% + .35rem);
-    font-size: .94rem;
-  }
-  .hint svg {
-    width: 1.9rem;
-    transform: rotate(46deg);
-    translate: 0 .1rem;
-    stroke-width: 2;
-  }
-}
-@media (width < 23rem) {
-  .hint { left: 100%; font-size: .82rem; gap: .15rem; }
-  .hint svg { width: 1.2rem; stroke-width: 2.9; }
 }
 
 .dialog {

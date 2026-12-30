@@ -68,6 +68,7 @@ export function AboutSkeleton() {
         <span className={`skeleton ${styles.subtitle}`} />
         <Paragraph lines={7} />
         <Paragraph lines={4} />
+        <Paragraph lines={2} />
         <div className={`${about.contact} ${styles.links}`}>
           <span className={`skeleton ${styles.title}`} />
           <span className={`skeleton ${styles.title}`} />
