@@ -128,7 +128,7 @@ export function penaltyGame(canvas: HTMLCanvasElement, onResult: (result: Result
     mesh(ctx, shot?.result.goal ? pos : undefined, t);
     const push = shot ? ease(clamp(1 + t / (shot.duration - .11))) : 0;
     const fall = ease(clamp(t / .36));
-    const recovery = ease(clamp((age - .47) / .4));
+    const recovery = motion.matches ? 0 : ease(clamp((age - .47) / .4));
     const weight = 1 - recovery;
     drawKeeper(ctx, shot?.dive.start ?? x, shot ? 0 : phase * 5, shot?.dive, push * weight, fall);
     if (!shot && attempts === rounds) return;
