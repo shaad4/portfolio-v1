@@ -181,8 +181,8 @@ export function penaltyGame(canvas: HTMLCanvasElement, onResult: (result: Result
     if (!frame) frame = requestAnimationFrame(tick);
   }
   ball.onload = wake;
-  ball.src = '/matchball.webp';
-  spin.src = '/matchball-spin.webp';
+  ball.src = '/favicon.svg';
+  if (!motion.matches) spin.src = '/matchball-spin.webp';
   motion.addEventListener('change', wake);
   wake();
 

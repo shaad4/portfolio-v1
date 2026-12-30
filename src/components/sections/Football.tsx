@@ -148,7 +148,7 @@ export function Football() {
           </svg>
           Kick me
         </span>
-        <Image src="/matchball.webp" unoptimized width={40} height={40} alt="" draggable={false} />
+        <Image src="/favicon.svg" unoptimized width={40} height={40} alt="" draggable={false} />
       </button>
       <dialog ref={dialog} className={styles.dialog} aria-label="Penalty shootout"
         onClose={() => setPlaying(false)}
