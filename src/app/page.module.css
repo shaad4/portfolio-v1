@@ -49,6 +49,7 @@
 .tabs button:nth-child(3):hover svg { transform: scaleY(1.25); }
 .tabs button:nth-child(4):hover svg { transform: translateY(-2px); }
 
+.loading { min-height: 50vh; font-size: .9rem; color: var(--muted); }
 .panel { animation: enter .32s var(--ease); }
 @keyframes enter { from { opacity: .2; transform: translateY(4px); } }
 @media (min-width: 56rem) {

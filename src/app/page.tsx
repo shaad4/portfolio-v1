@@ -6,11 +6,17 @@ import { Backwaters } from '@/components/sections/Backwaters';
 import { Postcard } from '@/components/sections/Postcard';
 import { Hero } from '@/components/sections/Hero';
 import { Projects } from '@/components/sections/Projects';
-import { About } from '@/components/sections/About';
-import { Stack } from '@/components/sections/Stack';
+import dynamic from 'next/dynamic';
 import { GithubGraph } from '@/components/sections/GithubGraph';
 import { Tools } from '@/components/ui/Tools';
 import styles from './page.module.css';
+
+const About = dynamic(() => import('@/components/sections/About').then(module => module.About), {
+  loading: () => <div className={styles.loading} role="status">Loading biography…</div>,
+});
+const Stack = dynamic(() => import('@/components/sections/Stack').then(module => module.Stack), {
+  loading: () => <div className={styles.loading} role="status">Loading skills…</div>,
+});
 
 const tabs = [
   { label: 'Index', icon: LayoutGrid },

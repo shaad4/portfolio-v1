@@ -1,15 +1,30 @@
 'use client';
 
 import { useTheme } from 'next-themes';
-import { useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowUp, Mail } from 'lucide-react';
-import { BlockBurst } from './BlockBurst';
 import styles from './Backwaters.module.css';
+
+const BlockBurst = lazy(() => import('./BlockBurst').then(module => ({ default: module.BlockBurst })));
 
 export function Backwaters() {
   const { resolvedTheme } = useTheme();
   const [across, setAcross] = useState(false);
   const [inverted, setInverted] = useState(false);
+
+  const scene = useRef<HTMLDivElement>(null);
+  const [nearby, setNearby] = useState(false);
+
+  // Keep the scene's space reserved, but wait to load and build its voxel world.
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setNearby(true);
+      observer.disconnect();
+    }, { rootMargin: '420px' });
+    observer.observe(scene.current!);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <footer className={styles.footer} data-sailing={across} data-inverted={inverted}>
@@ -41,7 +56,7 @@ export function Backwaters() {
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M3 1h6v1h2v1h2v2h1v2h1v6h-1v-3h-1V8h-2V6H9V4H7V3H5V2H3zM8 6h2v2H8v2H6v2H4v2H2v1H0v-2h2v-2h2V9h2V7h2z" />
             </svg>
-            Hold to mine
+            Hold to blast
           </span>
         </div>
         <div className={styles.links}>
@@ -51,14 +66,18 @@ export function Backwaters() {
           <a href="#top" aria-label="Back to top"><span>Back to top</span> <ArrowUp size={15} /></a>
         </div>
       </div>
-      <div className={styles.scene}>
-        <div className={styles.glints} />
-        <div className={styles.boat} />
-        <BlockBurst night={(resolvedTheme === 'dark') !== inverted} onTap={({ x, y }) => {
-          // The short-tap targets follow the channel and lighthouse in both scenes.
-          if (x > .23 && x < .81 && y > .62 && y < .87) setAcross(value => !value);
-          if (x > .8 && x < .91 && y > .12 && y < .62) setInverted(value => !value);
-        }} />
+      <div ref={scene} className={styles.scene}>
+        {nearby && (
+          <Suspense fallback={null}>
+            <div className={styles.glints} />
+            <div className={styles.boat} />
+            <BlockBurst night={(resolvedTheme === 'dark') !== inverted} onTap={({ x, y }) => {
+              // The short-tap targets follow the channel and lighthouse in both scenes.
+              if (x > .23 && x < .81 && y > .62 && y < .87) setAcross(value => !value);
+              if (x > .8 && x < .91 && y > .12 && y < .62) setInverted(value => !value);
+            }} />
+          </Suspense>
+        )}
       </div>
     </footer>
   );

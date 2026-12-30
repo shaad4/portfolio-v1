@@ -26,6 +26,7 @@
 }
 
 .heading {
+  min-height: 2.1rem;
   flex-wrap: wrap;
   justify-content: space-between;
   margin-bottom: .5rem;
@@ -38,7 +39,7 @@
 
 .wrapper { position: relative; }
 .calendar { padding: .65rem 2px 5px; }
-.message { min-height: max(6rem, 13cqi + 1.75rem); }
+.message { min-height: calc(clamp(7rem, 21cqi, 9rem) + 1.52rem); }
 .months {
   display: grid;
   grid-auto-flow: column;
