@@ -50,7 +50,7 @@ export function Football() {
             <strong>Penalty shootout</strong>
             <button type="button" aria-label="Close shootout" onClick={() => dialog.current?.close()}><X size={19} /></button>
           </div>
-          {playing && <Shootout />}
+          {playing && <Shootout onDone={() => dialog.current?.close()} />}
         </div>
       </dialog>
     </>

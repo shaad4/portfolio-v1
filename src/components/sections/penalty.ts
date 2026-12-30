@@ -210,13 +210,6 @@ export function penaltyGame(canvas: HTMLCanvasElement, onResult: (result: Result
       wake();
       return true;
     },
-    reset() {
-      origin = performance.now();
-      shot = undefined;
-      target = undefined;
-      attempts = 0;
-      wake();
-    },
     dispose() {
       cancelAnimationFrame(frame);
       ball.onload = null;
