@@ -138,7 +138,11 @@
 
 @container (width < 31rem) {
   .run { grid-template-columns: 1fr; }
-  .panel { min-height: 14.5rem; }
+  .bar { padding-block: .4rem; }
+  .view { min-height: 7.5rem; padding-block: .5rem; gap: .35rem; }
+  .panel { min-height: 12rem; padding: .75rem .9rem; gap: .6rem; }
+  .panel strong, .badge { margin-bottom: .35rem; }
+  .panel li + li { margin-top: .25rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .pointer { animation: click 1.55s var(--ease); }

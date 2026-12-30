@@ -25,8 +25,9 @@
 .actions a:hover { opacity: .84; transform: translateY(-1px); }
 .actions a:active { transform: scale(.96); }
 .detail p { color: var(--secondary); font-size: 1rem; line-height: 1.58; margin-top: .75rem; }
-.tags { margin-block: 1rem 1.25rem; font-size: .85rem; color: var(--muted); gap: .2rem 0; }
-.tags li:not(:last-child)::after { content: '·'; padding-inline: .5rem; }
+.tags { margin-block: 1rem 1.25rem; font-size: .85rem; color: var(--muted); gap: .2rem 1rem; overflow: hidden; }
+.tags li { position: relative; }
+.tags li::before { content: '·'; position: absolute; left: -.5rem; transform: translateX(-50%); }
 .detail details { border-top: 1px solid var(--border-main); }
 .detail summary {
   padding-top: .45rem;
@@ -46,6 +47,11 @@
 @keyframes reveal { from { opacity: .1; transform: translateY(-3px); } }
 @media (max-width: 32rem) {
   .body { padding: 1rem .6rem .25rem; }
-  .actions a { min-height: 2.5rem; padding-inline: .6rem; }
+  .actions a { min-height: 2.75rem; padding-inline: .6rem; }
   .tags { font-size: .8125rem; }
+}
+@media (max-width: 22rem) {
+  .header :is(h1, h2) { font-size: 1.22rem; }
+  .actions { gap: .35rem; }
+  .actions a { padding-inline: .5rem; }
 }

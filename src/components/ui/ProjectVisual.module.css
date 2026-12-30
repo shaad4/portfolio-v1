@@ -14,7 +14,7 @@
 }
 
 @container (width < 530px) {
-  .dashboard { width: 90%; margin-block: 2.875rem 1.5rem; }
+  .dashboard { width: 90%; margin-block: 6cqw; }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
