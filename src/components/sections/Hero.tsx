@@ -43,7 +43,9 @@ export function Hero({ onStack }: { onStack: () => void }) {
         </p>
         <p>
           I built <Link scroll={false} href="/work/relay">Relay<span className={styles.relay} aria-hidden /></Link> so people can review AI actions before they run, and{' '}
-          <Link scroll={false} href="/work/groven">Groven<span className={styles.groven} aria-hidden>G</span></Link> to keep client projects in one place.
+          <Link scroll={false} href="/work/groven">
+            Groven<span aria-hidden><Image src="/groven-icon.png" width={32} height={32} alt="" /></span>
+          </Link> to keep client projects in one place.
         </p>
       </div>
       <div className={styles.invite}>

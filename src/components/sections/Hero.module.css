@@ -48,7 +48,7 @@
 }
 .intro a:is(:hover,:focus-visible) span { transform: translate(-50%, 0) rotate(-8deg); opacity: 1; }
 .relay { background: white url('/relay-icon.png') center / 80% auto no-repeat; }
-.groven { background: #174a3c; color: #fff; font: 1.35rem/2rem Georgia, serif; text-align: center; }
+.intro a img { display: block; width: 100%; height: auto; }
 .invite, .invite a, .available { display: flex; align-items: center; }
 .invite {
   gap: .85rem 1.15rem;
