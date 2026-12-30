@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mohammed Shaad N · Portfolio
 
-## Getting Started
+[shaadn.in](https://www.shaadn.in/) showcases my full-stack and AI engineering work. The homepage pairs a Kerala backwaters illustration with a gallery of projects. Each featured project has a shareable page covering what I built and the choices behind it.
 
-First, run the development server:
+| Project | Focus |
+| --- | --- |
+| [Relay](https://relay.shaadn.in) | Visual workflow editor, AI generation and human approval |
+| [Groven](https://groven.in) | Multi-tenant client portals and billing |
+| HireD | Driver and trip management APIs, documentation and team delivery |
 
-```bash
+## Local development
+
+Use Node.js 22 or 24 and npm.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). The site uses the Next.js App Router, React, TypeScript, Tailwind CSS, CSS Modules and locally hosted Inter. No credentials are required to render the portfolio. The existing contact and GitHub activity API routes are independent of the homepage.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing the portfolio
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Edit profile links, availability, project notes and the archive in [portfolioData.ts](src/data/portfolioData.ts).
+- Keep the résumé at [its existing URL](public/Mohammed_Shaad_N_Resume.pdf) to preserve links.
+- Update [ProjectVisual](src/components/ui/ProjectVisual.tsx) for new cover artwork. Relay uses an illustrative workflow, Groven uses a crop of its dashboard banner, and HireD uses a route illustration.
+- The detail pages under `/work/[slug]` are generated at build time from the featured projects.
 
-## Learn More
+## Before publishing
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Run `npm run lint`, `npm run build` and `npm start`. Check the homepage and all three project links on desktop and mobile. Tab through the skip link, project links, contact actions and theme switch. Verify that the PDF opens and that each project page returns to its card.
