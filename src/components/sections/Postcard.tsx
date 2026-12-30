@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import Image from 'next/image';
+import { CopyEmail } from '@/components/ui/CopyEmail';
+import { SkeletonImage } from '@/components/ui/SkeletonImage';
 import { ChevronDown, LoaderCircle, MailCheck, Plus, X } from 'lucide-react';
 import { portfolioData } from '@/data/portfolioData';
 import { reasons } from '@/data/contact';
@@ -83,11 +84,14 @@ export function Postcard() {
             <X size={17} aria-hidden="true" />
           </button>
           <div className={styles.stamp} aria-hidden="true">
-            <Image alt="" src="/kerala.webp" width={1152} height={576} sizes="46px" />
+            <SkeletonImage alt="" src="/kerala.webp" width={1152} height={576} sizes="46px" />
           </div>
           <div>
             <h2 id="card-title">A note for Shaad</h2>
-            <p>{portfolioData.email}</p>
+            <div className={styles.address}>
+              <p>{portfolioData.email}</p>
+              <CopyEmail />
+            </div>
           </div>
         </div>
         {state === 'sent' ? (

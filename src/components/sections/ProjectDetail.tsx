@@ -1,5 +1,4 @@
 import { LinkIcon } from '@/components/ui/LinkIcon';
-import { Plus } from 'lucide-react';
 import { ProjectVisual } from '@/components/ui/ProjectVisual';
 import { GithubIcon } from '@/components/ui/GithubIcon';
 import { portfolioData } from '@/data/portfolioData';
@@ -40,7 +39,7 @@ export function ProjectDetail({ project, preview = false }: { project: Project; 
           {tags.map(tag => <li key={tag}>{tag}</li>)}
         </ul>
         <details open={!preview}>
-          <summary>Engineering notes <Plus size={17} /></summary>
+          <summary>Engineering notes</summary>
           {notes.map(({ heading, body }) => (
             <section key={heading}>
               <NoteHeading>{heading}</NoteHeading>

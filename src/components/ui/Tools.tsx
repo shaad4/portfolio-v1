@@ -14,16 +14,29 @@ function LocalTime() {
   const [time, setTime] = useState('');
   useEffect(() => {
     const update = () => setTime(clock.format(new Date()));
-    update();
-    const timer = setInterval(update, 1000);
-    return () => clearInterval(timer);
+    const compact = window.matchMedia('(width < 56rem)');
+    let timer: number | undefined;
+    function sync() {
+      window.clearInterval(timer);
+      if (compact.matches) return;
+      update();
+      timer = window.setInterval(update, 1000);
+    }
+    sync();
+    compact.addEventListener('change', sync);
+    return () => {
+      compact.removeEventListener('change', sync);
+      window.clearInterval(timer);
+    };
   }, []);
   return (
     <span className={styles.time} title="Local time in Kerala, India">
       <span>Kerala</span>
-      <time dateTime={time || undefined}>
-        {Array.from(time || '--:--:--', (digit, i) => <span key={i}><span key={digit}>{digit}</span></span>)}
-      </time>
+      {time ? (
+        <time dateTime={time}>
+          {Array.from(time, (digit, i) => <span key={i}><span key={digit}>{digit}</span></span>)}
+        </time>
+      ) : <i aria-hidden="true" className="skeleton w-14 h-3 self-center" />}
     </span>
   );
 }

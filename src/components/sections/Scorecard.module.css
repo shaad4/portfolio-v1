@@ -124,7 +124,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .again svg { transition: rotate .4s var(--ease); }
-  .again:is(:hover, :focus-visible) svg { rotate: -65deg; }
+  .again:is([data-pressed], :focus-visible) svg { rotate: -65deg; }
+  @media (hover: hover) {
+    .again:hover svg { rotate: -65deg; }
+  }
   .shots svg { animation: stamp .32s var(--spring); }
   .prize { animation: stamp .48s .12s var(--spring) both; }
   .celebration i {

@@ -1,5 +1,5 @@
 import { LinkIcon } from '@/components/ui/LinkIcon';
-import Image from 'next/image';
+import { SkeletonImage } from '@/components/ui/SkeletonImage';
 import Link from 'next/link';
 import { Medal } from 'lucide-react';
 import { portfolioData } from '@/data/portfolioData';
@@ -9,8 +9,8 @@ export function About() {
   return (
     <section aria-labelledby="bio" className={styles.about}>
       <div className={styles.intro}>
-        <figure className={styles.photo}>
-          <Image src="/kerala.webp" width={1152} height={576} sizes="190px" alt="A houseboat on the Kerala backwaters at sunset" />
+        <figure className={styles.photo} data-pressable>
+          <SkeletonImage src="/kerala.webp" width={1152} height={576} sizes="190px" alt="A houseboat on the Kerala backwaters at sunset" />
           <figcaption>Home in Kerala</figcaption>
         </figure>
         <h2 id="bio">Hi, I’m Shaad.</h2>
@@ -32,22 +32,22 @@ export function About() {
 
       <h3>Experience &amp; education</h3>
       <ul className={styles.history}>
-        <li>
-          <Image src="/brototype.jpg" width={38} height={38} alt="" />
+        <li data-pressable>
+          <SkeletonImage src="/brototype.jpg" width={38} height={38} alt="" />
           <div>
             <h4>Brocamp</h4>
             <p>Self-directed software trainee</p>
             <p>I build and deploy web apps, review code and plan work in sprints.</p>
           </div>
         </li>
-        <li>
-          <Image src="/calicut-university.png" width={38} height={38} alt="" />
+        <li data-pressable>
+          <SkeletonImage src="/calicut-university.png" width={38} height={38} alt="" />
           <div>
             <h4>University of Calicut <span>2022–2025</span></h4>
             <p>Bachelor of Computer Applications</p>
           </div>
         </li>
-        <li>
+        <li data-pressable>
           <span className={styles.medal}><Medal aria-hidden="true" size={23} strokeWidth={1.65} /></span>
           <div>
             <h4>Codex Community Hackathon</h4>

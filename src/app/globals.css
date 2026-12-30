@@ -31,7 +31,31 @@ html.dark {
   --accent: #a8caff;
 }
 
-* { scrollbar-width: none; }
+/* Skeletons use the same theme colors as the surfaces they replace. */
+:root, html.dark {
+  --skeleton-base: color-mix(in srgb, var(--text-main) 9%, var(--bg-body));
+  --skeleton-highlight: color-mix(in srgb, var(--text-main) 3%, var(--bg-body));
+}
+@layer base {
+  .skeleton {
+    display: block;
+    border-radius: .35rem;
+    background-color: var(--skeleton-base);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .skeleton {
+      background-image: linear-gradient(105deg, transparent 36%, var(--skeleton-highlight) 50%, transparent 64%);
+      background-size: 300% 100%;
+      animation: shimmer 1.65s ease-in-out infinite;
+    }
+  }
+  @keyframes shimmer {
+    from { background-position: 100% 0; }
+    to { background-position: 0 0; }
+  }
+}
+
+* { scrollbar-width: none; -webkit-tap-highlight-color: transparent; }
 *::-webkit-scrollbar { display: none; width: 0; height: 0; }
 html { scroll-padding-top: 1.5rem; -webkit-font-smoothing: antialiased; }
 body {
@@ -43,11 +67,20 @@ body {
 }
 ::selection { background: #76adfa48; }
 button { cursor: pointer; }
-a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+a, button, summary { touch-action: manipulation; }
+@media (pointer: coarse) {
+  :where(button, summary, label:has(input[type=radio])) {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+}
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 :where(a, button) svg { flex: none; }
 a svg.lucide-arrow-up-right { transition: transform .32s var(--spring); }
-a:hover svg.lucide-arrow-up-right { transform: translate(1.5px,-1.5px); }
+a[data-pressed] svg.lucide-arrow-up-right { transform: translate(1.5px,-1.5px); }
+@media (hover: hover) {
+  a:hover svg.lucide-arrow-up-right { transform: translate(1.5px,-1.5px); }
+}
 .skip-link {
   position: absolute;
   top: .5rem;

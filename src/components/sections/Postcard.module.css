@@ -21,7 +21,7 @@
 .heading { gap: .8rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--border-main); }
 .heading h2, .sent h3 { font-size: 1.06rem; letter-spacing: -.03em; font-weight: 550; }
 .heading p { user-select: all; color: var(--muted); font-size: .825rem; }
-.actions summary:hover { color: var(--text-main); text-decoration: underline; text-underline-offset: .2em; }
+.actions summary[data-pressed] { color: var(--text-main); text-decoration: underline; text-underline-offset: .2em; }
 .stamp {
   flex: none;
   width: 2.85rem;
@@ -45,7 +45,7 @@
   color: var(--muted);
   outline-offset: -6px;
 }
-.close:hover { color: var(--text-main); background: var(--card-hover); }
+.close[data-pressed] { color: var(--text-main); background: var(--card-hover); }
 
 .card fieldset { min-width: 0; }
 .card label {
@@ -116,8 +116,7 @@
   white-space: nowrap;
   transition: transform .2s var(--ease), opacity .2s;
 }
-.send:enabled:hover { opacity: .88; }
-.send:enabled:active { transform: scale(.97); }
+.send:enabled:is(:active, [data-pressed]) { transform: scale(.97); }
 .send:disabled { opacity: .7; cursor: progress; }
 .send :global(.lucide-loader-circle) { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -142,4 +141,25 @@
   .card label { grid-template-columns: 3.7rem 1fr; }
   .card select { padding-right: 1.125rem; }
   .actions details:not([open]) ~ .send { flex: 1 0 100%; }
+}
+
+@media (hover: hover) {
+  .actions summary:hover { color: var(--text-main); text-decoration: underline; text-underline-offset: .2em; }
+  .close:hover { color: var(--text-main); background: var(--card-hover); }
+  .send:enabled:hover { opacity: .88; }
+}
+
+.address { display: flex; align-items: center; }
+.address button { display: none; }
+@media (width < 56rem) {
+  .address button { display: grid; }
+  .heading { gap: .3rem; }
+  .heading h2 { margin-bottom: .3rem; }
+  .close { flex: none; }
+}
+@media (max-width: 25.5rem) {
+  .stamp { display: none; }
+}
+@media (max-width: 22rem) {
+  .heading p { font-size: .74rem; }
 }

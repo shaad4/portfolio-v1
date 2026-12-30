@@ -6,6 +6,7 @@ import { Grid3X3, Mountain } from 'lucide-react';
 import { GithubIcon } from '@/components/ui/GithubIcon';
 import { portfolioData } from '@/data/portfolioData';
 import type { ContributionDay } from '@/types';
+import { ActivitySkeleton } from './ActivitySkeleton';
 import { ContributionRidge } from './ContributionRidge';
 import styles from './GithubGraph.module.css';
 
@@ -138,25 +139,29 @@ export function GithubGraph() {
 
   return (
     <section className={styles.activity} aria-label="GitHub activity" id="github-graph">
-      <div className={styles.heading}>
-        <h2>
-          <GithubIcon size={18} />
-          {data ? <>{data.totalContributions.toLocaleString('en-US')} contributions</>
-            : 'GitHub activity'}
-        </h2>
-        {data && (
-          <div className={styles.views} role="group" aria-label="Contribution view">
-            <button type="button" aria-pressed={!daily} onClick={() => setDaily(false)}><Mountain size={15} />Weekly</button>
-            <button type="button" aria-pressed={daily} onClick={() => setDaily(true)}><Grid3X3 size={13} />Daily</button>
+      {!data && !unavailable ? <ActivitySkeleton /> : (
+        <>
+          <div className={styles.heading}>
+            <h2>
+              <GithubIcon size={18} />
+              {data ? <>{data.totalContributions.toLocaleString('en-US')} contributions</>
+                : 'GitHub activity'}
+            </h2>
+            {data && (
+              <div className={styles.views} role="group" aria-label="Contribution view">
+                <button type="button" aria-pressed={!daily} onClick={() => setDaily(false)}><Mountain size={15} />Weekly</button>
+                <button type="button" aria-pressed={daily} onClick={() => setDaily(true)}><Grid3X3 size={13} />Daily</button>
+              </div>
+            )}
           </div>
-        )}
-      </div>
-      {data ? (
-        daily ? <Calendar weeks={data.weeks} /> : <ContributionRidge weeks={data.weeks} />
-      ) : (
-        <p role="status" className={styles.message}>
-          {unavailable ? 'Activity is temporarily unavailable.' : 'Loading contributions…'}
-        </p>
+          {data ? (
+            daily ? <Calendar weeks={data.weeks} /> : <ContributionRidge weeks={data.weeks} />
+          ) : (
+            <p role="status" className={styles.message}>
+              Activity is temporarily unavailable.
+            </p>
+          )}
+        </>
       )}
       <div className={styles.credit}>
         <span>Past year on GitHub</span>

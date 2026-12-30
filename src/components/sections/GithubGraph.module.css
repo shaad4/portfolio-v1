@@ -34,7 +34,7 @@
 
 .heading h2 { color: var(--text-main); font-size: .9375rem; }
 .credit a { min-height: 2rem; color: var(--secondary); }
-.credit a:hover { color: var(--text-main); text-decoration: underline; text-underline-offset: .22em; }
+.credit a[data-pressed] { color: var(--text-main); text-decoration: underline; text-underline-offset: .22em; }
 .heading span, .months, .message { color: var(--muted, var(--secondary)); }
 
 .wrapper { position: relative; }
@@ -135,7 +135,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .days button { transition: transform 120ms ease; }
-  .days button:is(:hover, :focus-visible) { transform: scale(1.1); }
+  .days button:is([data-pressed], :focus-visible) { transform: scale(1.1); }
+  @media (hover: hover) {
+    .days button:hover { transform: scale(1.1); }
+  }
   .credit a { transition: color 150ms ease; }
 }
 
@@ -152,7 +155,7 @@
   transition: color .2s, background .2s;
 }
 .views button[aria-pressed=true] { color: var(--text-main); background: var(--card-hover); }
-.views button:hover { color: var(--text-main); }
+.views button[data-pressed] { color: var(--text-main); }
 .credit { justify-content: space-between; margin-top: .55rem; color: var(--muted); font-size: .8rem; }
 .ridge {
   --summit: #59c4a8;
@@ -204,3 +207,34 @@
   .readout strong { font-size: .8rem; }
 }
 @keyframes reveal { from { opacity: 0; transform: translateY(6px); } }
+
+.pendingTotal, .pendingViews {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+  color: var(--muted);
+}
+.pendingTotal span { width: min(8.5rem, 41cqi); height: .88rem; }
+.pendingViews span { width: min(4.6rem, 18cqi); height: 1.9rem; border-radius: .48rem; }
+.pendingWeek { position: absolute; top: .75rem; display: grid; gap: .6rem; width: min(8rem, 32cqi); }
+.pendingWeek span { height: .65rem; width: 62%; }
+.pendingWeek span + span { height: .8rem; width: 90%; }
+.pendingRidge {
+  position: absolute;
+  inset: 10% 0 0;
+  clip-path: polygon(0 92%, 8% 90%, 16% 82%, 23% 85%, 31% 72%, 37% 76%, 46% 54%, 51% 65%,
+    59% 45%, 63% 52%, 72% 25%, 76% 39%, 83% 22%, 86% 31%, 93% 5%, 100% 30%, 100% 100%, 0 100%);
+}
+.pendingMonths {
+  margin-top: .42rem;
+  height: 1.1rem;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+.pendingMonths span { width: min(1.25rem, 5cqi); height: .55rem; }
+
+@media (hover: hover) {
+  .credit a:hover { color: var(--text-main); text-decoration: underline; text-underline-offset: .22em; }
+  .views button:hover { color: var(--text-main); }
+}

@@ -22,7 +22,6 @@ export async function generateMetadata({ params }: WorkPageProps): Promise<Metad
   const title = `${project.title} — ${portfolioData.name}`;
   const description = project.description;
   return {
-    title,
     description,
     openGraph: { title, description, type: 'article', images: ['/kerala.webp'] },
     twitter: { title, description, card: 'summary_large_image', images: ['/kerala.webp'] },

@@ -22,11 +22,11 @@
 }
 .actions svg { width: 1rem; height: 1rem; }
 .actions .visit { color: var(--bg-body); background: var(--text-main); }
-.actions a:hover { opacity: .84; transform: translateY(-1px); }
-.actions a:active { transform: scale(.96); }
+.actions a:is(:active, [data-pressed]) { transform: scale(.96); }
 .detail p { color: var(--secondary); font-size: 1rem; line-height: 1.58; margin-top: .75rem; }
-.tags { margin-block: 1rem 1.25rem; font-size: .85rem; color: var(--muted); gap: .2rem 0; }
-.tags li:not(:last-child)::after { content: '·'; padding-inline: .5rem; }
+.tags { margin-block: 1rem 1.25rem; font-size: .85rem; color: var(--muted); gap: .2rem 1rem; overflow: hidden; }
+.tags li { position: relative; }
+.tags li::before { content: '·'; position: absolute; left: -.5rem; transform: translateX(-50%); }
 .detail details { border-top: 1px solid var(--border-main); }
 .detail summary {
   padding-top: .45rem;
@@ -36,16 +36,34 @@
   font-weight: 490;
   list-style: none;
 }
-.detail summary:hover { color: var(--accent); }
+.detail summary[data-pressed] { color: var(--accent); }
 .detail summary::-webkit-details-marker { display: none; }
-.detail summary svg { transition: rotate .35s var(--spring); }
-.detail details[open] svg { rotate: 45deg; }
+.detail summary::after {
+  content: '';
+  width: .88rem;
+  height: .88rem;
+  margin-inline: .15rem;
+  background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat,
+    linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat;
+  transition: background-size .22s var(--ease);
+}
+.detail details[open] summary::after { background-size: 100% 1.5px, 1.5px 0; }
 .detail section { margin-block: 1rem; animation: reveal .35s var(--ease); }
 .detail section :is(h2, h3) { font-weight: 525; font-size: .95rem; }
 .detail section p { margin-top: .2rem; font-size: .95rem; }
 @keyframes reveal { from { opacity: .1; transform: translateY(-3px); } }
 @media (max-width: 32rem) {
   .body { padding: 1rem .6rem .25rem; }
-  .actions a { min-height: 2.5rem; padding-inline: .6rem; }
+  .actions a { min-height: 2.75rem; padding-inline: .6rem; }
   .tags { font-size: .8125rem; }
+}
+@media (max-width: 22rem) {
+  .header :is(h1, h2) { font-size: 1.22rem; }
+  .actions { gap: .35rem; }
+  .actions a { padding-inline: .5rem; }
+}
+
+@media (hover: hover) {
+  .actions a:hover:not(:active) { opacity: .84; transform: translateY(-1px); }
+  .detail summary:hover { color: var(--accent); }
 }

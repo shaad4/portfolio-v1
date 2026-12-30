@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { SkeletonImage } from '@/components/ui/SkeletonImage';
 import { Asterisk, CarFront } from 'lucide-react';
 import type { Project } from '@/types';
 import styles from './Cover.module.css';
@@ -46,7 +46,7 @@ function GrovenOverview() {
   return (
     <div className={styles.dashboard}>
       <div className={styles.clients}>
-        <Image src="/groven-icon.png" alt="" width={32} height={32} />
+        <SkeletonImage src="/groven-icon.png" alt="" width={32} height={32} />
         Clients
         <svg viewBox="0 0 16 4" fill="currentColor">
           <circle cx="2" cy="2" r="1.5" /><circle cx="8" cy="2" r="1.5" /><circle cx="14" cy="2" r="1.5" />
@@ -106,12 +106,12 @@ export function Cover({ id, compact }: { id: Project['id']; compact: boolean }) 
   return (
     <div className={`${styles.cover} ${styles[id]}`} aria-hidden="true">
       {photo && (
-        <Image className={styles.photo} src={photo} alt="" fill sizes={sizes}
+        <SkeletonImage className={styles.photo} src={photo} alt="" fill sizes={sizes}
           loading={!compact && (id === 'relay' || id === 'groven') ? 'eager' : 'lazy'} />
       )}
       {id === 'relay' && (
         <span className={styles.relayLogo}>
-          <Image src="/relay-icon.png" width={48} height={44} alt="" />Relay
+          <SkeletonImage src="/relay-icon.png" width={48} height={44} alt="" />Relay
         </span>
       )}
       {id === 'groven' && (

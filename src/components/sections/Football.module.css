@@ -35,9 +35,15 @@
   translate: 0 .34rem;
   stroke-width: 1.95;
 }
-.kick:is(:hover,:focus-visible) .hint { translate: 3px -2px; }
-.kick:is(:hover,:focus-visible) img { transform: translateY(-8%) rotate(18deg); }
-.kick:active img { transform: scale(.89) rotate(-8deg); }
+.kick:is([data-pressed],:focus-visible) .hint { translate: 3px -2px; }
+.kick:focus-visible img { transform: translateY(-8%) rotate(18deg); }
+@media (hover: hover) {
+  .kick:hover .hint { translate: 3px -2px; }
+  .kick:hover img { transform: translateY(-8%) rotate(18deg); }
+  .head button:hover { background: var(--card-hover); }
+  .net button:hover::before { background: white; }
+}
+.kick:is(:active, [data-pressed]) img { transform: scale(.89) rotate(-8deg); }
 
 @media (56rem <= width <= 74rem) {
   .kick { left: auto; right: .45rem; }
@@ -94,7 +100,7 @@
   height: 2.75rem;
   border-radius: 50%;
 }
-.head button:hover { background: var(--card-hover); }
+.head button[data-pressed] { background: var(--card-hover); }
 .field {
   position: relative;
   isolation: isolate;
@@ -103,6 +109,35 @@
   border-radius: .8rem;
   background: #889f91 url('/pitch.svg') center / cover;
 }
+.field > svg { border-radius: inherit; }
+.scoreSkeleton {
+  container-type: inline-size;
+  position: relative;
+  height: 3.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.scoreSkeleton i {
+  width: clamp(1.23rem, 6.8cqw, 1.75rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.scoreSkeleton i + i { margin-left: clamp(.22rem, 1.4cqw, .42rem); }
+@container (width < 23rem) {
+  .scoreSkeleton i { translate: -.9rem; }
+}
+.scoreSkeleton::before, .scoreSkeleton::after {
+  content: '';
+  position: absolute;
+  top: .9rem;
+  height: .65rem;
+  background: var(--skeleton-base);
+  border-radius: .25rem;
+  box-shadow: 0 1rem var(--skeleton-base);
+}
+.scoreSkeleton::before { left: 1.5%; width: 10%; }
+.scoreSkeleton::after { right: 1.5%; width: 20%; }
 .field canvas {
   position: absolute;
   z-index: 1;
@@ -140,7 +175,7 @@
 .net[data-charging=true] button::before, .net button[aria-disabled=true]::before { display: none; }
 .net button[aria-disabled=true]:focus-visible { outline: none; }
 .net button:focus-visible { outline: 2px dashed white; outline-offset: -2px; }
-.net button:is(:hover,:focus-visible)::before { background: white; }
+.net button:is([data-pressed],:focus-visible)::before { background: white; }
 .cheer {
   position: absolute;
   z-index: 2;

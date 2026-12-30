@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
+import { SkeletonImage } from '@/components/ui/SkeletonImage';
 import Link from 'next/link';
 import {
   ArrowUpRight, Binary, BookOpenText, Bot, Cable, ChevronDown, Cloud, CreditCard, Database, Server, SlidersHorizontal,
@@ -21,7 +21,7 @@ function SkillMark({ icon }: { icon: string }) {
   const Symbol = symbols[icon];
   return Symbol
     ? <Symbol aria-hidden="true" size={20} strokeWidth={1.8} />
-    : <Image src={`/skills/${icon}.svg`} alt="" width={20} height={20} data-mark={icon} />;
+    : <SkeletonImage src={`/skills/${icon}.svg`} alt="" width={20} height={20} data-mark={icon} />;
 }
 
 export function Stack() {

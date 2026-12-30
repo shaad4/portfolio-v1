@@ -21,5 +21,10 @@
 }
 .mark[data-kind=github] > svg:last-child { color: var(--text-main); }
 .mark[data-kind=resume] > svg:last-child { color: #dc4e45; }
-a:is(:hover,:focus-visible) .mark > svg:first-child { opacity: 0; scale: .65; translate: 3px -4px; }
-a:is(:hover,:focus-visible) .mark > svg:last-child { opacity: 1; scale: 1.14; translate: 2px 0; rotate: 0deg; }
+a:is([data-pressed],:focus-visible) .mark > svg:first-child { opacity: 0; scale: .65; translate: 3px -4px; }
+a:is([data-pressed],:focus-visible) .mark > svg:last-child { opacity: 1; scale: 1.14; translate: 2px 0; rotate: 0deg; }
+
+@media (hover: hover) {
+  a:hover .mark > svg:first-child { opacity: 0; scale: .65; translate: 3px -4px; }
+  a:hover .mark > svg:last-child { opacity: 1; scale: 1.14; translate: 2px 0; rotate: 0deg; }
+}

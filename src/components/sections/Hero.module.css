@@ -21,7 +21,7 @@
   transition: color .25s;
 }
 .role { font-size: 1rem; color: var(--muted); }
-.role:hover, .intro a:hover { color: var(--accent); text-decoration-style: solid; }
+.role[data-pressed], .intro a[data-pressed] { color: var(--accent); text-decoration-style: solid; }
 .role::after {
   content: ' ↗';
   display: inline-block;
@@ -30,7 +30,7 @@
   transform: translate(-4px,4px);
   transition: transform .25s var(--spring), opacity .2s;
 }
-.role:is(:focus-visible,:hover)::after { transform: none; opacity: 1; }
+.role:is(:focus-visible,[data-pressed])::after { transform: none; opacity: 1; }
 .intro { display: grid; gap: 1.45rem; margin-top: 1.45rem; }
 .intro a { color: var(--text-main); font-weight: 455; white-space: nowrap; }
 .intro a span {
@@ -46,7 +46,7 @@
   opacity: 0;
   transition: transform .32s var(--spring), opacity .18s;
 }
-.intro a:is(:hover,:focus-visible) span { transform: translate(-50%, 0) rotate(-8deg); opacity: 1; }
+.intro a:is([data-pressed],:focus-visible) span { transform: translate(-50%, 0) rotate(-8deg); opacity: 1; }
 .relay { display: grid; place-items: center; padding: .2rem; background: white; }
 .intro a img { display: block; width: 100%; height: auto; }
 .invite, .invite a, .available { display: flex; align-items: center; }
@@ -70,21 +70,22 @@
   background: var(--paper);
   transition: border-color .24s, transform .26s var(--spring);
 }
-.invite a:is(:hover,:focus-visible) { border-color: var(--muted); }
-.invite a:active { transform: scale(.97); }
+.invite a:is([data-pressed],:focus-visible) { border-color: var(--muted); }
+.invite a:is(:active, [data-pressed]) { transform: scale(.97); }
 .envelope { fill: var(--paper); overflow: visible; }
 .envelope g, .envelope > path { transition: transform .38s var(--ease), opacity .18s; }
 .envelope g { transform: translateY(1px) scale(.82); transform-origin: center; color: var(--accent); }
 .envelope > path:first-child { opacity: 0; }
-.invite a:is(:hover,:focus-visible) .envelope g { transform: translateY(-5px) rotate(-8deg); }
-.invite a:is(:hover,:focus-visible) .envelope > path:first-child { opacity: 1; }
-.invite a:is(:hover,:focus-visible) .envelope > path:last-child { opacity: 0; }
+.invite a:is([data-pressed],:focus-visible) .envelope g { transform: translateY(-5px) rotate(-8deg); }
+.invite a:is([data-pressed],:focus-visible) .envelope > path:first-child { opacity: 1; }
+.invite a:is([data-pressed],:focus-visible) .envelope > path:last-child { opacity: 0; }
 .available {
   gap: .5rem;
   color: var(--secondary);
   font-size: .84rem;
   font-weight: 455;
 }
+.intro .available { display: none; }
 .available::before {
   content: '';
   width: .47rem;
@@ -109,7 +110,7 @@
   transform: translateY(8px) rotate(4deg) scale(.85);
   transition: opacity .2s, transform .35s var(--spring), visibility .2s;
 }
-.place:hover span { visibility: visible; opacity: 1; transform: rotate(-5deg); }
+.place[data-pressed] span { visibility: visible; opacity: 1; transform: rotate(-5deg); }
 
 .links {
   display: flex;
@@ -122,9 +123,8 @@
 }
 .links a, .contact { position: relative; display: flex; min-height: 1.9rem; align-items: center; gap: .25rem; }
 .links svg { stroke-width: 1.7; }
-.links a > span[data-kind], .contact button svg { color: var(--muted); }
-.contact button svg { width: 15px; height: 15px; }
-.links a:is(:hover,:focus-visible) { color: var(--accent); }
+.links a > span[data-kind] { color: var(--muted); }
+.links a:is([data-pressed],:focus-visible) { color: var(--accent); }
 .github { display: flex; gap: .55rem; }
 .github .activity {
   font: italic 600 .96rem/1.2 "Shantell Sans", cursive;
@@ -135,8 +135,8 @@
   transition: transform .4s var(--spring);
 }
 .github .activity svg { width: 3rem; height: 1.5rem; stroke-width: 2.15; color: inherit; }
-.github .activity:hover { transform: translate(2px,5px) rotate(-2deg); }
-.activity:hover path { animation: draw .65s var(--ease); stroke-dasharray: 120; }
+.github .activity[data-pressed] { transform: translate(2px,5px) rotate(-2deg); }
+.activity[data-pressed] path { animation: draw .65s var(--ease); stroke-dasharray: 120; }
 @keyframes draw { from { stroke-dashoffset: 120; } }
 .contact a { user-select: all; text-decoration: underline; text-decoration-color: #9ea1ac; text-underline-offset: 3px; font-weight: 400; }
 .contact a svg {
@@ -147,59 +147,105 @@
   transform: translateX(5px) rotate(12deg);
   transition: opacity .18s, transform .3s var(--spring);
 }
-.contact a:is(:hover,:focus-visible) svg { opacity: 1; transform: rotate(-9deg); }
-.contact button { position: relative; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 6px; }
-.contact button:hover { background: var(--card-hover); }
-.contact button svg { animation: pop .3s var(--spring); }
-.contact span:not(:empty), .pdf {
+.contact a:is([data-pressed],:focus-visible) svg { opacity: 1; transform: rotate(-9deg); }
+.pdf {
   position: absolute;
+  left: 110%;
+  opacity: 0;
+  transform: translateX(-5px) rotate(3deg);
+  transition: opacity .18s, transform .35s var(--spring);
   display: flex;
-  align-items: center;
-  gap: .25rem;
   padding: .28rem .5rem;
   border-radius: 5px;
   background: var(--text-main);
   color: var(--bg-body);
   font-size: .75rem;
-  white-space: nowrap;
   pointer-events: none;
 }
-.contact span:not(:empty) { right: 0; bottom: 105%; animation: confirm 2s both; }
-@keyframes confirm { 0%, 100% { opacity: 0; transform: translateY(3px); } 10%, 90% { opacity: 1; transform: none; } }
-@keyframes pop { from { transform: scale(.6) rotate(-12deg); } }
-.pdf { left: 110%; opacity: 0; transform: translateX(-5px) rotate(3deg); transition: opacity .18s, transform .35s var(--spring); }
-.links a:is(:hover,:focus-visible) .pdf { opacity: 1; transform: rotate(-3deg); }
+.links a:is([data-pressed],:focus-visible) .pdf { opacity: 1; transform: rotate(-3deg); }
 
 @media (min-width: 56rem) and (min-height: 44rem) {
   .profile { position: sticky; top: 4.5rem; }
 }
-@media (width < 56rem) {
-  .profile { font-size: 1rem; }
-  .intro { gap: .8rem; margin-top: 1.25rem; }
-  .invite { margin-top: 1.2rem; }
-  .links { flex-direction: row; flex-wrap: wrap; gap: 0 clamp(.55rem, 3vw, 1.2rem); margin-top: 1.15rem; font-size: .9375rem; }
-  .links a, .contact, .contact button { min-height: 2.45rem; }
-  .contact { order: 1; flex-basis: 100%; }
-  .pdf { display: none; }
-  .github { gap: .35rem; }
-  .github .activity { font-size: .85rem; gap: .17rem; }
-  .github .activity svg { width: 1.9rem; stroke-width: 2.8; }
-  .intro p { position: relative; }
-  .place { position: static; }
-  .place span { left: 1.5rem; width: 9.2rem; bottom: 100%; }
-}
-@media (width < 25.5rem) {
-  .links { justify-content: space-between; font-size: clamp(.83rem, 3.65vw, .9375rem); column-gap: .5rem; }
-  .github .activity { font-size: .8rem; }
-  .github .activity svg { width: 1.35rem; }
-}
-@media (width < 22.75rem) {
-  .github .activity svg { display: none; }
-  .links { font-size: .83rem; column-gap: .48rem; }
-  .links a { gap: .14rem; }
-}
-@media (max-width: 23rem), (56rem <= width < 63rem) {
+@media (56rem <= width < 63rem) {
   .invite { column-gap: .8rem; font-size: .84rem; }
   .available { font-size: .8rem; gap: .4rem; }
   .invite a { padding-inline: .65rem; gap: .4rem; }
+}
+
+@media (width < 56rem) {
+  .full, .invite .available, .contact, .pdf, .github .activity { display: none; }
+  .profile { font-size: 1rem; }
+  .profile h1 { font-size: clamp(1.5rem, 6.8vw, 1.85rem); line-height: 1.25; letter-spacing: -.046em; }
+  .role { font-size: 1rem; color: var(--secondary); text-decoration: none; margin-top: .2rem; }
+  .intro { margin-top: .7rem; }
+  .intro p:first-child { display: flex; align-items: center; gap: .8rem; font-size: .82rem; color: var(--muted); }
+  .intro .available { display: flex; font-size: inherit; font-weight: 425; margin-left: .2rem; }
+  .place { display: flex; align-items: center; gap: .8rem; text-decoration: none; }
+  .place::before { content: ''; width: 1px; height: .8rem; background: var(--border-main); }
+  .place span { left: -1.5rem; bottom: 125%; width: 9.2rem; }
+
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 1.35rem -.55rem 0 0; }
+  .invite, .links { margin: 0; font-size: .875rem; white-space: nowrap; }
+  .links { flex: 1; flex-direction: row; }
+  .invite a, .links a { min-height: 2.75rem; }
+  .invite a {
+    --paper: var(--text-main);
+    color: var(--bg-body);
+    gap: .45rem;
+    padding-inline: .85rem;
+    border-color: transparent;
+  }
+  .envelope g { color: inherit; }
+  .resume {
+    padding-inline: .875rem;
+    border: 1px solid var(--border-main);
+    border-radius: .65rem;
+    margin-right: auto;
+    font-weight: 490;
+    transition: transform .25s var(--spring), background .2s;
+  }
+  .links .social {
+    min-width: 2.75rem;
+    justify-content: center;
+    border-radius: .65rem;
+    transition: transform .25s var(--spring), background .2s;
+  }
+  .links .social > span[data-kind] { font-size: 1.23rem; color: var(--secondary); }
+  .social [data-kind] svg:first-child { display: none; }
+  .social [data-kind] svg:last-child { opacity: 1; scale: 1; rotate: 0deg; translate: none; color: inherit; }
+  .social [data-kind=linkedin] rect { fill: currentColor; }
+  .social [data-kind=linkedin] :is(path, circle) { fill: var(--bg-body); }
+  .links a[data-pressed] { transform: scale(.96); background: var(--card-hover); }
+  .links .social[data-pressed] > span[data-kind] { color: var(--accent); }
+}
+@media (36rem < width < 56rem) and (height <= 32rem) {
+  .profile { display: grid; grid-template-columns: auto 1fr; align-items: center; }
+  .profile h1 { font-size: 1.5rem; }
+  .role { grid-row: 2; justify-self: start; }
+  .intro { grid-column: 2; grid-row: 1 / 3; justify-self: end; margin: 0; }
+  .actions { grid-column: 1 / -1; margin-top: 1rem; }
+}
+@media (max-width: 23.5rem) {
+  .actions { gap: .4rem; }
+  .invite, .links { font-size: .825rem; }
+  .invite a, .resume { padding-inline: clamp(.4rem, 5vw - .6rem, .75rem); }
+  .invite a { gap: .25rem; }
+  .envelope { width: 1rem; }
+}
+
+@media (hover: hover) {
+  .role:hover, .intro a:hover { color: var(--accent); text-decoration-style: solid; }
+  .role:hover::after { transform: none; opacity: 1; }
+  .intro a:hover span { transform: translate(-50%, 0) rotate(-8deg); opacity: 1; }
+  .invite a:hover { border-color: var(--muted); }
+  .invite a:hover .envelope g { transform: translateY(-5px) rotate(-8deg); }
+  .invite a:hover .envelope > path:first-child { opacity: 1; }
+  .invite a:hover .envelope > path:last-child { opacity: 0; }
+  .place:hover span { visibility: visible; opacity: 1; transform: rotate(-5deg); }
+  .links a:hover { color: var(--accent); }
+  .github .activity:hover { transform: translate(2px,5px) rotate(-2deg); }
+  .activity:hover path { animation: draw .65s var(--ease); stroke-dasharray: 120; }
+  .contact a:hover svg { opacity: 1; transform: rotate(-9deg); }
+  .links a:hover .pdf { opacity: 1; transform: rotate(-3deg); }
 }

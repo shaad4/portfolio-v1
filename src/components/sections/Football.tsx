@@ -6,9 +6,24 @@ import { useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import styles from './Football.module.css';
 
-const Shootout = dynamic(() => import('./Shootout'), {
-  loading: () => <div className={styles.field} role="status"><span className="sr-only">Loading shootout</span></div>,
-});
+function ShootoutSkeleton() {
+  return (
+    <div role="status">
+      <span className="sr-only">Loading shootout</span>
+      <div className={styles.field} aria-hidden="true">
+        <svg className="skeleton" viewBox="0 0 420 280" width="100%" height="100%" fill="var(--bg-body)">
+          <path d="M0 156H420M54 156V60H366V156M0 190H420" fill="none" stroke="var(--bg-body)" strokeWidth="4" />
+          <circle cx="210" cy="217" r="25" />
+        </svg>
+      </div>
+      <div className={styles.scoreSkeleton} aria-hidden="true">
+        {Array.from({ length: 5 }, (_, index) => <i key={index} className="skeleton" />)}
+      </div>
+    </div>
+  );
+}
+
+const Shootout = dynamic(() => import('./Shootout'), { loading: ShootoutSkeleton });
 
 export function Football() {
   const dialog = useRef<HTMLDialogElement>(null);

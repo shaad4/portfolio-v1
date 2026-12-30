@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import '@fontsource-variable/inter';
 import './globals.css';
+import { TouchFeedback } from '@/components/ui/TouchFeedback';
 import { ThemeProvider } from '@/providers/ThemeProvider';
 import { portfolioData } from '@/data/portfolioData';
 
@@ -9,7 +10,7 @@ const description = 'Selected work by Mohammed Shaad N, a full-stack and AI engi
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.shaadn.in'),
-  title,
+  title: 'shaad | SWE',
   description,
   authors: [{ name: portfolioData.name }],
   icons: { icon: '/favicon.svg' },
@@ -33,6 +34,7 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+          <TouchFeedback />
           {children}
           {preview}
         </ThemeProvider>

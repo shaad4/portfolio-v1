@@ -14,13 +14,14 @@ export function ProjectDialog({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const element = dialog.current!;
     element.showModal();
-    const notes = element.querySelector('details');
-    function scrollToNotes() {
-      if (notes?.open) notes.scrollIntoView({ block: 'nearest' });
+    // The notes can mount after the dialog's loading state.
+    function scrollToNotes(event: Event) {
+      const notes = event.target;
+      if (notes instanceof HTMLDetailsElement && notes.open) notes.scrollIntoView({ block: 'nearest' });
     }
-    notes?.addEventListener('toggle', scrollToNotes);
+    element.addEventListener('toggle', scrollToNotes, true);
     return () => {
-      notes?.removeEventListener('toggle', scrollToNotes);
+      element.removeEventListener('toggle', scrollToNotes, true);
       element.close();
     };
   }, []);
@@ -45,6 +46,7 @@ export function ProjectDialog({ children }: { children: ReactNode }) {
         <div className={styles.controls}>
           <div
             className={styles.grip}
+            data-pressable
             aria-hidden="true"
             onPointerDown={event => {
               if (!event.isPrimary) return;
@@ -67,7 +69,7 @@ export function ProjectDialog({ children }: { children: ReactNode }) {
             <X size={18} strokeWidth={1.8} />
           </button>
         </div>
-        {children}
+        <div className={styles.content}>{children}</div>
       </div>
     </dialog>
   );

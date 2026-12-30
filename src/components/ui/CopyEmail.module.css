@@ -1,0 +1,26 @@
+.copy { position: relative; display: grid; place-items: center; color: var(--muted); width: 1.9rem; height: 1.9rem; border-radius: 6px; }
+.copy[data-pressed] { background: var(--card-hover); }
+.copy svg { animation: pop .3s var(--spring); }
+.copy span { position: absolute; }
+.copy span:not(:empty) {
+  display: flex;
+  align-items: center;
+  right: 0;
+  bottom: 105%;
+  animation: confirm 2s both;
+  padding: .28rem .5rem;
+  border-radius: 5px;
+  background: var(--text-main);
+  color: var(--bg-body);
+  font-size: .75rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+@keyframes confirm { 0%, 100% { opacity: 0; transform: translateY(3px); } 10%, 90% { opacity: 1; transform: none; } }
+@keyframes pop { from { transform: scale(.6) rotate(-12deg); } }
+@media (hover: hover) {
+  .copy:hover { background: var(--card-hover); }
+}
+@media (width < 56rem) {
+  .copy { width: 2.75rem; height: 2.75rem; margin-block: -.5rem; }
+}

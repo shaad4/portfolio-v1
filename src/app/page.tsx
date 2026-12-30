@@ -6,6 +6,7 @@ import { Backwaters } from '@/components/sections/Backwaters';
 import { Postcard } from '@/components/sections/Postcard';
 import { Hero } from '@/components/sections/Hero';
 import { Projects } from '@/components/sections/Projects';
+import { AboutSkeleton, StackSkeleton } from '@/components/sections/TabSkeletons';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { GithubGraph } from '@/components/sections/GithubGraph';
@@ -13,10 +14,10 @@ import { Tools } from '@/components/ui/Tools';
 import styles from './page.module.css';
 
 const About = dynamic(() => import('@/components/sections/About').then(module => module.About), {
-  loading: () => <div className={styles.loading} role="status">Loading biography…</div>,
+  loading: AboutSkeleton,
 });
 const Stack = dynamic(() => import('@/components/sections/Stack').then(module => module.Stack), {
-  loading: () => <div className={styles.loading} role="status">Loading skills…</div>,
+  loading: StackSkeleton,
 });
 
 const tabs = [
