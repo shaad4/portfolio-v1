@@ -2,8 +2,6 @@ import type { Metadata } from 'next';
 import '@fontsource-variable/inter';
 import './globals.css';
 import { ThemeProvider } from '@/providers/ThemeProvider';
-import { CustomCursor } from '@/components/ui/CustomCursor';
-import { Preloader } from '@/components/ui/Preloader';
 import { ContactFlow } from '@/components/contact-flow/ContactFlow';
 
 
@@ -50,8 +48,6 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className="portfolio-font min-h-screen antialiased selection:bg-neutral-800 selection:text-white dark:selection:bg-neutral-200 dark:selection:text-black" style={{ backgroundColor: 'var(--bg-body)', color: 'var(--text-main)' }}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <Preloader />
-          <CustomCursor />
           <ContactFlow />
           {children}
         </ThemeProvider>
