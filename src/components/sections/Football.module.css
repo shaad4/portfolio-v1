@@ -86,14 +86,14 @@
   border-radius: 50%;
 }
 .pips svg { width: .85rem; stroke-width: 3; }
-.pips [data-goal=true] { background: #008356; }
-.pips [data-goal=false] { background: #d73546; }
+.pips [data-goal=true] { background: #46665b; }
+.pips [data-goal=false] { background: var(--secondary); color: var(--bg-body); }
 .again {
   justify-content: center;
   min-height: 2.75rem;
   border-radius: .75rem;
-  color: white;
-  background: #2155d4;
+  color: var(--bg-body);
+  background: var(--text-main);
   width: 100%;
 }
 .field {
@@ -102,7 +102,7 @@
   overflow: hidden;
   aspect-ratio: 1.5;
   border-radius: .8rem;
-  background: #4a6d9d url('/pitch.svg') center / cover;
+  background: #889f91 url('/pitch.svg') center / cover;
 }
 .keeper {
   position: absolute;
@@ -139,11 +139,11 @@
 }
 .net button[aria-disabled=true]::before { display: none; }
 .net button:focus-visible { outline: 2px dashed white; outline-offset: -2px; }
-.net button:is(:hover,:focus-visible)::before { background: #ffe760; }
+.net button:is(:hover,:focus-visible)::before { background: white; }
 .ball {
   position: absolute;
   z-index: 2;
-  width: 13%;
+  width: 11%;
   top: 77%;
   translate: -50% -50%;
   pointer-events: none;
@@ -155,13 +155,14 @@
 }
 .cheer {
   position: absolute;
-  top: 68%;
+  top: 77%;
+  translate: 0 -50%;
   width: 100%;
   text-align: center;
-  color: white;
-  font: 500 2.4rem/1 Caveat, cursive;
-  text-shadow: 0 1px 5px #084b3c;
-  rotate: -5deg;
+  color: #161f1b;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -.03em;
 }
 @media (prefers-reduced-motion: no-preference) {
   .keeper { animation: guard 1.6s ease-in-out -.8s infinite alternate; }
