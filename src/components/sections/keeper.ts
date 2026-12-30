@@ -67,7 +67,9 @@ export function drawKeeper(ctx: Brush, center: number, stride: number, dive?: Di
   const x = Math.max(0, reach - 43 * Math.sin(angle) - 7 * flex) * push + 6 * fall * flex;
   const standing = 121 + bob * 3;
   const launch = dive ? clamp(dive.y + (24 + 8 * stretch) * Math.cos(angle), 99, 129) : standing;
-  const y = standing + push * (launch - standing) + (144 - launch) * fall * flex;
+  // Keep the leading boot above the turf as the hips rotate down.
+  const ground = 153 - (18 - flex * 8) * Math.sin(angle) - (32 + flex * 5) * Math.cos(angle);
+  const y = Math.min(ground + bob * 3, standing + push * (launch - standing) + (144 - launch) * fall * flex);
   const dir = dive?.dir ?? 1;
 
   ctx.save();
@@ -97,6 +99,9 @@ export function drawKeeper(ctx: Brush, center: number, stride: number, dive?: Di
     const gloveX = Math.cos(angle) * toward + Math.sin(angle) * rise;
     const gloveY = -Math.sin(angle) * toward + Math.cos(angle) * rise;
     const aim: Point = side === 1 ? [gloveX, gloveY] : [gloveX - 9 - 14 * stretch, gloveY - 6 + 13 * stretch];
+    // Carry both arms through the dive after contact.
+    aim[0] += (side * 13 - aim[0]) * fall * flex;
+    aim[1] += (-45 - aim[1]) * fall * flex;
     arm(ctx, side, [resting[0] + (aim[0] - resting[0]) * push,
       resting[1] + (aim[1] - resting[1]) * push], push);
   }

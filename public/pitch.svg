@@ -31,9 +31,6 @@
       <path d="M0 0H90V70H0Z" filter="url(#grain)" opacity=".26"/>
       <path d="M13 23l-1-3 1 2 2-1-1 2M38 48l3-2-1 2M60 33l-1-4 2 3 2-1-1 2M54 60l2-2v2M18 51l1-3 1 3M5 32l2-2v2M70 9l-1-2 2 1 2-1-1 2" fill="#dcf0b6" opacity=".19"/>
     </pattern>
-    <pattern id="mesh" x="1" y="5" width="12" height="21" patternUnits="userSpaceOnUse">
-      <path d="M0 0V7l6 3.5 6-3.5V0M6 10.5v7L0 21M6 17.5l6 3.5" fill="none" stroke="#fff" stroke-width=".79" opacity=".38"/>
-    </pattern>
     <pattern id="rope" width="10" height="10" patternUnits="userSpaceOnUse">
       <path d="M0 1H10M1 0V10" fill="none" stroke="#fff" stroke-width=".72" opacity=".53"/>
     </pattern>
@@ -100,7 +97,6 @@
   <!-- Recessed goal with a hexagonal back net, side returns and rolled posts. -->
   <path fill="url(#shade)" d="M54 156V60H366V156Z"/>
   <path fill="#1e3936" opacity=".5" d="M54 156L73 139H347L366 156Z"/>
-  <path fill="url(#mesh)" d="M73 69H347V139H73Z"/>
   <path fill="url(#rope)" d="M54 60H366V156L347 139V69H73V139L54 156Z"/>
   <path d="M54 60L73 69H347L366 60M73 69V139L54 156M73 139H347L366 156M347 139V69" fill="none" stroke="#f1f9f3" stroke-opacity=".73" stroke-width="1.1"/>
   <path d="M51 156V58Q51 57 53 57H367Q369 57 369 59V156" fill="none" stroke="#203938" stroke-opacity=".46" stroke-width="1"/>

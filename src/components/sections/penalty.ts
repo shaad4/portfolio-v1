@@ -5,6 +5,7 @@ export type Aim = { x: number; y: number };
 export type Result = { goal: boolean; speed: number };
 type Flight = Aim & { start: number; duration: number; dive: Dive; result: Result };
 
+export const rounds = 5;
 const power = (seconds: number) => clamp(seconds / .7);
 const ease = (t: number) => t * t * (3 - 2 * t);
 
@@ -103,7 +104,7 @@ function ballPosition(shot: Flight | undefined, age: number) {
 
 export function penaltyGame(canvas: HTMLCanvasElement, onResult: (result: Result) => void, onReady: () => void) {
   const ctx = canvas.getContext('2d')!;
-  ctx.scale(canvas.width / 420, canvas.height / 280);
+  ctx.setTransform(canvas.width / 420, 0, 0, canvas.height / 280, 0, 0);
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const ball = new Image(), spin = new Image();
   let shot: Flight | undefined;
@@ -113,7 +114,7 @@ export function penaltyGame(canvas: HTMLCanvasElement, onResult: (result: Result
 
   function guard(now: number) {
     const phase = (now - origin) * .00185;
-    if (motion.matches) return { x: [210, 141, 258, 166, 284][attempts % 5], velocity: 0, phase: 0 };
+    if (motion.matches) return { x: [210, 141, 258, 166, 284][attempts % rounds], velocity: 0, phase: 0 };
     return { x: 210 + 73 * Math.sin(phase), velocity: 135 * Math.cos(phase), phase };
   }
 
@@ -129,15 +130,22 @@ export function penaltyGame(canvas: HTMLCanvasElement, onResult: (result: Result
     const fall = ease(clamp(t / .36));
     const recovery = ease(clamp((age - .47) / .4));
     const weight = 1 - recovery;
-    const center = shot ? x + (shot.dive.start - x) * weight : x;
-    drawKeeper(ctx, center, phase * 5, shot?.dive, push * weight, fall);
+    drawKeeper(ctx, shot?.dive.start ?? x, shot ? 0 : phase * 5, shot?.dive, push * weight, fall);
+    if (!shot && attempts === rounds) return;
 
     ctx.save();
     ctx.globalAlpha = motion.matches ? 1 : weight;
-    ctx.beginPath();
-    ctx.ellipse(pos.x - radius * .22, ground, radius * .98, radius * .19, 0, 0, 2 * Math.PI);
-    ctx.fillStyle = ground - pos.y > radius + 4 ? '#0b241c55' : '#031207ad';
-    ctx.fill();
+    ctx.save();
+    const airborne = ground - pos.y > radius + 4;
+    ctx.translate(pos.x - radius * .21, ground);
+    ctx.scale(radius * 1.46, radius * .29);
+    const shadow = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    shadow.addColorStop(0, airborne ? '#09221e61' : '#03170ff5');
+    shadow.addColorStop(.48, airborne ? '#09221e39' : '#03170fa1');
+    shadow.addColorStop(1, '#03170f00');
+    ctx.fillStyle = shadow;
+    ctx.fillRect(-1, -1, 2, 2);
+    ctx.restore();
     if (shot && spin.naturalWidth && !motion.matches) {
       // 24 views of a rotating 3D ball, lit from a fixed direction.
       const turns = (shot.duration + Math.min(t, 0)) * 3.1 + (shot.dive.save ? -2 : .85) * Math.max(t, 0);
@@ -160,12 +168,14 @@ export function penaltyGame(canvas: HTMLCanvasElement, onResult: (result: Result
         onResult(shot.result);
       }
       if (age >= .87) {
+        // Resume lateral footwork from the take-off point after the dive.
+        origin += now - shot.start;
         shot = undefined;
-        if (attempts < 5) onReady();
+        if (attempts < rounds) onReady();
       }
     }
     paint(now);
-    if (shot || (attempts < 5 && (target || !motion.matches))) wake();
+    if (shot || (attempts < rounds && (target || !motion.matches))) wake();
   }
   function wake() {
     if (!frame) frame = requestAnimationFrame(tick);
@@ -178,7 +188,7 @@ export function penaltyGame(canvas: HTMLCanvasElement, onResult: (result: Result
 
   return {
     aim(point: Aim) {
-      if (shot || attempts >= 5) return;
+      if (shot || attempts >= rounds) return;
       if (!target) held = performance.now();
       target = point;
       wake();
@@ -188,7 +198,7 @@ export function penaltyGame(canvas: HTMLCanvasElement, onResult: (result: Result
       wake();
     },
     shoot(point: Aim) {
-      if (shot || attempts >= 5) return false;
+      if (shot || attempts >= rounds) return false;
       const now = performance.now();
       const speed = 80 + Math.round(36 * (target ? power((now - held) / 1000) : 0));
       target = undefined;
