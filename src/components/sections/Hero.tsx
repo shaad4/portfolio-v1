@@ -63,7 +63,7 @@ export function Hero({ onStack }: { onStack: () => void }) {
           <Link scroll={false} href="/work/groven">Groven</Link> to keep client projects in one place.
         </p>
         <p>
-          I’m <a className={styles.available} href={`mailto:${email}`}>open to work</a>. If you’re hiring, I’d love to hear from you.
+          I’m <span className={styles.available}>open to work</span>. If you’re hiring, <a href="#connect" aria-haspopup="dialog">send me a note</a>.
         </p>
       </div>
       <nav className={styles.links} aria-label="Contact and profiles">

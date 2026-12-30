@@ -66,7 +66,7 @@ export function About() {
         and the systems behind it.
       </p>
       <div className={styles.contact}>
-        <a href={`mailto:${portfolioData.email}`}>Email me <ArrowUpRight size={15} /></a>
+        <a href="#connect" aria-haspopup="dialog">Write to me <ArrowUpRight size={15} /></a>
         <a href={portfolioData.resumeUrl} target="_blank" rel="noopener">View résumé <ArrowUpRight size={15} /></a>
       </div>
     </section>

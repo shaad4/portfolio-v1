@@ -1,0 +1,113 @@
+.card {
+  --paper: #fffefa;
+  --ink: #224ead;
+  inset: 0;
+  width: min(94vw, 35rem);
+  max-width: none;
+  margin: auto;
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+  background: repeating-linear-gradient(125deg,#5279bf 0 13px,#fbf7ed 13px 26px,#dc6757 26px 39px,#fbf7ed 39px 52px);
+  color: var(--text-main);
+  border: 0;
+  border-radius: 1.3rem;
+  padding: .38rem;
+  box-shadow: 0 20px 72px #0a102347;
+  scrollbar-width: thin;
+}
+:global(.dark) .card { --paper: #1e1e22; --ink: #aac8ff; }
+.card[open] { animation: unfold .38s var(--ease); }
+.card::backdrop { background: #11162055; backdrop-filter: blur(6px); }
+@keyframes unfold { from { opacity: 0; transform: rotate(-3deg) translateY(24px) scale(.96); } }
+.paper {
+  position: relative;
+  padding: 1.7rem 1.85rem 1.45rem;
+  background: var(--paper);
+  border-radius: 1rem;
+}
+.close, .stamp, .sent { display: grid; place-items: center; }
+.close {
+  position: absolute;
+  right: .35rem;
+  top: .35rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  color: var(--secondary);
+}
+.close:hover { background: var(--card-hover); }
+.card header, .card header a, .bottom, .send { display: flex; align-items: center; }
+.card header, .bottom { justify-content: space-between; }
+.card header { margin: .1rem 1.45rem 1.5rem 0; }
+.card h2, .sent h3 { font: 500 2.3rem/1.1 Caveat, cursive; letter-spacing: -.025em; color: var(--ink); }
+.card header a { font-size: .875rem; gap: .18rem; margin-top: .42rem; color: var(--muted); }
+.card header a:hover { color: var(--ink); text-decoration: underline; }
+.stamp {
+  position: relative;
+  width: 5.35rem;
+  padding: .43rem;
+  background: #f6ebdc;
+  rotate: 8deg;
+  mask-image: radial-gradient(circle at 3px 3px, transparent 2px, black 2.3px), linear-gradient(black,black);
+  mask-size: 6px 6px, calc(100% - 8px) calc(100% - 8px);
+  mask-repeat: repeat, no-repeat;
+  mask-position: -3px -3px, center;
+}
+.stamp img { position: relative; aspect-ratio: 1.43; object-fit: cover; }
+.stamp span { position: relative; padding-top: .22rem; color: #423e32; font: 600 .56rem monospace; letter-spacing: .07em; }
+.pair { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.25rem; }
+.paper label { min-width: 0; display: block; font-size: .86rem; font-weight: 510; }
+.paper fieldset > label { margin-top: 1.08rem; }
+.card :is(input,select,textarea) {
+  display: block;
+  border-radius: 0;
+  background: transparent;
+  font-weight: 400;
+  font-size: 1rem;
+  width: 100%;
+  padding-block: .54rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--muted) 32%, transparent);
+  transition: border-color .2s;
+}
+.card :is(input,select,textarea):focus { border-color: var(--ink); }
+.card textarea { resize: vertical; min-height: 4rem; line-height: 1.55; }
+.card :is(input,textarea)::placeholder { color: var(--muted); }
+.choice { display: block; position: relative; }
+.choice select { appearance: none; padding-right: 1.5rem; cursor: pointer; }
+.choice option { background: var(--paper); }
+.choice svg { position: absolute; top: .9rem; right: .3rem; pointer-events: none; }
+.extra { display: grid; position: relative; font-size: .8rem; color: var(--muted); }
+.extra > span { position: absolute; top: .63rem; right: 0; font-variant-numeric: tabular-nums; }
+.extra summary { cursor: pointer; width: fit-content; padding-block: .65rem; color: var(--ink); }
+.error { font-size: .875rem; color: var(--secondary); margin-block: .5rem; }
+.bottom { gap: .65rem; margin-top: .85rem; }
+.bottom > span { font-size: .83rem; color: var(--muted); }
+.send {
+  gap: .55rem;
+  min-height: 2.7rem;
+  padding-inline: 1.05rem;
+  background: var(--text-main);
+  color: var(--bg-body);
+  font-weight: 490;
+  font-size: .91rem;
+  border-radius: .65rem;
+  white-space: nowrap;
+}
+.send:disabled { opacity: .6; cursor: progress; }
+.send svg { transition: transform .3s var(--spring); }
+.send:hover svg { transform: translate(2px,-2px) rotate(-5deg); }
+.sent { gap: .55rem; text-align: center; padding-block: 2.5rem; }
+.sent img { animation: unfold .55s var(--spring); }
+.sent button { margin-top: 1rem; }
+@media (max-width: 33rem) {
+  .paper { padding: 1.2rem .95rem; }
+  .pair { grid-template-columns: 1fr; gap: .85rem; }
+  .card h2 { font-size: 1.9rem; }
+  .card header { margin-bottom: 1.2rem; }
+  .card header a { font-size: .8125rem; }
+  .stamp { width: 4.25rem; }
+  .stamp span { font-size: .49rem; }
+  .bottom { flex-wrap: wrap; }
+  .bottom .send { flex: 1; justify-content: center; }
+}
+@media (max-width: 23.5rem) { .stamp { display: none; } }

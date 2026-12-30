@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowUp, FolderClosed, Layers, LayoutGrid, UserRound } from 'lucide-react';
+import { Postcard } from '@/components/sections/Postcard';
 import { Hero } from '@/components/sections/Hero';
 import { Projects } from '@/components/sections/Projects';
 import { About } from '@/components/sections/About';
@@ -61,6 +62,7 @@ export default function Home() {
     <div id="top">
       <a className="skip-link" href="#projects">Skip to selected work</a>
       <Tools />
+      <Postcard />
       <div className={styles.portfolio}>
         <Hero onStack={() => select('Stack', true)} />
         <main id="projects" className={styles.content}>
