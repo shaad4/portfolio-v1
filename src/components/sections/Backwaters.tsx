@@ -31,7 +31,7 @@ export function Backwaters() {
         </div>
       </div>
       <div className={styles.scene}>
-        <Image data-terrain="day" alt="" src="/backwaters.webp" width={2172} height={724}
+        <Image data-terrain="day" alt="" src="/backwaters-day.webp" width={2172} height={724}
           sizes="100vw" draggable={false} />
         <Image data-terrain="night" alt="" src="/backwaters-night.webp" width={2172} height={724}
           sizes="100vw" draggable={false} />
