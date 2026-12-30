@@ -62,9 +62,13 @@ export function Hero({ onStack }: { onStack: () => void }) {
           I built <Link scroll={false} href="/work/relay">Relay</Link> so people can review AI actions before they run, and{' '}
           <Link scroll={false} href="/work/groven">Groven</Link> to keep client projects in one place.
         </p>
-        <p>
-          I’m <span className={styles.available}>open to work</span>. If you’re hiring, <a href="#connect" aria-haspopup="dialog">send me a note</a>.
-        </p>
+      </div>
+      <div className={styles.invite}>
+        <a href="#connect" aria-haspopup="dialog">
+          <span className={styles.envelope} aria-hidden="true" />
+          Send me a note
+        </a>
+        <span className={styles.available}>Open to work</span>
       </div>
       <nav className={styles.links} aria-label="Contact and profiles">
         <a href={resumeUrl} target="_blank" rel="noopener">Résumé <ArrowUpRight /><span className={styles.pdf}><FileText /> PDF</span></a>
