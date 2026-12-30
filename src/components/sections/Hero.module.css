@@ -1,0 +1,123 @@
+.profile {
+  --inset: clamp(1rem, 2.3vw, 2rem);
+  position: relative;
+  padding-inline: var(--inset);
+  font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+  line-height: 1.45;
+}
+
+.mark {
+  width: 2.6rem;
+  margin-bottom: 1.5rem;
+}
+
+:global(.dark) .mark {
+  filter: invert(1);
+}
+
+.profile h1 {
+  font-size: clamp(1.5rem, 2.28vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -.045em;
+  font-weight: 680;
+}
+
+.role {
+  margin-top: .15rem;
+  font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+  color: var(--secondary);
+  letter-spacing: -.03em;
+}
+
+.landscape {
+  margin: 1rem calc(-1 * var(--inset)) 0;
+  width: calc(100% + 2 * var(--inset));
+  max-width: none;
+  aspect-ratio: 1.7;
+  object-fit: cover;
+  mask-image: linear-gradient(transparent, black 16%);
+}
+
+.location, .location span, .actions, .actions a, .socials, .socials a {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.location {
+  margin-block: .8rem 1.75rem;
+  justify-content: space-between;
+  font-size: .875rem;
+  flex-wrap: wrap;
+}
+
+.dot {
+  width: .625rem;
+  height: .625rem;
+  border-radius: 50%;
+  background: #52bf17;
+  box-shadow: inset 0 0 0 1px #0001;
+}
+
+.intro p + p { margin-top: .75rem; }
+.intro a { text-decoration: underline; text-underline-offset: .12em; }
+
+.actions, .socials {
+  flex-wrap: wrap;
+  gap: .75rem;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.actions { margin-top: 1.875rem; }
+
+.actions a {
+  justify-content: center;
+  padding: .5rem 1.125rem;
+  min-height: 2.75rem;
+  border: 1px solid currentColor;
+  border-radius: .375rem;
+  transition: background-color .18s, box-shadow .18s;
+}
+
+.actions .resume {
+  background: var(--text-main);
+  border-color: var(--text-main);
+  color: var(--bg-body);
+}
+
+.actions a:hover { box-shadow: 0 3px 10px #0002; background: var(--card-hover); }
+.actions .resume:hover { background: var(--secondary); }
+.socials { gap: 1.5rem; margin-top: .875rem; }
+.socials a { min-height: 2.75rem; }
+.socials a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.signature { width: 6rem; margin-top: 2.5rem; }
+
+@media (min-width: 56rem) and (min-height: 51rem) {
+  .profile { position: sticky; top: 2rem; }
+}
+
+@media (min-width: 56rem) and (max-height: 55rem) {
+  .mark { width: 2rem; margin-bottom: 1rem; }
+  .landscape { aspect-ratio: 2; margin-top: .5rem; }
+  .location { margin-block: .65rem 1.15rem; }
+  .actions { margin-top: 1.25rem; }
+  .signature { margin-top: 1rem; }
+}
+
+@media (max-width: 64rem) {
+  .actions a { padding-inline: .875rem; }
+  .actions, .socials { font-size: .9375rem; }
+}
+
+@media (width < 56rem) {
+  .profile { --inset: clamp(1rem, 5.5vw, 1.625rem); }
+  .mark { width: 1.75rem; margin-bottom: 1.25rem; }
+  .landscape { aspect-ratio: 2.35; margin-top: .5rem; }
+  .location { margin-block: .5rem 1rem; font-size: .8125rem; }
+  .intro p + p { margin-top: .45rem; }
+  .actions { margin-top: 1rem; }
+  .actions .resume { position: absolute; top: -.25rem; right: var(--inset); }
+  .socials { margin-top: .125rem; }
+  .signature { display: none; }
+}

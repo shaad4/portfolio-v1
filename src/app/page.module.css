@@ -1,0 +1,29 @@
+.portfolio {
+  display: grid;
+  align-items: start;
+  gap: clamp(1.5rem, 2.3vw, 2rem);
+  grid-template-columns: 1fr;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding-block: 1.5rem 2rem;
+  letter-spacing: -.022em;
+}
+
+.content {
+  min-width: 0;
+  padding-inline: clamp(1rem, 5.5vw, 1.625rem);
+}
+
+@media (min-width: 56rem) {
+  .portfolio {
+    max-width: 80rem;
+    padding: clamp(2rem, 4vw, 3.75rem) clamp(1.5rem, 3vw, 2.5rem) 2.5rem 0;
+    grid-template-columns: 34% minmax(0, 1fr);
+  }
+
+  .content { padding-inline: 0; }
+}
+
+@media (min-width: 56rem) and (max-height: 55rem) {
+  .portfolio { padding-top: 1.75rem; }
+}
