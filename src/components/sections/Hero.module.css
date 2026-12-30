@@ -32,6 +32,8 @@
 }
 .role:is(:focus-visible,[data-pressed])::after { transform: none; opacity: 1; }
 .intro { display: grid; gap: 1.45rem; margin-top: 1.45rem; }
+/* Prevent wrapped lines from peeking out under the open fact card. */
+.profile:has([aria-expanded=true]) .intro { visibility: hidden; }
 .intro a { color: var(--text-main); font-weight: 455; white-space: nowrap; }
 .intro a span {
   position: absolute;

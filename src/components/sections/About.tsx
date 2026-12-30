@@ -3,6 +3,7 @@ import { SkeletonImage } from '@/components/ui/SkeletonImage';
 import Link from 'next/link';
 import { Medal } from 'lucide-react';
 import { portfolioData } from '@/data/portfolioData';
+import { Football } from './Football';
 import styles from './About.module.css';
 
 export function About() {
@@ -66,6 +67,7 @@ export function About() {
         I’m open to frontend, full-stack and AI engineering roles where I can work on both the interface
         and the systems behind it.
       </p>
+      <Football />
       <div className={styles.contact}>
         <a href="#connect" aria-haspopup="dialog">Write to me <LinkIcon kind="email" /></a>
         <a href={portfolioData.resumeUrl} target="_blank" rel="noopener">View résumé <LinkIcon kind="resume" /></a>

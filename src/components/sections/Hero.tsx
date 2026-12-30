@@ -6,14 +6,14 @@ import { SkeletonImage } from '@/components/ui/SkeletonImage';
 import Link from 'next/link';
 import { Mail } from 'lucide-react';
 import { portfolioData } from '@/data/portfolioData';
-import { Football } from './Football';
+import { AvatarFacts } from './AvatarFacts';
 import styles from './Hero.module.css';
 
 export function Hero({ onStack }: { onStack: () => void }) {
   const { name, title, email, resumeUrl, socials } = portfolioData;
   return (
     <header className={styles.profile}>
-      <Football />
+      <AvatarFacts />
       <h1>{name}</h1>
       <button type="button" className={styles.role} onClick={onStack} title="Explore my stack">
         {title}
