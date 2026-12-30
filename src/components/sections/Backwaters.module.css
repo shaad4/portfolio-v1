@@ -59,10 +59,57 @@
 .controls .dayAction { display: var(--day); }
 .controls .nightAction { display: var(--night); }
 .hint {
-  padding-left: 1rem;
-  border-left: 1px solid var(--border-main);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 9em;
+  padding-left: .85rem;
+  white-space: nowrap;
   color: var(--muted);
 }
+.hint::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1rem;
+  background: var(--border-main);
+}
+.streak {
+  position: relative;
+  font-variant-numeric: tabular-nums;
+  font-weight: 510;
+  color: var(--accent);
+}
+.controls .reward {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  gap: .28rem;
+  font-weight: 550;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, transparent) content-box;
+  padding-block: .32rem;
+  border-radius: .9rem;
+}
+.controls .reward svg { width: .75rem; height: .75rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .streak::after {
+    content: '';
+    position: absolute;
+    bottom: -.4rem;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    transform-origin: left;
+    animation: countdown linear forwards;
+    animation-duration: inherit;
+  }
+  .reward img { animation: unlock .56s var(--spring); }
+}
+@keyframes countdown { to { transform: scaleX(0); } }
+@keyframes unlock { from { transform: translateY(-6px) rotate(-135deg) scale(.55); } }
 
 .scene {
   container-type: inline-size;

@@ -48,6 +48,20 @@ export function backwaterScene(canvas: HTMLCanvasElement) {
     return backdrop(x, y);
   }
 
+  // A sustained press digs through stacked faces first. Once it reaches a
+  // hole in the backdrop, chip away at the closest intact edge instead.
+  function strikeAt(x: number, y: number) {
+    const target = pick(x, y);
+    if (!gaps.has(target.id)) return target;
+    for (let distance = 1; distance <= 6; distance++) {
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const u = x + dx * distance * unit, v = y + dy * distance * unit;
+        if (u < 0 || u >= canvas.width || v < 0 || v >= height) continue;
+        if (!gaps.has(backdrop(u, v).id)) return pick(u, v);
+      }
+    }
+  }
+
   function neighbors(cell: Target) {
     const block = byId.get(cell.id);
     const result: Target[] = [];
@@ -87,6 +101,7 @@ export function backwaterScene(canvas: HTMLCanvasElement) {
 
   return {
     pick,
+    strikeAt,
     cluster,
     face,
     setNight(value: boolean) {
