@@ -14,13 +14,14 @@ export function ProjectDialog({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const element = dialog.current!;
     element.showModal();
-    const notes = element.querySelector('details');
-    function scrollToNotes() {
-      if (notes?.open) notes.scrollIntoView({ block: 'nearest' });
+    // The notes can mount after the dialog's loading state.
+    function scrollToNotes(event: Event) {
+      const notes = event.target;
+      if (notes instanceof HTMLDetailsElement && notes.open) notes.scrollIntoView({ block: 'nearest' });
     }
-    notes?.addEventListener('toggle', scrollToNotes);
+    element.addEventListener('toggle', scrollToNotes, true);
     return () => {
-      notes?.removeEventListener('toggle', scrollToNotes);
+      element.removeEventListener('toggle', scrollToNotes, true);
       element.close();
     };
   }, []);
