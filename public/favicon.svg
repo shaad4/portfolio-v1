@@ -1,46 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <radialGradient id="leather" cx=".36" cy=".28" r=".75">
-      <stop stop-color="#fff"/>
-      <stop offset=".5" stop-color="#f9fbff"/>
-      <stop offset=".8" stop-color="#bec8df"/>
-      <stop offset=".96" stop-color="#8293b9"/>
-      <stop offset="1" stop-color="#c7e8ff"/>
-    </radialGradient>
-    <linearGradient id="ink" x2=".6" y2="1">
-      <stop stop-color="#29385a"/>
-      <stop offset=".54" stop-color="#0c172e"/>
-      <stop offset="1" stop-color="#040a18"/>
-    </linearGradient>
-    <radialGradient id="glow" cx=".28" cy=".23" r=".78">
-      <stop stop-color="#eef4ff" stop-opacity=".35"/>
-      <stop offset=".46" stop-color="#eff5ff" stop-opacity="0"/>
-      <stop offset=".89" stop-color="#001345" stop-opacity=".16"/>
-      <stop offset="1" stop-color="#b6d4ff" stop-opacity=".22"/>
-    </radialGradient>
-    <clipPath id="outline"><circle cx="64" cy="64" r="63"/></clipPath>
-    <g id="patch">
-      <path d="M64 40V25M45 16Q33 13 22 15L21 8" fill="none" stroke="#38496a" stroke-width="2.5"/>
-      <path d="M44 1Q64-6 84 1L83 15Q76 23 64 28Q52 23 45 15Z" fill="url(#ink)"/>
-      <path d="M43 5L42 17Q46 23 56 26L46 18L45 3Z" fill="#2764fb"/>
-      <path d="M67 29Q77 26 85 18L86 5L83 15Q76 23 67 29" fill="#649dff"/>
-      <path d="M68 33L71 41Q83 46 89 50L81 40Z" fill="#1652ee"/>
-      <path d="M74 32L85 39L80 33Z" fill="#659dff"/>
-      <path d="M27 19Q36 16 43 19M61 31L61 36" fill="none" stroke="white" stroke-width="2" opacity=".65"/>
-    </g>
+    <path id="panel" d="M32 13 41 6Q54 6 53.9 15.4L50.1 26.1 43.4 28.3 32 20Z"/>
   </defs>
-  <circle cx="64" cy="64" r="63" fill="url(#leather)"/>
-  <g clip-path="url(#outline)">
-    <g transform="rotate(18 64 64)">
-      <use xlink:href="#patch"/>
-      <use xlink:href="#patch" transform="rotate(72 64 64)"/>
-      <use xlink:href="#patch" transform="rotate(144 64 64)"/>
-      <use xlink:href="#patch" transform="rotate(216 64 64)"/>
-      <use xlink:href="#patch" transform="rotate(288 64 64)"/>
-      <path d="M64 38Q77 45 89 56Q86 72 80 85Q64 88 48 85Q42 71 39 56Q50 45 64 38Z" fill="url(#ink)" stroke="#0f1936" stroke-width="1.5"/>
-      <path d="M43 57Q56 46 64 41Q75 47 84 56L64 45Z" fill="#516385"/>
-      <path d="M47 73L50 82Q64 84 77 82L55 79Z" fill="#164def"/>
-    </g>
+  <g transform="rotate(-12 32 32)" fill="white" stroke="#202124" stroke-width="1.9" stroke-linejoin="round">
+    <circle cx="32" cy="32" r="31.5" fill="#202124" stroke="none"/>
+    <use xlink:href="#panel"/>
+    <use xlink:href="#panel" transform="rotate(72 32 32)"/>
+    <use xlink:href="#panel" transform="rotate(144 32 32)"/>
+    <use xlink:href="#panel" transform="rotate(216 32 32)"/>
+    <use xlink:href="#panel" transform="rotate(288 32 32)"/>
   </g>
-  <circle cx="64" cy="64" r="62.75" fill="url(#glow)" stroke="#06183d" stroke-width="1.5"/>
 </svg>
