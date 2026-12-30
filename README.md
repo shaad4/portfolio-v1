@@ -22,6 +22,14 @@ npm run dev
 
 Open [localhost:3000](http://localhost:3000). The site uses the Next.js App Router, React, TypeScript, Tailwind CSS, CSS Modules and locally hosted Inter and Caveat.
 
+### Interactive details
+
+- Interface sounds are enabled on the first gesture. The speaker button saves a mute preference locally. Clicks, kicks and block breaks use short Web Audio effects.
+- Profile and project links reveal destination icons on hover or keyboard focus.
+- Select the football to play a five-shot penalty shootout. Tap a target or move between targets with the arrow keys and shoot with Space or Enter.
+- In the Kerala footer, tap the houseboat to sail or the lighthouse to switch scenes. Hold anywhere for about half a second to break blocks, or press firmly on a pressure-sensitive device. Space and Enter trigger the effect from the keyboard. Scrolling cancels a hold.
+- Reduced motion keeps the keeper still during each shot and replaces flying debris with a brief change to the terrain.
+
 ### GitHub activity
 
 The [calendar API](src/app/api/github-graph/route.ts) requests the last year of contributions for `shaad4`. Set `GITHUB_TOKEN` on the server to use GitHub GraphQL. Without a token, local and preview builds read the public calendar via [GitHub Contributions API](https://github-contributions-api.jogruber.de/). Responses are validated and the upstream data is cached for an hour. If the calendar is unavailable, visitors can still follow the GitHub profile link.
