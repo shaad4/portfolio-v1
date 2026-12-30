@@ -1,0 +1,97 @@
+.shop {
+  position: relative;
+  container-type: inline-size;
+  background: linear-gradient(115deg, #ffd3db, #f7b5c2);
+  color: #221628;
+  color-scheme: light;
+}
+.bar, .bag, .panel button {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+.bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 4cqw;
+  gap: 1rem;
+}
+.logo {
+  font-size: clamp(1.1rem, 4cqw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: -.06em;
+  transform: skew(-10deg);
+}
+.bag, .panel {
+  font-size: .8125rem;
+  font-weight: 535;
+}
+.display {
+  display: grid;
+  grid-template-columns: 1fr minmax(15rem, 46%);
+  align-items: center;
+  min-height: 60cqw;
+  padding: max(3.5rem, 12cqw) 4cqw 4cqw 0;
+}
+.shoe {
+  mask-image: linear-gradient(90deg, transparent, black 3% 97%, transparent),
+    linear-gradient(transparent, black 9% 91%, transparent);
+  mask-composite: intersect;
+}
+.panel {
+  padding: max(.8rem, 3cqw);
+  background: #fffafa;
+  border-radius: 1rem;
+  box-shadow: 0 10px 35px #91254620, 0 1px 2px #431e2d10;
+}
+.panel strong {
+  display: block;
+  font-size: clamp(1.3rem, 4.5cqw, 2rem);
+  letter-spacing: -.055em;
+  font-weight: 675;
+  line-height: 1.18;
+}
+.color { color: #695663; font-weight: 440; }
+.panel fieldset { margin: 1rem 0; }
+.sizes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: .3rem;
+  margin-top: .35rem;
+}
+.sizes span, .panel button {
+  min-height: 2.75rem;
+  border-radius: .6rem;
+  cursor: pointer;
+  transition: background-color .18s, transform .22s var(--spring);
+}
+.sizes span {
+  display: grid;
+  place-items: center;
+  border: 1px solid #dbced6;
+}
+.sizes span:hover { background: #ffecf0; }
+.sizes input:checked + span {
+  background: #ffced9;
+  border-color: currentColor;
+}
+.sizes input:focus-visible + span, .panel button:focus-visible {
+  outline: 2px solid #271448;
+  outline-offset: 2px;
+}
+.panel button {
+  justify-content: center;
+  width: 100%;
+  background: #221628;
+  color: white;
+  font-size: .875rem;
+}
+.panel button:hover { background: #462e4d; }
+.sizes span:active, .panel button:active { transform: scale(.95); }
+
+@container (width < 32rem) {
+  .display { grid-template-columns: 1fr; padding: 2.65rem 4cqw 4cqw; }
+  .shoe { width: min(75%, 16rem); margin: auto; }
+  .panel fieldset { margin: .6rem 0 .75rem; }
+}
