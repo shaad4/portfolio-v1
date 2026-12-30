@@ -8,6 +8,7 @@
 | [Groven](https://groven.in) | Client portals, chat and billing |
 | HireD | Driver and trip management APIs and documentation |
 | [MetUps](https://github.com/shaad4/metups-microservice) | Event search, RSVPs and live notifications |
+| [Shoeverse](https://github.com/shaad4/shoeverse-ecommerce) | Footwear storefront, checkout and store management |
 | [Loop](https://github.com/shaad4/loop-synthetic-user-agent) | AI agent for browser testing, with [session and report screenshots](https://github.com/shaad4/loop-synthetic-user-agent#screenshots) |
 
 ## Local development

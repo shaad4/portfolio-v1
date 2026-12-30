@@ -73,6 +73,7 @@ export function Cover({ id }: { id: Project['id'] }) {
       )}
       {id === 'hired' && <><RouteMap /><span className={styles.driver}><CarFront /> HireD</span></>}
       {id === 'metups' && <Tickets />}
+      {id === 'shoeverse' && <span className={styles.shoeLogo}>Shoeverse</span>}
       {id === 'loop' && (
         <>
           <span className={styles.loopLogo}>Loop</span>

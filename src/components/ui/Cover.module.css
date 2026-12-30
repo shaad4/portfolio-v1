@@ -19,7 +19,7 @@
   box-shadow: inset 0 0 0 1px #2020240a;
 }
 
-.relay::before, .groven::before {
+.relay::before, .groven::before, .shoeverse::before {
   content: '';
   position: absolute;
   z-index: -1;
@@ -183,7 +183,7 @@
   .relay:hover::before { transform: scale(1.16) translateX(5%); }
   .relay:hover img { rotate: -12deg; }
   .groven:hover .dashboard { transform: translateY(-5%) rotate(-4deg) scale(1.05); }
-  .groven:hover::before { transform: scale(1.06); }
+  .groven:hover::before, .shoeverse:hover::before { transform: scale(1.06); }
   .hired:hover .car { offset-distance: 91%; }
   .hired:hover .pulse { animation: ping 1s ease-out 2; transform-origin: 47px 168px; }
   .metups:hover .ticket { transform: translate(12%, -35%) rotate(18deg); }

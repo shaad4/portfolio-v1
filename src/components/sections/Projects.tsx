@@ -6,9 +6,10 @@ import { Cover } from '@/components/ui/Cover';
 import styles from './Projects.module.css';
 
 export function Projects({ list = false, onAbout }: { list?: boolean; onAbout?: () => void }) {
+  const visible = list ? projects : projects.filter(project => !project.listOnly);
   return (
     <section aria-label="Selected work" className={list ? styles.list : styles.gallery}>
-      {projects.map(({ id, title, highlight, category, liveUrl, githubUrl }) => (
+      {visible.map(({ id, title, highlight, category, liveUrl, githubUrl }) => (
         <article id={`project-${id}`} className={styles.project} key={id}>
           <Link className={styles.open} href={`/work/${id}`} scroll={false}>
             <div className={styles.cover}><Cover id={id} /></div>

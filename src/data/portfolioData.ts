@@ -67,6 +67,7 @@ export const projects: Project[] = [
   },
   {
     id: 'loop',
+    listOnly: true,
     title: 'Loop',
     category: 'AI browser agent',
     highlight: 'A browser agent that finds friction on a first visit.',
@@ -76,6 +77,19 @@ export const projects: Project[] = [
     notes: [
       { heading: 'Deciding when to stop', body: 'The agent chooses one action at a time from the visible page. It pauses for a person at sign-in, payment and consent screens, then resumes the same test.' },
       { heading: 'Reproducing a problem', body: 'I linked each finding to the action that triggered it. Loop saves a close-up of the affected control alongside the full sequence of steps, so a developer can retrace the visit.' },
+    ],
+  },
+  {
+    id: 'shoeverse',
+    title: 'Shoeverse',
+    category: 'E-commerce',
+    highlight: 'A footwear storefront with a wallet and checkout.',
+    description: 'I built a footwear store where shoppers can compare sizes, save a pair and place an order. Store staff can track stock and handle returns from a separate dashboard.',
+    githubUrl: 'https://github.com/shaad4/shoeverse-ecommerce',
+    tags: ['Django', 'PostgreSQL', 'Tailwind CSS', 'Razorpay'],
+    notes: [
+      { heading: 'Shopping flow', body: 'I added coupons and three payment options at checkout. Customers can pay through Razorpay, use their wallet balance or pay on delivery.' },
+      { heading: 'Store operations', body: 'I built controls for product variants and stock levels, along with sales reports that staff can export to PDF or Excel.' },
     ],
   },
 ];

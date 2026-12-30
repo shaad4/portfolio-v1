@@ -38,6 +38,7 @@ export const groups: { title: string; tools: Skill[] }[] = [
         name: 'JavaScript',
         icon: 'javascript',
         examples: {
+          shoeverse: 'Shopping cart interactions',
           relay: 'Connecting workflow steps on the canvas',
           groven: 'Client requests and live chat updates',
           metups: 'Debounced autocomplete for event searches',
@@ -47,6 +48,7 @@ export const groups: { title: string; tools: Skill[] }[] = [
         name: 'Tailwind CSS',
         icon: 'tailwindcss',
         examples: {
+          shoeverse: 'Responsive storefront layouts',
           relay: 'Workflow editor panels and controls',
           groven: 'Client portal and dashboard layouts',
           metups: 'Event listings and RSVP forms',
@@ -125,6 +127,7 @@ export const groups: { title: string; tools: Skill[] }[] = [
         name: 'Python',
         icon: 'python',
         examples: {
+          shoeverse: 'Stock management and sales reports',
           relay: 'Asynchronous workflow execution and retries',
           groven: 'Workspace roles and subscription limits',
           loop: 'Browser agent and report generation',
@@ -145,6 +148,7 @@ export const groups: { title: string; tools: Skill[] }[] = [
         name: 'Django',
         icon: 'django',
         examples: {
+          shoeverse: 'Storefront, shopping cart and orders',
           groven: 'Membership checks for each client workspace',
           metups: 'Separate services for events, accounts and RSVPs',
         },
@@ -183,6 +187,7 @@ export const groups: { title: string; tools: Skill[] }[] = [
         name: 'PostgreSQL',
         icon: 'postgresql',
         examples: {
+          shoeverse: 'Catalog, inventory and order records',
           relay: 'Published workflow versions and step results',
           groven: 'Workspace memberships and client requests',
           hired: 'Company payout splits with effective dates',
