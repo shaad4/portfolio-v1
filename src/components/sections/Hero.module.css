@@ -122,8 +122,7 @@
 }
 .links a, .contact { position: relative; display: flex; min-height: 1.9rem; align-items: center; gap: .25rem; }
 .links svg { stroke-width: 1.7; }
-.links a > span[data-kind], .contact button svg { color: var(--muted); }
-.contact button svg { width: 15px; height: 15px; }
+.links a > span[data-kind] { color: var(--muted); }
 .links a:is([data-pressed],:focus-visible) { color: var(--accent); }
 .github { display: flex; gap: .55rem; }
 .github .activity {
@@ -148,25 +147,16 @@
   transition: opacity .18s, transform .3s var(--spring);
 }
 .contact a:is([data-pressed],:focus-visible) svg { opacity: 1; transform: rotate(-9deg); }
-.contact button { position: relative; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 6px; }
-.contact button[data-pressed] { background: var(--card-hover); }
-.contact button svg { animation: pop .3s var(--spring); }
-.contact span:not(:empty), .pdf {
+.pdf {
   position: absolute;
   display: flex;
-  align-items: center;
-  gap: .25rem;
   padding: .28rem .5rem;
   border-radius: 5px;
   background: var(--text-main);
   color: var(--bg-body);
   font-size: .75rem;
-  white-space: nowrap;
   pointer-events: none;
 }
-.contact span:not(:empty) { right: 0; bottom: 105%; animation: confirm 2s both; }
-@keyframes confirm { 0%, 100% { opacity: 0; transform: translateY(3px); } 10%, 90% { opacity: 1; transform: none; } }
-@keyframes pop { from { transform: scale(.6) rotate(-12deg); } }
 .pdf { left: 110%; opacity: 0; transform: translateX(-5px) rotate(3deg); transition: opacity .18s, transform .35s var(--spring); }
 .links a:is([data-pressed],:focus-visible) .pdf { opacity: 1; transform: rotate(-3deg); }
 
@@ -217,6 +207,5 @@
   .github .activity:hover { transform: translate(2px,5px) rotate(-2deg); }
   .activity:hover path { animation: draw .65s var(--ease); stroke-dasharray: 120; }
   .contact a:hover svg { opacity: 1; transform: rotate(-9deg); }
-  .contact button:hover { background: var(--card-hover); }
   .links a:hover .pdf { opacity: 1; transform: rotate(-3deg); }
 }

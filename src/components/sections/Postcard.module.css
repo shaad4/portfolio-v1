@@ -148,3 +148,18 @@
   .close:hover { color: var(--text-main); background: var(--card-hover); }
   .send:enabled:hover { opacity: .88; }
 }
+
+.address { display: flex; align-items: center; }
+.address button { display: none; }
+@media (max-width: 36rem) {
+  .address button { display: grid; }
+  .heading { gap: .3rem; }
+  .heading h2 { margin-bottom: .3rem; }
+  .close { flex: none; }
+}
+@media (max-width: 25.5rem) {
+  .stamp { display: none; }
+}
+@media (max-width: 22rem) {
+  .heading p { font-size: .74rem; }
+}

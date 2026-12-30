@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { CopyEmail } from '@/components/ui/CopyEmail';
 import { SkeletonImage } from '@/components/ui/SkeletonImage';
 import { ChevronDown, LoaderCircle, MailCheck, Plus, X } from 'lucide-react';
 import { portfolioData } from '@/data/portfolioData';
@@ -87,7 +88,10 @@ export function Postcard() {
           </div>
           <div>
             <h2 id="card-title">A note for Shaad</h2>
-            <p>{portfolioData.email}</p>
+            <div className={styles.address}>
+              <p>{portfolioData.email}</p>
+              <CopyEmail />
+            </div>
           </div>
         </div>
         {state === 'sent' ? (

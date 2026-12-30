@@ -1,32 +1,16 @@
 'use client';
 
 import { LinkIcon } from '@/components/ui/LinkIcon';
-import { useEffect, useState } from 'react';
+import { CopyEmail } from '@/components/ui/CopyEmail';
 import { SkeletonImage } from '@/components/ui/SkeletonImage';
 import Link from 'next/link';
-import { Check, Copy, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { portfolioData } from '@/data/portfolioData';
 import { Football } from './Football';
 import styles from './Hero.module.css';
 
 export function Hero({ onStack }: { onStack: () => void }) {
   const { name, title, email, resumeUrl, socials } = portfolioData;
-  const [status, setStatus] = useState('');
-  useEffect(() => {
-    if (!status) return;
-    const timer = setTimeout(() => setStatus(''), 2200);
-    return () => clearTimeout(timer);
-  }, [status]);
-
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(email);
-      setStatus('Copied!');
-    } catch {
-      setStatus('Select the address to copy');
-    }
-  }
-
   return (
     <header className={styles.profile}>
       <Football />
@@ -70,10 +54,7 @@ export function Hero({ onStack }: { onStack: () => void }) {
         <a href={resumeUrl} target="_blank" rel="noopener">Résumé <LinkIcon kind="resume" /><span className={styles.pdf}>PDF</span></a>
         <div className={styles.contact}>
           <a href={`mailto:${email}`}><Mail aria-hidden />{email}</a>
-          <button type="button" onClick={copyEmail} aria-label="Copy email address">
-            {status === 'Copied!' ? <Check /> : <Copy />}
-            <span role="status">{status}</span>
-          </button>
+          <CopyEmail />
         </div>
         <a href={socials.linkedin}>LinkedIn <LinkIcon kind="linkedin" /></a>
         <div className={styles.github}>
