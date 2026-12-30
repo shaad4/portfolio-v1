@@ -1,129 +1,130 @@
 .profile {
-  --inset: clamp(1rem, 2.3vw, 2rem);
   position: relative;
-  padding-inline: var(--inset);
-  font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
-  line-height: 1.45;
-}
-
-.mark {
-  width: 2.6rem;
-  margin-bottom: 1.5rem;
-}
-
-:global(.dark) .mark {
-  filter: invert(1);
-}
-
-.profile h1 {
-  font-size: clamp(1.5rem, 2.28vw, 1.875rem);
-  line-height: 1.2;
-  letter-spacing: -.045em;
-  font-weight: 680;
-}
-
-.role {
-  margin-top: .15rem;
-  font-size: clamp(1.125rem, 1.7vw, 1.375rem);
+  font-weight: 375;
+  font-size: 1.0625rem;
+  line-height: 1.56;
+  letter-spacing: -.021em;
   color: var(--secondary);
-  letter-spacing: -.03em;
+  z-index: 2;
 }
-
-.landscape {
-  margin: 1rem calc(-1 * var(--inset)) 0;
-  width: calc(100% + 2 * var(--inset));
-  max-width: none;
-  aspect-ratio: 1.7;
-  object-fit: cover;
-  mask-image: linear-gradient(transparent, black 16%);
+.profile h1 {
+  font-size: 1.13rem;
+  font-weight: 560;
+  letter-spacing: -.027em;
+  color: var(--text-main);
 }
-
-:global(.dark) .landscape {
-  mask-image: none;
-  border-radius: .6rem;
+.role, .place, .intro a {
+  position: relative;
+  text-decoration: underline dashed #8e97a38f;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color .25s;
 }
+.role { font-size: 1rem; color: var(--muted); }
+.role:hover, .intro a:hover { color: var(--accent); text-decoration-style: solid; }
+.role::after {
+  content: ' ↗';
+  display: inline-block;
+  opacity: 0;
+  margin-left: .25em;
+  transform: translate(-4px,4px);
+  transition: transform .25s var(--spring), opacity .2s;
+}
+.role:is(:focus-visible,:hover)::after { transform: none; opacity: 1; }
+.intro { display: grid; gap: 1.45rem; margin-top: 1.45rem; }
+.intro a { color: var(--text-main); font-weight: 455; }
+.intro .available {
+  color: #007669;
+  text-decoration-color: #16887766;
+  background: linear-gradient(95deg,#007569,#2249d2,#007569) 0 / 200% 100%;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: background-position .5s;
+}
+:global(.dark) .available { color: #7ce3d1; background-image: linear-gradient(95deg,#64e1c9,#91b5ff,#64e1c9); }
+.available:hover { background-position: 100% 0; }
+.place { white-space: nowrap; cursor: help; }
+.place span {
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  width: 11.5rem;
+  bottom: 125%;
+  right: -1rem;
+  padding: .35rem;
+  background: #fff;
+  box-shadow: 0 8px 25px #1e263631, 0 1px 4px #24263230;
+  opacity: 0;
+  transform-origin: 80% 90%;
+  transform: translateY(8px) rotate(4deg) scale(.85);
+  transition: opacity .2s, transform .35s var(--spring), visibility .2s;
+}
+.place:hover span { visibility: visible; opacity: 1; transform: rotate(-5deg); }
 
-.location, .location span, .actions, .actions a, .socials, .socials a {
+.links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: clamp(3rem, 11vh, 7rem);
+  font-size: 1rem;
+  color: var(--text-main);
+  font-weight: 425;
+}
+.links a, .contact { position: relative; display: flex; min-height: 1.9rem; align-items: center; gap: .25rem; }
+.links svg { width: 15px; height: 15px; stroke-width: 1.7; color: var(--muted); }
+.links a:hover { color: var(--accent); }
+.contact a { text-decoration: underline; text-decoration-color: #9ea1ac; text-underline-offset: 3px; font-weight: 400; }
+.contact button { position: relative; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 6px; }
+.contact button:hover { background: var(--card-hover); }
+.contact button svg { animation: pop .3s var(--spring); }
+.contact span:not(:empty), .pdf {
+  position: absolute;
   display: flex;
   align-items: center;
-  gap: .35rem;
-}
-
-.location {
-  margin-block: .8rem 1.75rem;
-  justify-content: space-between;
-  font-size: .875rem;
-  flex-wrap: wrap;
-}
-
-.dot {
-  width: .625rem;
-  height: .625rem;
-  border-radius: 50%;
-  background: #52bf17;
-  box-shadow: inset 0 0 0 1px #0001;
-}
-
-.intro p + p { margin-top: .75rem; }
-.intro a { text-decoration: underline; text-underline-offset: .12em; }
-
-.actions, .socials {
-  flex-wrap: wrap;
-  gap: .75rem;
-  font-weight: 500;
-  font-size: 1rem;
-}
-
-.actions { margin-top: 1.875rem; }
-
-.actions a {
-  justify-content: center;
-  padding: .5rem 1.125rem;
-  min-height: 2.75rem;
-  border: 1px solid currentColor;
-  border-radius: .375rem;
-  transition: box-shadow .18s;
-}
-
-.actions .resume {
+  gap: .25rem;
+  padding: .28rem .5rem;
+  border-radius: 5px;
   background: var(--text-main);
-  border-color: var(--text-main);
   color: var(--bg-body);
+  font-size: .75rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.contact span:not(:empty) { right: 0; bottom: 105%; animation: confirm 2s both; }
+@keyframes confirm { 0%, 100% { opacity: 0; transform: translateY(3px); } 10%, 90% { opacity: 1; transform: none; } }
+@keyframes pop { from { transform: scale(.6) rotate(-12deg); } }
+.pdf { left: 110%; opacity: 0; transform: translateX(-5px) rotate(3deg); transition: opacity .18s, transform .35s var(--spring); }
+.pdf svg { color: inherit; }
+.links a:is(:hover,:focus-visible) .pdf { opacity: 1; transform: rotate(-3deg); }
+
+.flight { position: absolute; top: -1.25rem; left: -5rem; width: 3.5rem; height: 3.5rem; }
+.plane { position: absolute; width: 2.85rem; top: .55rem; left: .15rem; filter: drop-shadow(0 2px 2px #12439a22); transition: transform .4s var(--spring); }
+.trail { position: absolute; width: 9.25rem; max-width: none; right: 2.2rem; top: 1.5rem; color: #9ca7ba; pointer-events: none; }
+.flight:hover .plane { transform: translate(3px,-3px) rotate(8deg); }
+.flight[data-flying=true] .plane { animation: fly 1.6s var(--ease); }
+@keyframes fly {
+  25% { transform: translate(140px, -34px) rotate(22deg) scale(.85); }
+  48% { transform: translate(335px, -60px) rotate(-10deg) scale(.4); opacity: 0; }
+  49% { transform: translate(-115px, 58px) rotate(20deg) scale(.5); opacity: 0; }
+  80% { transform: translate(-28px, 24px) rotate(-10deg); opacity: 1; }
 }
 
-.actions a:hover { box-shadow: 0 3px 10px #0002; background: var(--card-hover); }
-.actions .resume:hover { background: var(--secondary); }
-.socials { gap: 1.5rem; margin-top: .875rem; }
-.socials a { min-height: 2.75rem; }
-.socials a:hover { text-decoration: underline; text-underline-offset: .25em; }
-.signature { width: 6rem; margin-top: 2.5rem; }
-
-@media (min-width: 56rem) and (min-height: 51rem) {
-  .profile { position: sticky; top: 2rem; }
+@media (min-width: 56rem) and (min-height: 44rem) {
+  .profile { position: sticky; top: 4.5rem; }
 }
-
-@media (min-width: 56rem) and (max-height: 55rem) {
-  .mark { width: 2rem; margin-bottom: 1rem; }
-  .landscape { aspect-ratio: 2; margin-top: .5rem; }
-  .location { margin-block: .65rem 1.15rem; }
-  .actions { margin-top: 1.25rem; }
-  .signature { margin-top: 1rem; }
+@media (max-width: 71rem) {
+  .flight { left: auto; right: 0; top: -.65rem; }
+  .trail { display: none; }
 }
-
-@media (max-width: 64rem) {
-  .actions a { padding-inline: .875rem; }
-  .actions, .socials { font-size: .9375rem; }
-}
-
 @media (width < 56rem) {
-  .profile { --inset: clamp(1rem, 5.5vw, 1.625rem); }
-  .mark { width: 1.75rem; margin-bottom: 1.25rem; }
-  .landscape { aspect-ratio: 2.45; margin-top: .25rem; }
-  .location { margin-block: .5rem .75rem; font-size: .8125rem; }
-  .intro p + p { margin-top: .45rem; }
-  .actions { margin-top: 1rem; }
-  .actions .resume { position: absolute; top: -.25rem; right: var(--inset); }
-  .socials { margin-top: .125rem; }
-  .signature { display: none; }
-  :global(.dark) .landscape { margin-top: 1rem; }
+  .profile { font-size: 1rem; }
+  .flight { left: 0; top: -3.5rem; width: 2.75rem; height: 2.75rem; }
+  .plane { width: 2.1rem; left: 0; }
+  .intro { gap: .8rem; margin-top: 1.25rem; }
+  .links { flex-direction: row; flex-wrap: wrap; gap: 0 1.2rem; margin-top: 1.15rem; font-size: .9375rem; }
+  .links a, .contact, .contact button { min-height: 2.45rem; }
+  .contact { order: 1; flex-basis: 100%; }
+  .pdf { display: none; }
+  .profile:has(.flight[data-flying=true]) { overflow: clip; overflow-clip-margin: 3.5rem; }
+  .place span { right: 0; width: 9.2rem; }
 }
