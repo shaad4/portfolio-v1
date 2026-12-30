@@ -1,12 +1,17 @@
 import { NextResponse } from 'next/server';
 import { sendContactEmail } from '@/lib/email';
+import { reasons } from '@/data/contact';
 
-const validReasons = new Set([
-  'I have a project in mind',
-  "I'd like to work together",
-  'I just wanted to say hi',
-  'Something else',
-]);
+const validReasons = new Set(reasons);
+
+function configured() {
+  return Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_EMAIL);
+}
+
+// Only expose delivery availability so a preview can offer a mail draft up front.
+export function GET() {
+  return NextResponse.json({ available: configured() }, { headers: { 'Cache-Control': 'no-store' } });
+}
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -42,7 +47,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Additional message must be no longer than 2000 characters.' }, { status: 400 });
   }
 
-  if (!process.env.RESEND_API_KEY || !process.env.CONTACT_EMAIL) {
+  if (!configured()) {
     return NextResponse.json({ error: 'The contact form is temporarily unavailable. Please use the email link instead.' }, { status: 503 });
   }
 
