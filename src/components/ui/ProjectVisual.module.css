@@ -1,9 +1,3 @@
-.route {
-  width: 100%;
-  aspect-ratio: 1.5;
-  object-fit: cover;
-}
-
 .groven {
   display: grid;
   grid-template-columns: 100%;
@@ -26,6 +20,4 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .dashboard { transition: translate .4s var(--ease); }
   .groven:hover .dashboard { translate: 0 -1%; }
-  .route { transition: scale .4s ease; }
-  .route:hover { scale: 1.035; }
 }
