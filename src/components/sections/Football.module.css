@@ -1,0 +1,85 @@
+.kick {
+  --height: -115%;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  top: -.25rem;
+  left: -5rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  touch-action: manipulation;
+  user-select: none;
+}
+.shadow {
+  position: absolute;
+  width: 72%;
+  height: 12%;
+  bottom: 0;
+  background: radial-gradient(closest-side, #142e6d55, transparent);
+}
+:global(.dark) .shadow { background: radial-gradient(closest-side, #000b, transparent); }
+.kick img { width: 78%; position: relative; }
+.hint {
+  position: absolute;
+  top: 100%;
+  right: 82%;
+  display: flex;
+  align-items: flex-end;
+  gap: .2rem;
+  white-space: nowrap;
+  color: var(--accent);
+  font: 500 1.1rem/1 Caveat, cursive;
+  transform: rotate(-9deg);
+  transition: transform .35s var(--spring);
+}
+.hint svg { transform: translateY(-.22rem); }
+.kick:is(:hover,:focus-visible) .hint { transform: rotate(-5deg) translate(2px,-3px); }
+.score {
+  position: absolute;
+  left: 66%;
+  top: -12%;
+  font-size: .78rem;
+  line-height: 1.5;
+  font-weight: 625;
+  color: white;
+}
+.score span {
+  display: block;
+  background: #2155d4;
+  padding-inline: .35rem;
+  border-radius: 1rem;
+  box-shadow: 0 0 0 2px var(--bg-body);
+  animation: point .35s var(--spring);
+}
+@keyframes point { from { transform: scale(.65) translateY(4px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .shadow[data-playing=true] { animation: bounce .95s ease-in-out; }
+}
+@keyframes bounce {
+  29% { opacity: .32; transform: scale(.45); }
+  58% { opacity: 1; transform: scale(1.06); }
+  79% { opacity: .55; transform: scale(.75); }
+}
+@media (width < 84rem) {
+  .hint { display: none; }
+}
+@media (max-width: 74rem) {
+  .kick { left: auto; right: .75rem; }
+}
+@media (width < 56rem) {
+  .kick { --height: -53%; width: 2.75rem; height: 2.75rem; left: -.3rem; top: -4rem; }
+  .score { top: -22%; }
+}
+@media (24rem <= width < 56rem) {
+  .hint {
+    display: flex;
+    top: 42%;
+    left: 104%;
+    right: auto;
+    gap: .1rem;
+    font-size: 1rem;
+    transform: rotate(-5deg);
+  }
+  .hint svg { order: -1; width: 1.6rem; transform: scaleX(-1); }
+}
