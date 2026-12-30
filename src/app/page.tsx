@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { ArrowUp, FolderClosed, Layers, LayoutGrid, UserRound } from 'lucide-react';
 import { Hero } from '@/components/sections/Hero';
 import { Projects } from '@/components/sections/Projects';
@@ -23,11 +23,25 @@ export default function Home() {
   const [current, setCurrent] = useState<Tab>('Index');
   const nav = useRef<HTMLDivElement>(null);
 
+  useLayoutEffect(() => {
+    const bar = nav.current!;
+    const active = bar.querySelector<HTMLButtonElement>('[aria-selected=true]')!;
+    const place = () => {
+      bar.style.setProperty('--left', active.offsetLeft + 'px');
+      bar.style.setProperty('--width', active.offsetWidth + 'px');
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(bar);
+    observer.observe(active);
+    return () => observer.disconnect();
+  }, [current]);
+
   function select(tab: Tab, jump = false) {
     setCurrent(tab);
     if (jump) {
       nav.current?.querySelector<HTMLButtonElement>(`#tab-${tab}`)?.focus({ preventScroll: true });
-      nav.current?.scrollIntoView({ block: 'nearest' });
+      nav.current?.scrollIntoView({ block: window.matchMedia('(width < 56rem)').matches ? 'start' : 'nearest' });
     }
   }
 
