@@ -5,6 +5,7 @@ import { drawBurst, drawCracks, fragments } from './blockEffects';
 import styles from './BlockBurst.module.css';
 
 const holdTime = 520;
+const firmPressure = .75;
 
 type Point = { x: number; y: number };
 
@@ -15,7 +16,7 @@ export function BlockBurst({ onTap }: { onTap: (point: Point) => void }) {
 
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
-  function start(x: number, y: number, pointer?: number) {
+  function start(x: number, y: number, pointer?: number, duration = holdTime) {
     const layer = canvas.current!;
     const ctx = layer.getContext('2d');
     if (!ctx) return;
@@ -47,7 +48,7 @@ export function BlockBurst({ onTap }: { onTap: (point: Point) => void }) {
     press.current = { id: pointer, x, y };
     const begin = performance.now();
     function charge(now: number) {
-      const progress = (now - begin) / holdTime;
+      const progress = (now - begin) / duration;
       if (progress >= 1) return burst();
       drawCracks(ctx!, progress);
       frame.current = requestAnimationFrame(charge);
@@ -69,13 +70,16 @@ export function BlockBurst({ onTap }: { onTap: (point: Point) => void }) {
       onPointerDown={event => {
         if (event.button !== 0 || !event.isPrimary) return;
         event.currentTarget.setPointerCapture(event.pointerId);
-        start(event.clientX, event.clientY, event.pressure >= .75 ? undefined : event.pointerId);
+        // Some touchscreens report maximum pressure for every contact, even a tap.
+        const firm = event.pressure >= firmPressure;
+        const immediate = firm && event.pointerType !== 'touch';
+        start(event.clientX, event.clientY, immediate ? undefined : event.pointerId, firm ? 185 : holdTime);
       }}
       onPointerMove={event => {
         const point = press.current;
         if (point?.id !== event.pointerId) return;
         if (Math.hypot(event.clientX - point.x, event.clientY - point.y) > 14) cancel(event);
-        else if (event.pressure >= .75) start(point.x, point.y);
+        else if (event.pressure >= firmPressure) start(point.x, point.y);
       }}
       onPointerUp={event => {
         const point = press.current;
