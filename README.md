@@ -1,6 +1,6 @@
 # Mohammed Shaad N · Portfolio
 
-[shaadn.in](https://www.shaadn.in/) is my portfolio for full-stack and AI engineering. The index pairs a short profile with an interactive gallery. The Projects tab lists my contributions and links to each app or repository. Stack and About cover my tools and background.
+[shaadn.in](https://www.shaadn.in/) is my portfolio for full-stack and AI engineering. The index pairs a short profile with an interactive gallery. The Projects tab lists my contributions and links to each app or repository. Stack lets visitors filter tools by project and open the work behind each example. About covers my experience and training.
 
 | Project | Focus |
 | --- | --- |
@@ -26,13 +26,28 @@ Open [localhost:3000](http://localhost:3000). The site uses the Next.js App Rout
 
 The [calendar API](src/app/api/github-graph/route.ts) requests the last year of contributions for `shaad4`. Set `GITHUB_TOKEN` on the server to use GitHub GraphQL. Without a token, local and preview builds read the public calendar via [GitHub Contributions API](https://github-contributions-api.jogruber.de/). Responses are validated and the upstream data is cached for an hour. If the calendar is unavailable, visitors can still follow the GitHub profile link.
 
+Weekly mode plots the sum of each week returned by the API and marks the busiest week. Drag or use the arrow keys to inspect the ridge. Daily mode keeps the full calendar available.
+
+### Contact postcard
+
+The profile and footer open the same [contact form](src/components/sections/Postcard.tsx) at `/#connect`. The draft stays in memory while you browse the page. Configure these server-side environment variables for [Resend](https://resend.com/) delivery.
+
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Authorizes email delivery |
+| `CONTACT_EMAIL` | Destination inbox |
+| `FROM_EMAIL` | Sender address on a verified domain. Defaults to the Resend testing address |
+
+Without the first two variables, the form prepares a draft in the visitor’s email app. The visitor completes sending there. Never put credentials in client-side variables.
+
 ## Editing the portfolio
 
 - Update links and project descriptions in [portfolioData.ts](src/data/portfolioData.ts). The intro and biography live in [Hero](src/components/sections/Hero.tsx) and [About](src/components/sections/About.tsx).
 - Keep the résumé at [its existing URL](public/Mohammed_Shaad_N_Resume.pdf) to preserve links.
-- [Cover](src/components/ui/Cover.tsx) draws the interactive gallery artwork. [ProjectVisual](src/components/ui/ProjectVisual.tsx) renders the product images and illustrations.
+- Add or change project examples for each skill in [stack.ts](src/data/stack.ts).
+- [Cover](src/components/ui/Cover.tsx) draws the interactive gallery artwork. [ProjectVisual](src/components/ui/ProjectVisual.tsx) renders each project’s interactive demo. These use local sample data. Set `listOnly` on projects like Loop to include them in Projects without changing the five index tiles.
 - [ProjectDetail](src/components/sections/ProjectDetail.tsx) supplies both the in-page preview and the standalone `/work/[slug]` page. Opening a project from the homepage retains the current tab. Reloading the URL shows the full page with engineering notes expanded.
 
 ## Before publishing
 
-Run `npm run lint`, `npm run build` and `npm start`. Check the gallery and list on desktop and mobile. Test direct project links, browser Back, Escape and mobile swipe dismissal. Verify the résumé, theme switch, contact actions and calendar. Use the arrow keys to explore tabs and dates, and check reduced motion.
+Run `npm run lint`, `npm run build` and `npm start`. Check the gallery and list on desktop and mobile. Test direct project links, browser Back, Escape and mobile swipe dismissal. Verify the résumé, theme switch, postcard validation and both contribution views. Mock the contact API when testing so no real emails are sent. Use the arrow keys to explore tabs and dates, and check reduced motion.
