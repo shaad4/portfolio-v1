@@ -47,7 +47,16 @@ export function Hero({ onStack }: { onStack: () => void }) {
       </div>
       <div className={styles.invite}>
         <a href="#connect" aria-haspopup="dialog">
-          <span className={styles.envelope} aria-hidden="true" />
+          <svg className={styles.envelope} viewBox="0 0 24 24" width="19" height="19" fill="none"
+            stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+            <path d="M3 8 12 2l9 6" />
+            <g>
+              <rect x="5.5" y="5" width="13" height="13" rx="1.5" />
+              <path d="M9 8h6m-6 3h4" />
+            </g>
+            <path d="M3 8v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8l-9 6Z" />
+            <path d="M3 8V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1l-9 6Z" />
+          </svg>
           Send me a note
         </a>
         <span className={styles.available}>Open to work</span>
