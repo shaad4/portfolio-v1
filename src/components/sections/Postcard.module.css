@@ -6,7 +6,6 @@
   max-width: none;
   max-height: 94dvh;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
   background: var(--bg-body);
   color: var(--text-main);
   border: 1px solid var(--border-main);
@@ -18,11 +17,11 @@
 .card::backdrop { background: #15161b42; backdrop-filter: blur(5px); }
 @keyframes appear { from { opacity: 0; transform: translateY(10px) scale(.99); } }
 .paper { padding: 1.35rem 1.55rem 1rem; }
-.heading, .heading a, .actions, .actions summary, .send { display: flex; align-items: center; }
+.heading, .actions, .actions summary, .send { display: flex; align-items: center; }
 .heading { gap: .8rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--border-main); }
 .heading h2, .sent h3 { font-size: 1.06rem; letter-spacing: -.03em; font-weight: 550; }
-.heading a { gap: .15rem; color: var(--muted); font-size: .825rem; }
-.heading a:hover, .actions summary:hover { color: var(--text-main); text-decoration: underline; text-underline-offset: .2em; }
+.heading p { user-select: all; color: var(--muted); font-size: .825rem; }
+.actions summary:hover { color: var(--text-main); text-decoration: underline; text-underline-offset: .2em; }
 .stamp {
   flex: none;
   width: 2.85rem;
@@ -132,13 +131,10 @@
   .card label { grid-template-columns: 4.2rem 1fr; }
   .card :is(input,select,textarea) { font-size: 1rem; }
   .heading { gap: .55rem; padding-bottom: 1rem; }
-  .heading a { font-size: .8rem; }
+  .heading p { font-size: .8rem; }
   .stamp { width: 2.5rem; }
   .actions { gap: .5rem; }
   .actions .send { min-height: 2.75rem; padding-inline: .8rem; }
-}
-@media (max-width: 25rem) {
-  .actions .send :global(.lucide-arrow-up-right) { display: none; }
 }
 @media (max-width: 23rem) {
   .paper { padding-inline: .95rem; }

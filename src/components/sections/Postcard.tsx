@@ -2,42 +2,26 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Image from 'next/image';
-import { ArrowUpRight, ChevronDown, LoaderCircle, MailCheck, Plus, X } from 'lucide-react';
-import { LinkIcon } from '@/components/ui/LinkIcon';
+import { ChevronDown, LoaderCircle, MailCheck, Plus, X } from 'lucide-react';
 import { portfolioData } from '@/data/portfolioData';
 import { reasons } from '@/data/contact';
 import styles from './Postcard.module.css';
 
-type State = 'checking' | 'ready' | 'email' | 'sending' | 'sent';
+type State = 'ready' | 'sending' | 'sent';
 
 export function Postcard() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const requested = useRef(false);
-  const [state, setState] = useState<State>('checking');
+  const [state, setState] = useState<State>('ready');
   const [error, setError] = useState('');
   const [length, setLength] = useState(0);
   const [hasPostscript, setHasPostscript] = useState(false);
 
   useEffect(() => {
     const card = dialog.current!;
-    async function checkDelivery() {
-      try {
-        const response = await fetch('/api/contact', { signal: AbortSignal.timeout(5000) });
-        if (response.ok && (await response.json()).available) {
-          setState('ready');
-          return;
-        }
-      } catch { /* Offline visitors can keep writing and use their email app. */ }
-      setState('email');
-    }
 
     function sync() {
       if (window.location.hash === '#connect') {
         if (!card.open) card.showModal();
-        if (!requested.current) {
-          requested.current = true;
-          void checkDelivery();
-        }
       } else card.close();
     }
     sync();
@@ -47,7 +31,7 @@ export function Postcard() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (state !== 'ready' && state !== 'email') return;
+    if (state !== 'ready') return;
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
     setError('');
@@ -57,14 +41,6 @@ export function Postcard() {
         : 'Please write a message with at least five characters.');
       return;
     }
-    if (state === 'email') {
-      const body = [
-        data.message.trim(), data.additionalMessage?.trim() && `P.S. ${data.additionalMessage.trim()}`,
-        data.name.trim(), data.email,
-      ].filter(Boolean).join('\n\n');
-      window.location.href = `mailto:${portfolioData.email}?subject=${encodeURIComponent(data.reason)}&body=${encodeURIComponent(body)}`;
-      return;
-    }
     setState('sending');
     try {
       const result = await fetch('/api/contact', {
@@ -72,9 +48,9 @@ export function Postcard() {
         body: JSON.stringify(data), signal: AbortSignal.timeout(20000),
       });
       const response = await result.json();
-      if (!result.ok || !response.success) {
-        setError(response.error || 'Delivery could not be confirmed.');
-        setState(result.status === 400 ? 'ready' : 'email');
+      if (!result.ok || response?.success !== true) {
+        setError(typeof response?.error === 'string' ? response.error : 'Delivery could not be confirmed. Your draft is still here.');
+        setState('ready');
         return;
       }
       form.reset();
@@ -83,7 +59,7 @@ export function Postcard() {
       setState('sent');
     } catch {
       setError('Delivery could not be confirmed. Your draft is still here.');
-      setState('email');
+      setState('ready');
     }
   }
 
@@ -104,11 +80,11 @@ export function Postcard() {
             <X size={17} aria-hidden="true" />
           </button>
           <div className={styles.stamp} aria-hidden="true">
-            <Image alt="" src="/kerala.webp" width={1152} height={576} sizes="96px" />
+            <Image alt="" src="/kerala.webp" width={1152} height={576} sizes="46px" />
           </div>
           <div>
             <h2 id="card-title">A note for Shaad</h2>
-            <a href={`mailto:${portfolioData.email}`}>{portfolioData.email} <LinkIcon kind="email" /></a>
+            <p>{portfolioData.email}</p>
           </div>
         </div>
         {state === 'sent' ? (
@@ -119,7 +95,7 @@ export function Postcard() {
             <button type="button" autoFocus className={styles.send} onClick={() => dialog.current?.close()}>Done</button>
           </div>
         ) : (
-          <form onSubmit={submit} onChange={() => { if (error && state === 'ready') setError(''); }}>
+          <form aria-busy={state === 'sending'} onSubmit={submit} onChange={() => { if (error && state === 'ready') setError(''); }}>
             <fieldset disabled={state === 'sending'}>
               <label>Name
                 <input name="name" autoComplete="name" placeholder="Alex Morgan" pattern=".*\S.*" minLength={2} maxLength={100} required />
@@ -144,10 +120,9 @@ export function Postcard() {
                   disabled={state === 'sending'} onChange={event => setHasPostscript(Boolean(event.target.value.trim()))} />
               </details>
               <span>{length} / 2000</span>
-              <button className={styles.send} type="submit" disabled={state === 'sending' || state === 'checking'}>
+              <button className={styles.send} type="submit" disabled={state === 'sending'}>
                 {state === 'sending' && <LoaderCircle size={15} aria-hidden="true" />}
-                {state === 'sending' ? 'Sending…' : state === 'email' ? 'Open email app' : 'Send note'}
-                {state === 'email' && <ArrowUpRight size={15} aria-hidden="true" />}
+                {state === 'sending' ? 'Sending…' : 'Send note'}
               </button>
             </div>
           </form>
