@@ -1,50 +1,63 @@
 @import "tailwindcss";
-
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --bg-body: #fff;
-  --text-main: #101012;
-  --secondary: #343439;
-  --border-main: #dedee2;
-  --card-hover: #f3f3f4;
+  --text-main: #171719;
+  --secondary: #49494e;
+  --muted: #68686f;
+  --border-main: #e9e9ec;
+  --card-hover: #f3f3f5;
+  --accent: #2454bb;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --spring: cubic-bezier(.22, 1.55, .36, 1);
 }
-
 html.dark {
-  --bg-body: #171719;
-  --text-main: #fafafa;
-  --secondary: #d1d1d5;
-  --border-main: #3e3e43;
-  --card-hover: #313136;
+  --bg-body: #161618;
+  --text-main: #f5f5f6;
+  --secondary: #d0d0d4;
+  --muted: #a3a3ac;
+  --border-main: #333338;
+  --card-hover: #28282c;
+  --accent: #a8caff;
 }
 
-html {
-  scroll-padding-top: 1.5rem;
-  -webkit-font-smoothing: antialiased;
-}
-
+html { scroll-padding-top: 1.5rem; -webkit-font-smoothing: antialiased; scrollbar-gutter: stable; }
 body {
   background: var(--bg-body);
   color: var(--text-main);
   font-family: 'Inter Variable', Inter, Arial, sans-serif;
+  letter-spacing: -.018em;
+  transition: background-color .25s;
 }
-
+::selection { background: #76adfa48; }
 button { cursor: pointer; }
-:focus-visible { outline: 2px solid #5085ed; outline-offset: 3px; }
-
+a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:where(a, button) svg { flex: none; }
+a svg.lucide-arrow-up-right { transition: transform .32s var(--spring); }
+a:hover svg.lucide-arrow-up-right { transform: translate(1.5px,-1.5px); }
 .skip-link {
   position: absolute;
   top: .5rem;
   left: .5rem;
-  z-index: 2;
+  z-index: 5;
   background: var(--text-main);
   color: var(--bg-body);
   padding: .65rem;
   transform: translateY(-150%);
 }
-
 .skip-link:focus { transform: none; }
-
+html:has(dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
 }

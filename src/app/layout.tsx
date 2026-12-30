@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import '@fontsource-variable/inter';
+import '@fontsource/caveat/latin-500.css';
 import './globals.css';
 import { ThemeProvider } from '@/providers/ThemeProvider';
 import { portfolioData } from '@/data/portfolioData';
