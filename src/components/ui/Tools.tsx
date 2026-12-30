@@ -65,7 +65,7 @@ export function Tools() {
   }
 
   return (
-    <div className={styles.tools}>
+    <div className={styles.tools} role="region" aria-label="Local time and preferences">
       <LocalTime />
       <button type="button" onClick={toggle} aria-label="Interface sounds" aria-pressed={sound}
         data-hint={sound ? 'Mute sounds' : 'Enable sounds'}>

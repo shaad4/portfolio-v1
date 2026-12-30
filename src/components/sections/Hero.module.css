@@ -50,12 +50,12 @@
   position: absolute;
   width: 11.5rem;
   bottom: 125%;
-  right: -1rem;
+  left: -1rem;
   padding: .35rem;
   background: #fff;
   box-shadow: 0 8px 25px #1e263631, 0 1px 4px #24263230;
   opacity: 0;
-  transform-origin: 80% 90%;
+  transform-origin: 30% 90%;
   transform: translateY(8px) rotate(4deg) scale(.85);
   transition: opacity .2s, transform .35s var(--spring), visibility .2s;
 }
@@ -73,7 +73,19 @@
 .links a, .contact { position: relative; display: flex; min-height: 1.9rem; align-items: center; gap: .25rem; }
 .links svg { width: 15px; height: 15px; stroke-width: 1.7; color: var(--muted); }
 .links a:hover { color: var(--accent); }
-.contact a { text-decoration: underline; text-decoration-color: #9ea1ac; text-underline-offset: 3px; font-weight: 400; }
+.github { display: flex; gap: .55rem; }
+.github .activity {
+  font: 500 1.2rem/1 Caveat, cursive;
+  color: var(--accent);
+  letter-spacing: 0;
+  transform: translateY(4px) rotate(-5deg);
+  transition: transform .4s var(--spring);
+}
+.github .activity svg { width: 3.4rem; height: 1.5rem; stroke-width: 1.45; color: inherit; }
+.github .activity:hover { transform: translate(2px,5px) rotate(-2deg); }
+.activity:hover path { animation: draw .65s var(--ease); stroke-dasharray: 120; }
+@keyframes draw { from { stroke-dashoffset: 120; } }
+.contact a { user-select: all; text-decoration: underline; text-decoration-color: #9ea1ac; text-underline-offset: 3px; font-weight: 400; }
 .contact button { position: relative; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 6px; }
 .contact button:hover { background: var(--card-hover); }
 .contact button svg { animation: pop .3s var(--spring); }
@@ -124,7 +136,9 @@
   .links { flex-direction: row; flex-wrap: wrap; gap: 0 1.2rem; margin-top: 1.15rem; font-size: .9375rem; }
   .links a, .contact, .contact button { min-height: 2.45rem; }
   .contact { order: 1; flex-basis: 100%; }
-  .pdf { display: none; }
+  .pdf, .github .activity { display: none; }
   .profile:has(.flight[data-flying=true]) { overflow: clip; overflow-clip-margin: 3.5rem; }
-  .place span { right: 0; width: 9.2rem; }
+  .intro p { position: relative; }
+  .place { position: static; }
+  .place span { left: 1.5rem; width: 9.2rem; bottom: 100%; }
 }

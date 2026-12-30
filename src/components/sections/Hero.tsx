@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Check, Copy, FileText } from 'lucide-react';
@@ -29,6 +29,12 @@ function PaperPlane() {
 export function Hero({ onStack }: { onStack: () => void }) {
   const { name, title, email, resumeUrl, socials } = portfolioData;
   const [status, setStatus] = useState('');
+  useEffect(() => {
+    if (!status) return;
+    const timer = setTimeout(() => setStatus(''), 2200);
+    return () => clearTimeout(timer);
+  }, [status]);
+
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(email);
@@ -47,14 +53,14 @@ export function Hero({ onStack }: { onStack: () => void }) {
       </button>
       <div className={styles.intro}>
         <p>
-          I build web apps and AI agents from{' '}
+          I build web interfaces and AI agents from{' '}
           <span className={styles.place}>Kerala, India
             <span aria-hidden="true"><Image src="/kerala.webp" width={196} height={98} alt="" /></span>
           </span>.
         </p>
         <p>
-          I made <Link scroll={false} href="/work/relay">Relay</Link> to connect AI workflows with human decisions, and{' '}
-          <Link scroll={false} href="/work/groven">Groven</Link> to help teams work with clients.
+          I built <Link scroll={false} href="/work/relay">Relay</Link> so people can review AI actions before they run, and{' '}
+          <Link scroll={false} href="/work/groven">Groven</Link> to keep client projects in one place.
         </p>
         <p>
           I’m <a className={styles.available} href={`mailto:${email}`}>open to work</a>. If you’re hiring, I’d love to hear from you.
@@ -66,11 +72,19 @@ export function Hero({ onStack }: { onStack: () => void }) {
           <a href={`mailto:${email}`}>{email}</a>
           <button type="button" onClick={copyEmail} aria-label="Copy email address">
             {status === 'Copied!' ? <Check /> : <Copy />}
-            <span role="status" key={status} onAnimationEnd={() => setStatus('')}>{status}</span>
+            <span role="status">{status}</span>
           </button>
         </div>
         <a href={socials.linkedin}>LinkedIn <ArrowUpRight /></a>
-        <a href={socials.github}>GitHub <ArrowUpRight /></a>
+        <div className={styles.github}>
+          <a href={socials.github}>GitHub <ArrowUpRight /></a>
+          <a className={styles.activity} href="#github-graph">
+            <svg aria-hidden="true" viewBox="0 0 62 26" fill="none" stroke="currentColor" strokeLinecap="round">
+              <path d="M60 12C43 24 34 22 33 14C32 5 44 2 41 11C37 23 13 21 2 8M3 16 2 8l9-1"/>
+            </svg>
+            see activity
+          </a>
+        </div>
       </nav>
     </header>
   );

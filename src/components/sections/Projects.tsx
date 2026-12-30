@@ -27,7 +27,7 @@ export function Projects({ list = false, onAbout }: { list?: boolean; onAbout?: 
         </article>
       ))}
       {!list && onAbout && (
-        <button type="button" onClick={onAbout} className={styles.postcard} aria-label="About Shaad in Kerala">
+        <button type="button" onClick={onAbout} className={styles.postcard}>
           <span className={styles.photo}>
             <Image src="/kerala.webp" alt="" width={1152} height={576} sizes="260px" />
             <span>Kerala, India</span>
