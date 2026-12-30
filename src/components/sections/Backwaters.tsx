@@ -27,6 +27,14 @@ export function Backwaters() {
     return () => observer.disconnect();
   }, []);
 
+  const shoreline = (
+    <svg className={`${styles.shoreline} ${nearby ? 'skeleton' : ''}`} aria-hidden="true"
+      viewBox="0 0 320 100" preserveAspectRatio="none" fill="var(--bg-body)">
+      <path fillRule="evenodd" d="M0 0H320V25H308V19H296V30H292V48H298V57H288V19H282V12H270V19H264V57H254V63H245V66H76V61H68V47H72V40H63V33H56V26H36V33H29V40H22V47H26V57H17V36H25V16H19V10H4V16H0ZM154 34H166V47H154Z" />
+      <path opacity=".5" d="M76 66H245V73H236V80H229V87H220V100H99V87H91V80H84V73H76Z" />
+    </svg>
+  );
+
   return (
     <footer className={styles.footer} data-sailing={across} data-inverted={inverted}>
       <div className={styles.inner}>
@@ -68,8 +76,8 @@ export function Backwaters() {
         </div>
       </div>
       <div ref={scene} className={styles.scene}>
-        {nearby && (
-          <Suspense fallback={null}>
+        {nearby ? (
+          <Suspense fallback={shoreline}>
             <div className={styles.glints} />
             <div className={styles.boat} />
             <BlockBurst night={(resolvedTheme === 'dark') !== inverted} onTap={({ x, y }) => {
@@ -78,7 +86,7 @@ export function Backwaters() {
               if (x > .8 && x < .91 && y > .12 && y < .62) setInverted(value => !value);
             }} />
           </Suspense>
-        )}
+        ) : shoreline}
       </div>
     </footer>
   );
