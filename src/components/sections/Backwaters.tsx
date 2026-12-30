@@ -43,7 +43,11 @@ export function Backwaters() {
         <div className={styles.boat}>
           <Image src="/kettuvallam.webp" width={540} height={180} alt="" unoptimized draggable={false} />
         </div>
-        <BlockBurst />
+        <BlockBurst onTap={({ x, y }) => {
+          // The short-tap targets follow the channel and lighthouse in both panoramas.
+          if (x > .23 && x < .81 && y > .62 && y < .87) setAcross(value => !value);
+          if (x > .8 && x < .91 && y > .12 && y < .62) setInverted(value => !value);
+        }} />
       </div>
     </footer>
   );

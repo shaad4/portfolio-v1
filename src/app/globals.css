@@ -22,7 +22,7 @@ html.dark {
   --accent: #a8caff;
 }
 
-html { scroll-padding-top: 1.5rem; -webkit-font-smoothing: antialiased; scrollbar-gutter: stable; }
+html { scroll-padding-top: 1.5rem; -webkit-font-smoothing: antialiased; }
 body {
   background: var(--bg-body);
   color: var(--text-main);
@@ -48,7 +48,7 @@ a:hover svg.lucide-arrow-up-right { transform: translate(1.5px,-1.5px); }
   transform: translateY(-150%);
 }
 .skip-link:focus { transform: none; }
-html:has(dialog[open]) { overflow: hidden; }
+html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }

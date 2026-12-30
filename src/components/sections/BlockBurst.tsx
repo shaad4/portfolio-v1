@@ -6,10 +6,12 @@ import styles from './BlockBurst.module.css';
 
 const holdTime = 520;
 
-export function BlockBurst() {
+type Point = { x: number; y: number };
+
+export function BlockBurst({ onTap }: { onTap: (point: Point) => void }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const frame = useRef(0);
-  const press = useRef<{ id: number; x: number; y: number } | null>(null);
+  const press = useRef<(Point & { id: number }) | null>(null);
 
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
@@ -75,7 +77,14 @@ export function BlockBurst() {
         if (Math.hypot(event.clientX - point.x, event.clientY - point.y) > 14) cancel(event);
         else if (event.pressure >= .75) start(point.x, point.y);
       }}
-      onPointerUp={cancel} onPointerCancel={cancel} onLostPointerCapture={cancel}
+      onPointerUp={event => {
+        const point = press.current;
+        if (point?.id !== event.pointerId) return;
+        cancel(event);
+        const rect = event.currentTarget.getBoundingClientRect();
+        onTap({ x: (point.x - rect.left) / rect.width, y: (point.y - rect.top) / rect.height });
+      }}
+      onPointerCancel={cancel} onLostPointerCapture={cancel}
       onClick={event => {
         // Keyboard and assistive activation don't require a timed hold.
         if (event.detail !== 0) return;
