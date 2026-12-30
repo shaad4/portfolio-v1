@@ -9,7 +9,9 @@ export default function LoadingPortfolio() {
     <div className={styles.portfolio} role="status">
       <span className="sr-only">Loading portfolio</span>
       <div aria-hidden="true" className="relative">
-        <span className={`skeleton aspect-square rounded-xl ${avatar.avatar}`} />
+        <div className={avatar.avatar}>
+          <span className={`skeleton aspect-square ${avatar.trigger}`} />
+        </div>
         <div className={styles.compactSkeleton}>
           <div className="absolute -top-14 right-0 flex gap-6 py-2">
             <span className="skeleton size-5 rounded-full" />

@@ -3,13 +3,16 @@
   position: absolute;
   top: -.1rem;
   left: -4.3rem;
-  width: 3.25rem;
+  right: 0;
+  /* Only the portrait and its open card should intercept profile clicks. */
+  pointer-events: none;
   z-index: 1;
 }
 .trigger {
   position: relative;
   display: block;
-  width: 100%;
+  pointer-events: auto;
+  width: 3.25rem;
   border-radius: .5rem;
   transition: scale .25s var(--spring);
 }
@@ -35,16 +38,17 @@
   position: absolute;
   top: calc(100% + .9rem);
   left: 0;
-  width: min(20rem, 100vw - 2.5rem);
-  padding: .45rem 1.05rem .5rem;
+  pointer-events: auto;
+  width: 100%;
+  padding-inline: 1.05rem;
   border: 1px solid var(--border-main);
   border-radius: 1rem;
   background: var(--bg-body);
   box-shadow: 0 10px 36px #1014221c, 0 2px 7px #1014220d;
   color: var(--text-main);
-  font-size: .95rem;
+  font-size: .94rem;
   font-weight: 420;
-  line-height: 1.52;
+  line-height: 1.44;
   letter-spacing: -.016em;
   transform-origin: var(--tip) 0;
   animation: appear .25s var(--ease);
@@ -83,12 +87,12 @@
 .bubble p {
   /* Keep Next fact in place as the text changes. */
   min-height: 4lh;
-  margin-block: .08rem .65rem;
+  text-wrap: pretty;
+  margin-bottom: .5rem;
   animation: reveal .22s var(--ease);
 }
 .actions {
   justify-content: space-between;
-  padding-top: .2rem;
   border-top: 1px solid var(--border-main);
   font-size: .79rem;
   font-weight: 450;
@@ -112,13 +116,15 @@
 @keyframes reveal { from { opacity: .2; transform: translateY(2px); } }
 
 @media (56rem <= width <= 74rem) {
-  .avatar { --tip: calc(100% - 1.6rem); left: auto; right: 0; }
+  .avatar { --tip: calc(100% - 1.6rem); left: 0; }
+  .trigger { margin-left: auto; }
   .hint { left: auto; right: 1.6rem; flex-direction: row-reverse; rotate: 5deg; }
   .hint svg { transform: scaleX(-1); }
-  .bubble { left: auto; right: 0; width: min(20rem, 31vw); padding-inline: .85rem; }
+  .bubble { left: auto; right: 0; min-width: 17.5rem; padding-inline: .85rem; }
 }
 @media (width < 56rem) {
-  .avatar { --tip: 1.35rem; top: -4.1rem; left: 0; width: 2.875rem; }
+  .avatar { --tip: 1.35rem; top: -4.1rem; left: 0; }
+  .trigger { width: 2.875rem; }
   .hint { left: calc(100% + .6rem); bottom: 25%; font-size: .92rem; }
   .hint svg { width: 1.85rem; translate: 0 .1rem; transform: rotate(46deg); }
 }
@@ -128,7 +134,10 @@
   .actions { font-size: .76rem; }
   .bubble { padding-inline: .85rem; }
 }
-@media (height < 23rem) {
-  .bubble { padding-block: .125rem; line-height: 1.4; font-size: .875rem; }
+@media (36rem < width < 56rem) and (height <= 32rem) {
+  .bubble p { min-height: 2lh; margin-bottom: .25rem; }
+}
+@media (width < 56rem) and (height < 23rem) {
+  .bubble { line-height: 1.4; font-size: .875rem; }
   .bubble p { margin-bottom: .25rem; }
 }
