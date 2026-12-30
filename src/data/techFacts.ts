@@ -8,7 +8,7 @@ export const techFacts = [
   },
   {
     topic: 'AI & space',
-    text: 'AI helped find a planet in NASA’s telescope data where a whole year lasts just 14.4 Earth days.',
+    text: 'AI helped NASA spot a planet where a whole year lasts just 14.4 Earth days.',
     source: 'NASA',
     url: 'https://www.nasa.gov/news-release/artificial-intelligence-nasa-data-used-to-discover-eighth-planet-circling-distant-star/',
   },
@@ -20,19 +20,19 @@ export const techFacts = [
   },
   {
     topic: 'Internet history',
-    text: 'The first webcam pointed at a coffee pot. Cambridge researchers wanted to know if there was any coffee left before taking the stairs.',
+    text: 'The first webcam watched a coffee pot so Cambridge researchers could avoid a wasted trip up the stairs.',
     source: 'Cambridge',
     url: 'https://www.cl.cam.ac.uk/coffee/qsf/coffee.html',
   },
   {
     topic: 'AI & language',
-    text: 'Google trained a model to translate Japanese and Korean to and from English. It learned to translate between Japanese and Korean on its own.',
+    text: 'Google’s AI learned to translate Japanese into Korean without seeing a single example of that translation.',
     source: 'Google Research',
     url: 'https://research.google/blog/zero-shot-translation-with-googles-multilingual-neural-machine-translation-system/',
   },
   {
     topic: 'AI & history',
-    text: 'Historians restoring gaps in ancient Greek inscriptions got 25% right on their own. With an AI called Ithaca, they reached 72%.',
+    text: 'Historians could fill 25% of the gaps in ancient Greek inscriptions correctly. With AI, they reached 72%.',
     source: 'Google DeepMind',
     url: 'https://deepmind.google/blog/predicting-the-past-with-ithaca/',
   },
@@ -56,7 +56,7 @@ export const techFacts = [
   },
   {
     topic: 'AI & hardware',
-    text: 'AlphaChip can lay out a computer chip in hours. The same design task can take human engineers weeks or months.',
+    text: 'AlphaChip can design a chip layout in hours. The same task can take human engineers weeks or months.',
     source: 'Google DeepMind',
     url: 'https://deepmind.google/blog/how-alphachip-transformed-computer-chip-design/',
   },
