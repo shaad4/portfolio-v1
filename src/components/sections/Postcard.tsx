@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Image from 'next/image';
 import { ArrowUpRight, ChevronDown, LoaderCircle, MailCheck, Plus, X } from 'lucide-react';
+import { LinkIcon } from '@/components/ui/LinkIcon';
 import { portfolioData } from '@/data/portfolioData';
 import { reasons } from '@/data/contact';
 import styles from './Postcard.module.css';
@@ -107,7 +108,7 @@ export function Postcard() {
           </div>
           <div>
             <h2 id="card-title">A note for Shaad</h2>
-            <a href={`mailto:${portfolioData.email}`}>{portfolioData.email} <ArrowUpRight size={13} aria-hidden="true" /></a>
+            <a href={`mailto:${portfolioData.email}`}>{portfolioData.email} <LinkIcon kind="email" /></a>
           </div>
         </div>
         {state === 'sent' ? (

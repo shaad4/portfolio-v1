@@ -1,6 +1,7 @@
+import { LinkIcon } from '@/components/ui/LinkIcon';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, ArrowRight, MoveUpRight } from 'lucide-react';
+import { ArrowRight, MoveUpRight } from 'lucide-react';
 import { projects } from '@/data/portfolioData';
 import { Cover } from '@/components/ui/Cover';
 import styles from './Projects.module.css';
@@ -21,8 +22,8 @@ export function Projects({ list = false, onAbout }: { list?: boolean; onAbout?: 
           </Link>
           {list && (
             <div className={styles.links}>
-              {liveUrl && <a aria-label={`Live site for ${title}`} href={liveUrl}>Live <ArrowUpRight /></a>}
-              {githubUrl && <a aria-label={`Code for ${title}`} href={githubUrl}>Code <ArrowUpRight /></a>}
+              {liveUrl && <a aria-label={`Live site for ${title}`} href={liveUrl}>Live <LinkIcon kind="web" /></a>}
+              {githubUrl && <a aria-label={`Code for ${title}`} href={githubUrl}>Code <LinkIcon kind="github" /></a>}
             </div>
           )}
         </article>

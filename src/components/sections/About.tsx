@@ -1,6 +1,7 @@
+import { LinkIcon } from '@/components/ui/LinkIcon';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Medal } from 'lucide-react';
+import { Medal } from 'lucide-react';
 import { portfolioData } from '@/data/portfolioData';
 import styles from './About.module.css';
 
@@ -66,8 +67,8 @@ export function About() {
         and the systems behind it.
       </p>
       <div className={styles.contact}>
-        <a href="#connect" aria-haspopup="dialog">Write to me <ArrowUpRight size={15} /></a>
-        <a href={portfolioData.resumeUrl} target="_blank" rel="noopener">View résumé <ArrowUpRight size={15} /></a>
+        <a href="#connect" aria-haspopup="dialog">Write to me <LinkIcon kind="email" /></a>
+        <a href={portfolioData.resumeUrl} target="_blank" rel="noopener">View résumé <LinkIcon kind="resume" /></a>
       </div>
     </section>
   );

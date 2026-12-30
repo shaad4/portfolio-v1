@@ -1,7 +1,8 @@
 'use client';
 
+import { LinkIcon } from '@/components/ui/LinkIcon';
 import { memo, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
-import { ArrowUpRight, Grid3X3, Mountain } from 'lucide-react';
+import { Grid3X3, Mountain } from 'lucide-react';
 import { GithubIcon } from '@/components/ui/GithubIcon';
 import { portfolioData } from '@/data/portfolioData';
 import type { ContributionDay } from '@/types';
@@ -160,7 +161,7 @@ export function GithubGraph() {
       <div className={styles.credit}>
         <span>Past year on GitHub</span>
         <a href={portfolioData.socials.github} aria-label="View shaad4 on GitHub">
-          @shaad4 <ArrowUpRight size={14} aria-hidden="true" />
+          @shaad4 <LinkIcon kind="github" />
         </a>
       </div>
     </section>

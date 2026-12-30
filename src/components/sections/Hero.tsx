@@ -1,9 +1,10 @@
 'use client';
 
+import { LinkIcon } from '@/components/ui/LinkIcon';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Check, Copy, FileText } from 'lucide-react';
+import { Check, Copy, Mail } from 'lucide-react';
 import { portfolioData } from '@/data/portfolioData';
 import { Football } from './Football';
 import styles from './Hero.module.css';
@@ -41,8 +42,8 @@ export function Hero({ onStack }: { onStack: () => void }) {
           </span>.
         </p>
         <p>
-          I built <Link scroll={false} href="/work/relay">Relay</Link> so people can review AI actions before they run, and{' '}
-          <Link scroll={false} href="/work/groven">Groven</Link> to keep client projects in one place.
+          I built <Link scroll={false} href="/work/relay">Relay<span className={styles.relay} aria-hidden /></Link> so people can review AI actions before they run, and{' '}
+          <Link scroll={false} href="/work/groven">Groven<span className={styles.groven} aria-hidden>G</span></Link> to keep client projects in one place.
         </p>
       </div>
       <div className={styles.invite}>
@@ -62,17 +63,17 @@ export function Hero({ onStack }: { onStack: () => void }) {
         <span className={styles.available}>Open to work</span>
       </div>
       <nav className={styles.links} aria-label="Contact and profiles">
-        <a href={resumeUrl} target="_blank" rel="noopener">Résumé <ArrowUpRight /><span className={styles.pdf}><FileText /> PDF</span></a>
+        <a href={resumeUrl} target="_blank" rel="noopener">Résumé <LinkIcon kind="resume" /><span className={styles.pdf}>PDF</span></a>
         <div className={styles.contact}>
-          <a href={`mailto:${email}`}>{email}</a>
+          <a href={`mailto:${email}`}><Mail aria-hidden />{email}</a>
           <button type="button" onClick={copyEmail} aria-label="Copy email address">
             {status === 'Copied!' ? <Check /> : <Copy />}
             <span role="status">{status}</span>
           </button>
         </div>
-        <a href={socials.linkedin}>LinkedIn <ArrowUpRight /></a>
+        <a href={socials.linkedin}>LinkedIn <LinkIcon kind="linkedin" /></a>
         <div className={styles.github}>
-          <a href={socials.github}>GitHub <ArrowUpRight /></a>
+          <a href={socials.github}>GitHub <LinkIcon kind="github" /></a>
           <a className={styles.activity} href="#github-graph">
             <svg aria-hidden="true" viewBox="0 0 62 26" fill="none" stroke="currentColor" strokeLinecap="round">
               <path d="M60 12C43 24 34 22 33 14C32 5 44 2 41 11C37 23 13 21 2 8M3 16 2 8l9-1"/>

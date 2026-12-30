@@ -33,6 +33,22 @@
 .role:is(:focus-visible,:hover)::after { transform: none; opacity: 1; }
 .intro { display: grid; gap: 1.45rem; margin-top: 1.45rem; }
 .intro a { color: var(--text-main); font-weight: 455; white-space: nowrap; }
+.intro a span {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + .35rem);
+  width: 2rem;
+  height: 2rem;
+  border-radius: .6rem;
+  box-shadow: 0 2px 4px #14162515, 0 6px 16px #14162520;
+  pointer-events: none;
+  transform: translate(-50%, 5px) scale(.6);
+  opacity: 0;
+  transition: transform .32s var(--spring), opacity .18s;
+}
+.intro a:is(:hover,:focus-visible) span { transform: translate(-50%, 0) rotate(-8deg); opacity: 1; }
+.relay { background: white url('/relay-icon.png') center / 80% auto no-repeat; }
+.groven { background: #174a3c; color: #fff; font: 1.35rem/2rem Georgia, serif; text-align: center; }
 .invite, .invite a, .available { display: flex; align-items: center; }
 .invite {
   gap: .85rem 1.15rem;
@@ -105,8 +121,10 @@
   font-weight: 425;
 }
 .links a, .contact { position: relative; display: flex; min-height: 1.9rem; align-items: center; gap: .25rem; }
-.links svg { width: 15px; height: 15px; stroke-width: 1.7; color: var(--muted); }
-.links a:hover { color: var(--accent); }
+.links svg { stroke-width: 1.7; }
+.links a > span[data-kind], .contact button svg { color: var(--muted); }
+.contact button svg { width: 15px; height: 15px; }
+.links a:is(:hover,:focus-visible) { color: var(--accent); }
 .github { display: flex; gap: .55rem; }
 .github .activity {
   font: 500 1.2rem/1 Caveat, cursive;
@@ -120,6 +138,15 @@
 .activity:hover path { animation: draw .65s var(--ease); stroke-dasharray: 120; }
 @keyframes draw { from { stroke-dashoffset: 120; } }
 .contact a { user-select: all; text-decoration: underline; text-decoration-color: #9ea1ac; text-underline-offset: 3px; font-weight: 400; }
+.contact a svg {
+  position: absolute;
+  right: calc(100% + .2rem);
+  width: 1rem;
+  opacity: 0;
+  transform: translateX(5px) rotate(12deg);
+  transition: opacity .18s, transform .3s var(--spring);
+}
+.contact a:is(:hover,:focus-visible) svg { opacity: 1; transform: rotate(-9deg); }
 .contact button { position: relative; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 6px; }
 .contact button:hover { background: var(--card-hover); }
 .contact button svg { animation: pop .3s var(--spring); }
@@ -140,7 +167,6 @@
 @keyframes confirm { 0%, 100% { opacity: 0; transform: translateY(3px); } 10%, 90% { opacity: 1; transform: none; } }
 @keyframes pop { from { transform: scale(.6) rotate(-12deg); } }
 .pdf { left: 110%; opacity: 0; transform: translateX(-5px) rotate(3deg); transition: opacity .18s, transform .35s var(--spring); }
-.pdf svg { color: inherit; }
 .links a:is(:hover,:focus-visible) .pdf { opacity: 1; transform: rotate(-3deg); }
 
 @media (min-width: 56rem) and (min-height: 44rem) {

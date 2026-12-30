@@ -1,4 +1,5 @@
-import { ArrowUpRight, Plus } from 'lucide-react';
+import { LinkIcon } from '@/components/ui/LinkIcon';
+import { Plus } from 'lucide-react';
 import { ProjectVisual } from '@/components/ui/ProjectVisual';
 import { GithubIcon } from '@/components/ui/GithubIcon';
 import { portfolioData } from '@/data/portfolioData';
@@ -24,12 +25,12 @@ export function ProjectDetail({ project, preview = false }: { project: Project; 
             )}
             {liveUrl && (
               <a className={styles.visit} href={liveUrl} target="_blank" rel="noopener">
-                Visit <ArrowUpRight />
+                Visit <LinkIcon kind="web" />
               </a>
             )}
             {!liveUrl && !githubUrl && (
               <a href={portfolioData.resumeUrl + '#page=2'} target="_blank" rel="noopener">
-                View in résumé <ArrowUpRight />
+                View in résumé <LinkIcon kind="resume" />
               </a>
             )}
           </div>
