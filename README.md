@@ -26,7 +26,7 @@ Open [localhost:3000](http://localhost:3000). The site uses the Next.js App Rout
 
 - Interface sounds are enabled on the first gesture. The speaker button saves a mute preference locally. Clicks, kicks and block breaks use short Web Audio effects.
 - Profile and project links reveal destination icons on hover or keyboard focus.
-- Tap the pixel portrait to see a short tech fact and its source. On mobile, the portrait waves in place of the desktop **Did you know?** prompt. Reduced motion keeps the hand still. Tap again or choose **Next fact** to cycle through the set. Press Escape, select the close button or tap outside to dismiss it.
+- Tap the pixel portrait to see a short tech fact and its source. On mobile, the portrait waves in place of the desktop **Did you know?** prompt. Reduced motion keeps the hand still. Tap again or choose **Next fact** for a random fact. Each card appears once per round, even if the bubble is closed and reopened. Press Escape, select the close button or tap outside to dismiss it.
 - In the Kerala footer, tap the houseboat to sail or the lighthouse to switch scenes. Hold anywhere for about half a second to blast up to 13 connected blocks, or press firmly on a pressure-sensitive device. Space and Enter trigger the effect from the keyboard. Each crater starts refilling from its edges after 10 seconds. Overlapping blasts keep separate repair times. Scrolling cancels a hold. A completed break triggers a short pulse where the browser supports vibration.
 - Three successful blasts less than four seconds apart reveal **Shootout**. Keep holding for all three or start a new hold for each blast. Each streak earns one five-kick round. Closing the dialog or choosing **Done** spends the reward. Another streak unlocks a new round.
 - In the shootout, tap anywhere in the net to shoot, or hold and drag to aim a more powerful strike. The ring fills in 0.7 seconds. On a keyboard, switch targets with the arrow keys, press Enter for a quick shot or hold Space and release to shoot. A green check marks a goal and a red cross marks a save. Five goals earn a trophy, confetti and applause when sound is on.
@@ -49,6 +49,14 @@ The profile and footer open the same [contact form](src/components/sections/Post
 | `FROM_EMAIL` | Sender address on a verified domain. Defaults to the Resend testing address |
 
 The form sends directly through `/api/contact` and keeps the draft if delivery fails. **Local development and previews can deliver real email.** When credentials are missing on localhost, a Cloud preview or a Vercel preview, the server forwards a validated note to the live portfolio at `https://www.shaadn.in/api/contact`. It never retries a failed send through another service. Production requires both `RESEND_API_KEY` and `CONTACT_EMAIL`. Keep credentials server-side.
+
+## Daily facts
+
+The portrait draws from ten locally bundled facts each day. The selection rotates at midnight in Kerala (UTC+05:30), even without a network connection. An open page keeps the current card visible until the next tap.
+
+On the first request each day, [the facts endpoint](src/app/api/facts/route.ts) checks the MIT News AI research feed and Hugging Face model statistics. It adds up to three dated findings and a different model’s average download rate over the last 30 days. The endpoint needs no API keys or scheduled job. Browser and CDN caches expire at midnight. If either source fails, the other still works and the response is cached for at most 15 minutes.
+
+Run `node --experimental-strip-types --test tests/tech-facts.test.mjs` on Node.js 22.13+ or 24 to check rotation, repeat prevention and source filtering.
 
 ## Editing the portfolio
 
