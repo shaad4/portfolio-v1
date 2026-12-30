@@ -78,12 +78,12 @@ export function Hero({ onStack }: { onStack: () => void }) {
         <a href={socials.linkedin}>LinkedIn <LinkIcon kind="linkedin" /></a>
         <div className={styles.github}>
           <a href={socials.github}>GitHub <LinkIcon kind="github" /></a>
-          <a className={styles.activity} href="#github-graph">
+          <Link className={styles.activity} href="#github-graph" prefetch={false}>
             <svg aria-hidden="true" viewBox="0 0 62 26" fill="none" stroke="currentColor" strokeLinecap="round">
               <path d="M60 12C43 24 34 22 33 14C32 5 44 2 41 11C37 23 13 21 2 8M3 16 2 8l9-1"/>
             </svg>
             See activity
-          </a>
+          </Link>
         </div>
       </nav>
     </header>

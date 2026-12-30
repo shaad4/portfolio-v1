@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useTheme } from 'next-themes';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowUp, Mail } from 'lucide-react';
@@ -63,7 +64,7 @@ export function Backwaters() {
           <a href="#connect" aria-haspopup="dialog" aria-label="Write a note">
             <Mail size={16} /> <span>Write a note</span>
           </a>
-          <a href="#top" aria-label="Back to top"><span>Back to top</span> <ArrowUp size={15} /></a>
+          <Link href="#top" prefetch={false} aria-label="Back to top"><span>Back to top</span> <ArrowUp size={15} /></Link>
         </div>
       </div>
       <div ref={scene} className={styles.scene}>

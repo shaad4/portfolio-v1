@@ -7,6 +7,7 @@ import { Postcard } from '@/components/sections/Postcard';
 import { Hero } from '@/components/sections/Hero';
 import { Projects } from '@/components/sections/Projects';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import { GithubGraph } from '@/components/sections/GithubGraph';
 import { Tools } from '@/components/ui/Tools';
 import styles from './page.module.css';
@@ -67,7 +68,7 @@ export default function Home() {
 
   return (
     <div id="top">
-      <a className="skip-link" href="#projects">Skip to selected work</a>
+      <Link prefetch={false} className="skip-link" href="#projects">Skip to selected work</Link>
       <Tools />
       <Postcard />
       <div className={styles.portfolio}>
