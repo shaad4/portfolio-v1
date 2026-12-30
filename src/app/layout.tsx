@@ -8,7 +8,7 @@ import { ContactFlow } from '@/components/contact-flow/ContactFlow';
 
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://shaad.site'),
+  metadataBase: new URL('https://www.shaadn.in'),
   title: 'Shaad | Full-Stack Developer',
   description: 'Portfolio of Mohammed Shaad N — Full-Stack Developer building scalable backend systems and practical web products with Python, Django, FastAPI, and React.',
   keywords: ['Full Stack Developer', 'Backend Developer', 'Python', 'Django', 'FastAPI', 'React', 'Next.js', 'TypeScript', 'Tailwind CSS'],

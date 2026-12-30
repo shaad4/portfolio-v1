@@ -34,7 +34,7 @@ export const portfolioData: PortfolioData = {
       description:
         'AI workflow automation with a durable execution engine, document retrieval, and human approvals. Seven FastAPI services connect through Kafka and gRPC.',
       image: '/relay-icon.png',
-      liveUrl: 'https://relay.shaad.site',
+      liveUrl: 'https://relay.shaadn.in',
       githubUrl: 'https://github.com/shaad4/relay-workflow-automation',
       status: 'completed',
       highlight: 'RAG + MCP · Deployed on Oracle Cloud with K3s',
@@ -305,7 +305,7 @@ export const portfolioData: PortfolioData = {
       name: 'Relay',
       description:
         ', a completed AI workflow platform with durable execution, RAG, and an MCP server for ChatGPT and Claude. Built with FastAPI and Next.js, and deployed on Oracle Cloud with K3s.',
-      url: 'https://relay.shaad.site',
+      url: 'https://relay.shaadn.in',
       status: 'completed',
     },
     closing:
