@@ -38,30 +38,33 @@
 .heading span, .months, .message { color: var(--muted, var(--secondary)); }
 
 .wrapper { position: relative; }
-.viewport {
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-main) transparent;
-}
-
-.calendar { min-width: 34rem; padding: 0 2px 5px; }
+.calendar { padding: 0 2px 5px; }
 .message { min-height: max(6rem, 13cqi + 1.75rem); }
-.months { position: relative; height: 1.55rem; font-size: .8125rem; }
-.months span { position: absolute; }
+.months {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  justify-items: center;
+  height: 1.55rem;
+  font-size: .8125rem;
+}
 
 .days {
   display: grid;
   grid-auto-flow: column;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
   grid-template-rows: repeat(7, 1fr);
-  gap: 2px;
 }
 
 .days button {
   aspect-ratio: 1;
   width: 100%;
   min-width: 0;
-  border-radius: 2px;
+  /* Transparent borders provide continuous hit areas while scrubbing. */
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  border-radius: 3px;
   background-color: var(--empty);
 }
 
@@ -69,16 +72,33 @@
 .days [data-level="2"] { background-color: var(--mid); }
 .days [data-level="3"] { background-color: var(--high); }
 .days [data-level="4"] { background-color: var(--peak); }
-.days button:is(:hover, :focus-visible) {
+.days button:focus-visible {
   outline: 1.5px solid var(--text-main);
   outline-offset: 0;
+  z-index: 1;
+}
+.wrapper:has(.hint) .days button:focus-visible { outline: none; }
+
+.cursor {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  width: max(.75rem, 1.9cqi);
+  aspect-ratio: 1;
+  border-radius: 3px;
+  border: 1.5px solid var(--text-main);
+  box-shadow: 0 0 0 1px var(--bg-body);
+  pointer-events: none;
   z-index: 1;
 }
 
 .hint {
   position: absolute;
   z-index: 2;
-  transform: translateY(calc(-100% - .4rem));
+  top: var(--y);
+  left: clamp(0px, var(--x) - 7rem, 100% - 14rem);
+  transform: translateY(calc(-100% - .875rem));
   width: min(14rem, 100%);
   padding: .375rem .25rem;
   border-radius: .375rem;
@@ -87,6 +107,25 @@
   color: var(--bg-body);
   background: var(--text-main);
   pointer-events: none;
+}
+
+@container (max-width: 31rem) {
+  .days button { min-height: .5rem; border-radius: 1px; border-width: 0 1px 1px 0; }
+  .months { font-size: .7125rem; }
+  .wrapper:has(.hint) .months { visibility: hidden; }
+  .hint {
+    left: 0;
+    top: -.125rem;
+    transform: none;
+    width: 100%;
+    padding: 0;
+    color: var(--text-main);
+    background: transparent;
+  }
+}
+
+@container (max-width: 20rem) {
+  .months span:nth-child(odd) { visibility: hidden; }
 }
 
 @container (max-width: 25rem) {

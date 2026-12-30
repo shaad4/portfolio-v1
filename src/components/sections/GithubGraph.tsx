@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { memo, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { GithubIcon } from '@/components/ui/GithubIcon';
 import { portfolioData } from '@/data/portfolioData';
@@ -18,6 +18,8 @@ const dateLabel = new Intl.DateTimeFormat('en-US', {
 
 const Heatmap = memo(function Heatmap({ weeks }: Pick<GraphData, 'weeks'>) {
   const days = weeks.flatMap(week => week.days);
+  // Mid-month dates keep partial months at either edge from crowding the labels.
+  const months = days.filter(day => day.date.endsWith('-15')).slice(-12);
   const [selected, setSelected] = useState(days.length - 1);
 
   function move(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -36,15 +38,9 @@ const Heatmap = memo(function Heatmap({ weeks }: Pick<GraphData, 'weeks'>) {
   return (
     <div className={styles.calendar}>
       <div className={styles.months} aria-hidden="true">
-        {weeks.map(({ days: [first] }, column) => {
-          const day = new Date(first.date);
-          if (day.getUTCDate() > 7 || column > weeks.length - 3) return null;
-          return (
-            <span key={first.date} style={{ left: `${100 * column / weeks.length}%` }}>
-              {dateLabel.format(day).slice(0, 3)}
-            </span>
-          );
-        })}
+        {months.map(({ date }) => (
+          <span key={date}>{dateLabel.format(new Date(date)).slice(0, 3)}</span>
+        ))}
       </div>
       <div
         className={styles.days}
@@ -72,26 +68,37 @@ const Heatmap = memo(function Heatmap({ weeks }: Pick<GraphData, 'weeks'>) {
 function Calendar({ weeks }: Pick<GraphData, 'weeks'>) {
   const viewport = useRef<HTMLDivElement>(null);
   const [hint, setHint] = useState<{ text: string; x: number; y: number } | null>(null);
-  useLayoutEffect(() => {
-    const scroller = viewport.current;
-    if (scroller) scroller.scrollLeft = scroller.scrollWidth;
+
+  useEffect(() => {
+    const dismiss = () => setHint(null);
+    window.addEventListener('resize', dismiss);
+    return () => window.removeEventListener('resize', dismiss);
   }, []);
 
-  function showDay(cell: EventTarget) {
-    if (!(cell instanceof HTMLButtonElement) || !cell.ariaLabel || !viewport.current) return;
+  function showDay(cell: EventTarget | null) {
+    if (!(cell instanceof HTMLButtonElement) || !cell.ariaLabel || !viewport.current?.contains(cell)) return;
     const rect = cell.getBoundingClientRect();
     const frame = viewport.current.getBoundingClientRect();
-    setHint({ text: cell.ariaLabel, x: rect.left + rect.width / 2 - frame.left, y: rect.top - frame.top });
+    setHint({ text: cell.ariaLabel, x: rect.left + rect.width / 2 - frame.left, y: rect.top + rect.height / 2 - frame.top });
+  }
+
+  function scrub(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType === 'mouse' || !event.buttons) return;
+    // Touch events stay on the first cell even as a finger moves across the year.
+    const cell = document.elementFromPoint(event.clientX, event.clientY);
+    if (event.type === 'pointerdown' && cell instanceof HTMLButtonElement) cell.focus({ preventScroll: true });
+    showDay(cell);
   }
 
   return (
     <div className={styles.wrapper}>
       <div
-        className={styles.viewport}
         ref={viewport}
         onPointerOver={event => { if (event.pointerType === 'mouse') showDay(event.target); }}
         onPointerLeave={event => { if (event.pointerType === 'mouse') setHint(null); }}
-        onTouchMove={() => setHint(null)}
+        onPointerDown={scrub}
+        onPointerMove={scrub}
+        onPointerCancel={() => setHint(null)}
         onWheel={() => setHint(null)}
         onFocus={event => showDay(event.target)}
         onClick={event => showDay(event.target)}
@@ -101,13 +108,10 @@ function Calendar({ weeks }: Pick<GraphData, 'weeks'>) {
         <Heatmap weeks={weeks} />
       </div>
       {hint && (
-        <span
-          aria-hidden="true"
-          className={styles.hint}
-          style={{ left: `clamp(0px, ${hint.x}px - 7rem, 100% - 14rem)`, top: hint.y }}
-        >
-          {hint.text}
-        </span>
+        <div aria-hidden="true" style={{ '--x': `${hint.x}px`, '--y': `${hint.y}px` } as CSSProperties}>
+          <span className={styles.cursor} />
+          <span className={styles.hint}>{hint.text}</span>
+        </div>
       )}
     </div>
   );
