@@ -93,7 +93,7 @@ export function useInterfaceSounds() {
       if (event.type === 'click') {
         const target = event.target;
         if (!(target instanceof Element) || target.closest('[data-silent]') ||
-          !target.closest('a, button:not([data-level]), summary, label:has(input[type=radio])')) return;
+          !target.closest('a, button:not([data-level]), summary, input[type=radio]')) return;
       }
       unlock();
       play?.(cues[event.type as keyof typeof cues]);
