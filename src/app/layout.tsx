@@ -9,7 +9,7 @@ const description = 'Selected work by Mohammed Shaad N, a full-stack and AI engi
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.shaadn.in'),
-  title,
+  title: 'shaad | SWE',
   description,
   authors: [{ name: portfolioData.name }],
   icons: { icon: '/favicon.svg' },
