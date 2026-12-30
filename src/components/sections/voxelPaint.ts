@@ -1,5 +1,6 @@
-import { colors, height, noise, type Block, type Material } from './backwaterWorld';
+import { colors, height, noise, silhouette, type Block, type Material } from './backwaterWorld';
 
+export type Gap = { id: string; x: number; y: number; progress: number };
 type Brush = CanvasRenderingContext2D;
 const horizon = 340;
 
@@ -137,21 +138,44 @@ function plant(ctx: Brush, block: Block, night: boolean) {
 }
 
 export function painter(ctx: Brush, blocks: Block[], night: boolean) {
+  const shadow = new Path2D(silhouette);
   const background = document.createElement('canvas');
   background.width = ctx.canvas.width;
   background.height = height;
   sky(background.getContext('2d')!, background.width, night);
   const sprites = new Map<string, HTMLCanvasElement>();
-  function paint(missing: ReadonlySet<string>) {
+  function paint(missing: ReadonlyMap<string, Gap>) {
     ctx.clearRect(0, 0, background.width, height);
     ctx.drawImage(background, 0, 0);
+    for (const gap of missing.values()) {
+      if (!gap.id.startsWith('sky/')) continue;
+      const x = gap.x - 16, y = gap.y - 16;
+      ctx.globalAlpha = 1 - gap.progress;
+      ctx.fillStyle = night ? '#0e193baf' : '#1f4c6f82';
+      ctx.fillRect(x, y, 32, 32);
+      ctx.fillRect(x, y, 32, 7);
+      ctx.fillRect(x, y + 7, 5, 25);
+      ctx.fillStyle = '#ffffff70';
+      ctx.fillRect(x, y + 31, 32, 2);
+      ctx.globalAlpha = 1;
+    }
     for (const block of blocks) {
       const { id, x, y, shade, material, neighbors } = block;
-      if (missing.has(id)) continue;
+      const gap = missing.get(id);
+      if (gap?.progress === 0) continue;
       if (neighbors.length === 3 && neighbors.every(key => !missing.has(key))) continue;
       const tag = material + shade;
       if (!sprites.has(tag)) sprites.set(tag, sprite(material, night, shade));
+      if (gap) ctx.globalAlpha = gap.progress;
       ctx.drawImage(sprites.get(tag)!, x - 24, y - 9);
+      if (neighbors.some(key => missing.has(key))) {
+        // Freshly exposed faces are in shadow until their neighbour returns.
+        ctx.fillStyle = '#1420335e';
+        ctx.save();
+        ctx.translate(x, y + 16);
+        ctx.fill(shadow);
+        ctx.restore();
+      }
       if (block.plant) plant(ctx, block, night);
       if (night && material === 'lantern' && id === 'e/0/1/8') {
         const glow = ctx.createRadialGradient(x, y + 16, 0, x, y + 16, 96);
@@ -160,6 +184,7 @@ export function painter(ctx: Brush, blocks: Block[], night: boolean) {
         ctx.fillStyle = glow;
         ctx.fillRect(x - 96, y - 80, 192, 192);
       }
+      if (gap) ctx.globalAlpha = 1;
     }
   }
   return paint;

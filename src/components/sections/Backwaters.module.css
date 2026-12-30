@@ -69,87 +69,62 @@
   isolation: isolate;
   overflow: hidden;
   width: 100%;
-  aspect-ratio: 3;
+  height: min(490px, 16vw + 126px, 43vw);
   user-select: none;
-  /* Keep the boat, reflections and broken blocks in the same muted palette. */
-  filter: saturate(.26) contrast(.85) brightness(1.025);
-  mask-image: linear-gradient(transparent, #000b 28%, #000e 58%, black 86%);
-}
-.scene [data-terrain] {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-}
-.scene [data-terrain=night] {
-  opacity: var(--dusk);
-  transition: opacity .65s ease-in-out;
-}
-.birds {
-  pointer-events: none;
-  display: var(--day);
-  position: absolute;
-  left: 40%;
-  top: 24%;
-  width: 5.6%;
-  color: #4b4459;
 }
 .glints, .glints::before, .glints::after {
   pointer-events: none;
   position: absolute;
+  z-index: 1;
   width: 1.2cqw;
   height: .22cqw;
   background: #fffce5;
   box-shadow: 2cqw .56cqw #fff7, -2cqw 1.1cqw #fff9, 5cqw 2cqw #fff8;
 }
-.glints { top: 80%; left: 50%; }
+.glints { top: 89%; left: 50%; }
 .glints::before, .glints::after { content: ''; }
-.glints::before { left: -27cqw; top: 2.3cqw; }
-.glints::after { left: 29cqw; top: -1.2cqw; }
+.glints::before { left: -12cqw; top: 2.3cqw; }
+.glints::after { left: 12cqw; top: -1.2cqw; }
 
 .boat {
   pointer-events: none;
   position: absolute;
-  bottom: 17%;
-  left: 34%;
-  width: clamp(13.5%, 4rem + 8%, 23%);
+  bottom: 14%;
+  left: 36%;
+  z-index: 1;
+  aspect-ratio: 8 / 3;
+  background: url(/houseboat.svg) center / contain no-repeat;
+  width: clamp(11%, 3rem + 7%, 19%);
   transform: translateX(-50%);
   filter: brightness(calc(1 - var(--dusk) * .25)) drop-shadow(0 .2cqw .12cqw #10333d77);
 }
-.boat img { width: 100%; }
 .boat::after {
   content: '';
   position: absolute;
   inset: 97% 0 -55%;
-  background: url('/kettuvallam.webp') center / 100% 100%;
+  background: url('/houseboat.svg') center / 100% 100%;
   transform: scaleY(-1);
   opacity: .32;
   mask: repeating-linear-gradient(black 0 2px, transparent 2px 4px);
 }
-.footer[data-sailing=true] .boat { translate: 35cqw 0; }
+.footer[data-sailing=true] .boat { translate: 28cqw 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   .boat {
     transition: translate 3.8s ease-in-out, filter .65s;
     animation: bob 3s ease-in-out infinite alternate;
   }
-  .footer[data-sailing=true] .birds { animation: fly 3.8s ease-out; }
   .glints { animation: shimmer 1.9s ease-in-out infinite alternate; }
 }
 @keyframes bob { to { transform: translate(-50%, -.26cqw) rotate(-1deg); } }
 @keyframes shimmer { to { opacity: .1; translate: .45cqw .22cqw; } }
-@keyframes fly { 55% { translate: -6cqw -2cqw; } }
 
 @media (width < 56rem) {
   .inner { max-width: 39rem; padding-inline: 1.3rem; }
-  .scene { aspect-ratio: 2.75; }
 }
 @media (max-width: 36rem) {
   .row { font-size: .81rem; flex-wrap: wrap; gap: .2rem; }
   .row > span { flex-basis: 100%; }
-  .scene { aspect-ratio: 2.35; }
   .controls { font-size: .76rem; column-gap: .25rem; margin-top: .5rem; }
   .controls button { min-width: 5rem; }
   .controls button + button { min-width: 5.9rem; }

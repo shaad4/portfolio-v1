@@ -132,3 +132,6 @@ function bank(width: number, west: boolean): Block[] {
 export function landscape(width: number) {
   return [...bank(width, true), ...bank(width, false)];
 }
+
+// Relative to the centre of a projected block, including its two visible sides.
+export const silhouette = 'M-8 -25 L24 -19 L24 13 L8 25 L-24 19 L-24 -13 Z';

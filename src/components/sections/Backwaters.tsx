@@ -1,12 +1,13 @@
 'use client';
 
-import Image from 'next/image';
+import { useTheme } from 'next-themes';
 import { useState } from 'react';
 import { ArrowUp, Box, Mail, Moon, Sailboat, Sun } from 'lucide-react';
 import { BlockBurst } from './BlockBurst';
 import styles from './Backwaters.module.css';
 
 export function Backwaters() {
+  const { resolvedTheme } = useTheme();
   const [across, setAcross] = useState(false);
   const [inverted, setInverted] = useState(false);
 
@@ -32,19 +33,10 @@ export function Backwaters() {
         </div>
       </div>
       <div className={styles.scene}>
-        <Image data-terrain="day" alt="" src="/backwaters-day.webp" width={2172} height={724}
-          sizes="100vw" draggable={false} />
-        <Image data-terrain="night" alt="" src="/backwaters-night.webp" width={2172} height={724}
-          sizes="100vw" draggable={false} />
-        <svg aria-hidden="true" className={styles.birds} viewBox="0 0 76 28" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="M0 13h4v2h3v2h4v-2h3v-2h4M28 4h4v2h3v2h3V6h3V4h4M50 20h4v2h3v2h4v-2h3v-2h4" />
-        </svg>
         <div className={styles.glints} />
-        <div className={styles.boat}>
-          <Image src="/kettuvallam.webp" width={540} height={180} alt="" unoptimized draggable={false} />
-        </div>
-        <BlockBurst onTap={({ x, y }) => {
-          // The short-tap targets follow the channel and lighthouse in both panoramas.
+        <div className={styles.boat} />
+        <BlockBurst night={(resolvedTheme === 'dark') !== inverted} onTap={({ x, y }) => {
+          // The short-tap targets follow the channel and lighthouse in both scenes.
           if (x > .23 && x < .81 && y > .62 && y < .87) setAcross(value => !value);
           if (x > .8 && x < .91 && y > .12 && y < .62) setInverted(value => !value);
         }} />

@@ -17,9 +17,15 @@ const cracks = [
   [[-20, 9], [-28, -2], [-38, -2]],
 ];
 
-export function drawCracks(ctx: Brush, progress: number) {
+export function drawCracks(ctx: Brush, progress: number, path: Path2D, scale: number) {
   ctx.clearRect(-240, -288, 480, 480);
   ctx.save();
+  ctx.scale(scale, scale);
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#ffffffe0';
+  ctx.stroke(path);
+  ctx.clip(path);
+  ctx.scale(.68, .68);
   ctx.lineJoin = 'bevel';
   // Grow each branch from an existing split. A bright bevel catches the light below it.
   for (const [i, path] of cracks.entries()) {
@@ -43,33 +49,15 @@ export function drawCracks(ctx: Brush, progress: number) {
   ctx.restore();
 }
 
-// Keep the actual roof tiles, leaves and reflections on the faces of the debris.
-// The two-pixel sample scale gives each face a sharp texture on high-DPI screens.
-function capture(scene: HTMLElement, x: number, y: number, scale: number) {
-  const patch = document.createElement('canvas');
-  patch.width = patch.height = radius * 4;
-  const ctx = patch.getContext('2d')!;
-  ctx.fillStyle = '#627672';
-  ctx.fillRect(0, 0, patch.width, patch.height);
-  ctx.scale(2, 2);
-  const night = scene.querySelector<HTMLImageElement>('[data-terrain=night]');
-  const terrain = night && Number(getComputedStyle(night).opacity) >= .5
-    ? night : scene.querySelector<HTMLImageElement>('[data-terrain=day]');
-  for (const image of [terrain, scene.querySelector<HTMLImageElement>('img:not([data-terrain])')]) {
-    if (!image?.naturalWidth) continue;
-    const box = image.getBoundingClientRect();
-    ctx.drawImage(image, radius + (box.left - x) / scale, radius + (box.top - y) / scale,
-      box.width / scale, box.height / scale);
-  }
-  return patch;
-}
-
-export function fragments(layer: HTMLCanvasElement, x: number, y: number, scale: number) {
-  const scene = layer.closest('button')!.parentElement!;
-  const texture = capture(scene, x, y, scale);
-  const ground = Math.min(105, (scene.getBoundingClientRect().bottom - y) / scale - tile);
+// Capture the block before removing it, so fragments retain its material.
+export function fragments(terrain: HTMLCanvasElement, x: number, y: number, scale: number) {
+  const texture = document.createElement('canvas');
+  texture.width = texture.height = radius * 4;
+  const sampler = texture.getContext('2d')!;
+  sampler.imageSmoothingEnabled = false;
+  sampler.drawImage(terrain, x - 18, y - 18, 36, 36, 0, 0, texture.width, texture.height);
+  const ground = Math.min(105, (terrain.height - y) * scale - tile);
   const pieces = [];
-  const broken = new Set<number>();
   for (let i = 0; i < 25; i++) {
     const col = i % 5 - 2, row = Math.floor(i / 5) - 2;
     const distance = Math.hypot(col, row);
@@ -77,11 +65,8 @@ export function fragments(layer: HTMLCanvasElement, x: number, y: number, scale:
     const floor = Math.max(30, ground - Math.random() * 36);
     const vy = row * 36 - 220 - Math.random() * 205;
     const impact = Math.sqrt(vy * vy + 2 * gravity * (floor - row * tile));
-    broken.add(i);
     pieces.push({
       x: col * tile, y: row * tile, floor, vy,
-      // Only the outside cut exposes a vertical wall.
-      top: !broken.has(i - 5), left: col === -2 || !broken.has(i - 1),
       vx: col * 66 + (Math.random() - .5) * 165,
       landing: (impact - vy) / gravity,
       rebound: impact * (.22 + Math.random() * .12),
@@ -146,33 +131,7 @@ function debris(ctx: Brush, texture: HTMLCanvasElement, p: Piece, t: number) {
   ctx.restore();
 }
 
-export function drawBurst(ctx: Brush, { texture, pieces }: Burst, time: number, reduced: boolean) {
-  // Inset each exposed tile and rebuild the edges before the centre.
-  for (const p of pieces) {
-    if (!reduced && time < p.delay) continue;
-    const depth = Math.min(1, (1 - time - p.delay * 3) * 4);
-    if (depth <= 0) continue;
-    const x = p.x - tile / 2, y = p.y - tile / 2;
-    ctx.globalAlpha = depth;
-    const u = (x + radius) * 2, v = (y + radius) * 2;
-    ctx.drawImage(texture, u - 8, v - 12, 2 * tile, 2 * tile, x, y, tile, tile);
-    ctx.fillStyle = p.delay < .05 ? '#080e1bc4' : '#11152288';
-    ctx.fillRect(x, y, tile, tile);
-    if (p.top) {
-      ctx.drawImage(texture, u, v, 2 * tile, 6, x, y, tile, 8);
-      ctx.fillStyle = '#090b1594';
-      ctx.fillRect(x, y, tile, 8);
-      ctx.fillRect(x, y + 8, tile, 3);
-    }
-    if (p.left) {
-      ctx.drawImage(texture, u, v, 4, 2 * tile, x, y, 6, tile);
-      ctx.fillStyle = '#090b1561';
-      ctx.fillRect(x, y, 6, tile);
-      ctx.fillRect(x + 6, y, 2, tile);
-    }
-  }
-  ctx.globalAlpha = 1;
-  if (reduced) return;
+export function drawBurst(ctx: Brush, { texture, pieces }: Burst, time: number) {
   for (const p of pieces) {
     const age = time * burstDuration / 1000 - p.delay;
     if (age >= 0 && age < p.landing + .33) debris(ctx, texture, p, age);
