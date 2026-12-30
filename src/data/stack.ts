@@ -154,6 +154,24 @@ export const groups: { title: string; tools: Skill[] }[] = [
         },
       },
       {
+        name: 'Django REST',
+        icon: 'drf',
+        examples: {
+          groven: 'Client workspace and request APIs',
+          metups: 'Account, event and RSVP APIs',
+        },
+      },
+      {
+        name: 'Stripe',
+        icon: 'payment',
+        examples: { groven: 'Recurring billing for two subscription plans' },
+      },
+      {
+        name: 'Razorpay',
+        icon: 'payment',
+        examples: { shoeverse: 'Online payments at checkout' },
+      },
+      {
         name: 'SQLAlchemy',
         icon: 'sqlalchemy',
         examples: {
@@ -192,6 +210,11 @@ export const groups: { title: string; tools: Skill[] }[] = [
           groven: 'Workspace memberships and client requests',
           hired: 'Company payout splits with effective dates',
         },
+      },
+      {
+        name: 'SQLite',
+        icon: 'sqlite',
+        examples: { loop: 'Local history of test runs and findings' },
       },
       {
         name: 'Redis',

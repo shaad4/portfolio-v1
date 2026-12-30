@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  ArrowUpRight, Binary, BookOpenText, Bot, Cable, ChevronDown, Cloud, Database, SlidersHorizontal,
+  ArrowUpRight, Binary, BookOpenText, Bot, Cable, ChevronDown, Cloud, CreditCard, Database, Server, SlidersHorizontal,
   Sparkles, Workflow, Zap, type LucideIcon,
 } from 'lucide-react';
 import { groups, type Skill } from '@/data/stack';
@@ -14,6 +14,7 @@ import styles from './Stack.module.css';
 const symbols: Record<string, LucideIcon> = {
   workflow: Workflow, motion: Zap, bot: Bot, sparkles: Sparkles,
   retrieval: BookOpenText, vector: Binary, socket: Cable, cloud: Cloud, sqlalchemy: Database,
+  payment: CreditCard, drf: Server,
 };
 
 function SkillMark({ icon }: { icon: string }) {
