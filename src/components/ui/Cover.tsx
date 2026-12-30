@@ -40,6 +40,44 @@ function RouteMap() {
   );
 }
 
+function GrovenOverview() {
+  const trend = 'M0 47C13 47 15 34 28 34S44 43 56 39S72 17 86 17S103 29 115 26S131 8 146 8';
+
+  return (
+    <div className={styles.dashboard}>
+      <div className={styles.clients}>
+        <Image src="/groven-icon.png" alt="" width={32} height={32} />
+        Clients
+        <svg viewBox="0 0 16 4" fill="currentColor">
+          <circle cx="2" cy="2" r="1.5" /><circle cx="8" cy="2" r="1.5" /><circle cx="14" cy="2" r="1.5" />
+        </svg>
+      </div>
+      <div className={styles.total}>
+        24
+        <span>
+          <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M2 10 10 2M3 2h7v7" />
+          </svg>
+          12%
+        </span>
+      </div>
+      <svg className={styles.trend} viewBox="0 0 154 58" fill="none">
+        <defs>
+          <linearGradient id="client-growth" x2="0" y2="1">
+            <stop stopColor="#36d09b" stopOpacity=".46" />
+            <stop offset="1" stopColor="#36d09b" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M0 10H150M0 30H150M0 50H150" stroke="#dae5df" strokeDasharray="3 3" />
+        <path d={trend + 'V58H0Z'} fill="url(#client-growth)" />
+        <path d={trend} stroke="currentColor" strokeLinecap="round" strokeWidth="3.3" />
+        <circle cx="146" cy="8" r="8" fill="currentColor" opacity=".18" />
+        <circle cx="146" cy="8" r="4.7" fill="currentColor" stroke="white" strokeWidth="1.8" />
+      </svg>
+    </div>
+  );
+}
+
 function Tickets() {
   return (
     <div className={styles.tickets}>
@@ -79,9 +117,7 @@ export function Cover({ id, compact }: { id: Project['id']; compact: boolean }) 
       {id === 'groven' && (
         <>
           <span className={styles.groveLogo}>Groven</span>
-          <div className={styles.dashboard}>
-            <Image src="/projects/groven.png" width={1777} height={885} sizes={compact ? '180px' : '(max-width: 40rem) 53vw, 350px'} alt="" />
-          </div>
+          <GrovenOverview />
         </>
       )}
       {id === 'hired' && <><RouteMap /><span className={styles.driver}><CarFront /> HireD</span></>}
