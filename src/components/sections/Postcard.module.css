@@ -54,7 +54,7 @@
   mask-position: -3px -3px, center;
 }
 .stamp img { position: relative; aspect-ratio: 1.43; object-fit: cover; }
-.stamp span { position: relative; padding-top: .22rem; color: #423e32; font: 600 .56rem monospace; letter-spacing: .07em; }
+.stamp span { white-space: nowrap; position: relative; padding-top: .22rem; color: #423e32; font: 600 .56rem monospace; letter-spacing: .07em; }
 .pair { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.25rem; }
 .paper label { min-width: 0; display: block; font-size: .86rem; font-weight: 510; }
 .paper fieldset > label { margin-top: 1.08rem; }
@@ -105,8 +105,8 @@
   .card h2 { font-size: 1.9rem; }
   .card header { margin-bottom: 1.2rem; }
   .card header a { font-size: .8125rem; }
-  .stamp { width: 4.25rem; }
-  .stamp span { font-size: .49rem; }
+  .stamp { width: 4.25rem; margin-right: .5rem; }
+  .stamp span { font-size: .45rem; }
   .bottom { flex-wrap: wrap; }
   .bottom .send { flex: 1; justify-content: center; }
 }

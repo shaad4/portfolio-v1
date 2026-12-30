@@ -11,6 +11,7 @@ type State = 'checking' | 'ready' | 'email' | 'sending' | 'sent';
 
 export function Postcard() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const requested = useRef(false);
   const [state, setState] = useState<State>('checking');
   const [error, setError] = useState('');
   const [length, setLength] = useState(0);
@@ -20,6 +21,10 @@ export function Postcard() {
     function sync() {
       if (window.location.hash === '#connect') {
         if (!card.open) card.showModal();
+        if (!requested.current) {
+          requested.current = true;
+          void checkDelivery();
+        }
       } else card.close();
     }
     sync();
@@ -81,14 +86,11 @@ export function Postcard() {
     if (window.location.hash === '#connect') {
       window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
     }
-    if (state === 'sent') setState('checking');
+    if (state === 'sent') setState('ready');
   }
 
   return (
     <dialog ref={dialog} className={styles.card} aria-labelledby="card-title"
-      onToggle={event => {
-        if (event.currentTarget.open && state === 'checking') void checkDelivery();
-      }}
       onClose={close}
       onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
       <div className={styles.paper}>
