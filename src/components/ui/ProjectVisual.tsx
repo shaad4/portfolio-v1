@@ -1,12 +1,14 @@
 import Image from 'next/image';
 import type { Project } from '@/types';
+import { LoopPreview } from './LoopPreview';
 import { RelayPreview } from './RelayPreview';
 import styles from './ProjectVisual.module.css';
 
 export function ProjectVisual({ kind }: { kind: Project['id'] }) {
   if (kind === 'relay') return <RelayPreview />;
-  if (kind === 'metups' || kind === 'shoeverse') {
-    return <Image src={`/projects/${kind}.png`} alt={kind === 'metups' ? 'Meetup search and upcoming events in MetUps' : 'Shoeverse storefront and shoe catalog'} width={1777} height={885} sizes="(max-width: 768px) 100vw, 740px" />;
+  if (kind === 'loop') return <LoopPreview />;
+  if (kind === 'metups') {
+    return <Image src="/projects/metups.png" alt="Meetup search and upcoming events in MetUps" width={1777} height={885} sizes="(max-width: 768px) 100vw, 740px" />;
   }
 
   if (kind === 'groven') {

@@ -1,5 +1,5 @@
 export interface Project {
-  id: 'relay' | 'groven' | 'hired' | 'metups' | 'shoeverse';
+  id: 'relay' | 'groven' | 'hired' | 'metups' | 'loop';
   title: string;
   category: string;
   highlight: string;
