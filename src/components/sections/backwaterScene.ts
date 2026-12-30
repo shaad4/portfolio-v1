@@ -18,8 +18,10 @@ export function backwaterScene(canvas: HTMLCanvasElement) {
   }
   function resize() {
     if (!canvas.clientHeight) return;
+    const width = Math.round(height * canvas.clientWidth / canvas.clientHeight);
+    if (width === canvas.width && paint) return;
     canvas.height = height;
-    canvas.width = Math.round(height * canvas.clientWidth / canvas.clientHeight);
+    canvas.width = width;
     blocks = landscape(canvas.width);
     redraw();
   }

@@ -128,6 +128,10 @@
   }
   .controls { grid-area: 2 / 1 / 3 / 3; }
 }
+@media (width < 36rem) {
+  .boat { left: 40%; }
+  .footer[data-sailing=true] .boat { translate: 20cqw 0; }
+}
 @media (width < 32rem) {
   .inner, .controls { font-size: .765rem; }
   .controls { gap: .18rem; }

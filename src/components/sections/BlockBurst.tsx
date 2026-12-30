@@ -3,6 +3,7 @@
 import { useEffect, useRef, type PointerEvent } from 'react';
 import { burstDuration, drawBurst, drawCracks, fragments } from './blockEffects';
 import { backwaterScene } from './backwaterScene';
+import { silhouette } from './backwaterWorld';
 import styles from './BlockBurst.module.css';
 
 const holdTime = 520;
@@ -30,11 +31,28 @@ export function BlockBurst({ onTap, night }: { night: boolean; onTap: (point: Po
   useEffect(() => scene.current?.setNight(night), [night]);
 
   const canvas = useRef<HTMLCanvasElement>(null);
+  const outline = useRef<SVGSVGElement>(null);
   const frame = useRef(0);
   const press = useRef<(Point & { id: number; firm: boolean }) | null>(null);
   const pendingPulse = useRef<number | null>(null);
 
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
+  function pointAt(event: PointerEvent<HTMLButtonElement>) {
+    const world = scene.current, ground = terrain.current, mark = outline.current;
+    if (!world || !ground || !mark) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const pixel = bounds.width / ground.width;
+    const target = world.pick((event.clientX - bounds.left) / pixel, (event.clientY - bounds.top) / pixel);
+    if (target.id.startsWith('sky/')) {
+      mark.style.display = 'none';
+      return;
+    }
+    mark.style.display = 'block';
+    mark.style.width = 48 * pixel + 'px';
+    mark.style.left = target.x * pixel + 'px';
+    mark.style.top = target.y * pixel + 'px';
+  }
 
   function start(x: number, y: number, pointer?: number, duration = holdTime) {
     const layer = canvas.current!;
@@ -42,6 +60,7 @@ export function BlockBurst({ onTap, night }: { night: boolean; onTap: (point: Po
     const world = scene.current;
     const ground = terrain.current;
     if (!ctx || !world || !ground) return;
+    outline.current!.style.display = 'none';
     cancelAnimationFrame(frame.current);
     const bounds = layer.parentElement!.getBoundingClientRect();
     const pixel = bounds.width / ground.width;
@@ -54,9 +73,9 @@ export function BlockBurst({ onTap, night }: { night: boolean; onTap: (point: Po
     layer.width = layer.height = Math.round(size * Math.min(devicePixelRatio, 2));
     ctx.setTransform(layer.width / 480, 0, 0, layer.height / 480, layer.width / 2, layer.height * .6);
 
-    const outline = target.id.startsWith('sky/') ? new Path2D('M-16 -16h32v32h-32Z') : world.face;
+    const shape = target.id.startsWith('sky/') ? new Path2D('M-16 -16h32v32h-32Z') : world.face;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function burst() {
+    const burst = () => {
       press.current = null;
       window.dispatchEvent(new Event('portfolio:burst'));
       if (!reduced) {
@@ -65,30 +84,30 @@ export function BlockBurst({ onTap, night }: { night: boolean; onTap: (point: Po
           pendingPulse.current = pointer;
         } else vibrate();
       }
-      const pieces = reduced ? null : fragments(ground!, target.x, target.y, scale);
-      world!.mine(target, reduced);
-      ctx!.clearRect(-240, -288, 480, 480);
+      const pieces = reduced ? null : fragments(ground, target.x, target.y, scale);
+      world.mine(target, reduced);
+      ctx.clearRect(-240, -288, 480, 480);
       if (!pieces) return;
       const begin = performance.now();
-      function render(now: number) {
+      const render = (now: number) => {
         const time = Math.max(0, now - begin) / burstDuration;
-        ctx!.clearRect(-240, -288, 480, 480);
+        ctx.clearRect(-240, -288, 480, 480);
         if (time >= 1) return;
-        drawBurst(ctx!, pieces!, time);
+        drawBurst(ctx, pieces, time);
         frame.current = requestAnimationFrame(render);
-      }
+      };
       render(begin);
-    }
+    };
 
     if (pointer === undefined || duration === 0) return burst();
     press.current = { id: pointer, x, y, firm: duration < holdTime };
     const begin = performance.now();
-    function charge(now: number) {
+    const charge = (now: number) => {
       const progress = (now - begin) / duration;
       if (progress >= 1) return burst();
-      drawCracks(ctx!, progress, outline, scale);
+      drawCracks(ctx, progress, shape, scale);
       frame.current = requestAnimationFrame(charge);
-    }
+    };
     charge(begin);
   }
 
@@ -115,6 +134,7 @@ export function BlockBurst({ onTap, night }: { night: boolean; onTap: (point: Po
           start(event.clientX, event.clientY, event.pointerId, firm ? duration : holdTime);
         }}
         onPointerMove={event => {
+          if (!event.buttons && event.pointerType === 'mouse') return pointAt(event);
           const point = press.current;
           if (point?.id !== event.pointerId) return;
           if (Math.hypot(event.clientX - point.x, event.clientY - point.y) > 14) cancel(event);
@@ -136,8 +156,11 @@ export function BlockBurst({ onTap, night }: { night: boolean; onTap: (point: Po
           // Keyboard and assistive activation don't require a timed hold.
           if (event.detail !== 0) return;
           const box = event.currentTarget.getBoundingClientRect();
-          start(box.left + box.width * .5, box.top + box.height * .68);
+          start(box.left + box.width * .13, box.top + box.height * .85);
         }}>
+        <svg ref={outline} className={styles.outline} viewBox="-24 -25 48 50" aria-hidden="true">
+          <path d={silhouette} vectorEffect="non-scaling-stroke" />
+        </svg>
         <canvas ref={canvas} width={1} height={1} aria-hidden />
       </button>
     </>
