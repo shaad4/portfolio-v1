@@ -21,7 +21,7 @@
   transition: color .25s;
 }
 .role { font-size: 1rem; color: var(--muted); }
-.role:hover, .intro a:hover { color: var(--accent); text-decoration-style: solid; }
+.role[data-pressed], .intro a[data-pressed] { color: var(--accent); text-decoration-style: solid; }
 .role::after {
   content: ' ↗';
   display: inline-block;
@@ -30,7 +30,7 @@
   transform: translate(-4px,4px);
   transition: transform .25s var(--spring), opacity .2s;
 }
-.role:is(:focus-visible,:hover)::after { transform: none; opacity: 1; }
+.role:is(:focus-visible,[data-pressed])::after { transform: none; opacity: 1; }
 .intro { display: grid; gap: 1.45rem; margin-top: 1.45rem; }
 .intro a { color: var(--text-main); font-weight: 455; white-space: nowrap; }
 .intro a span {
@@ -46,7 +46,7 @@
   opacity: 0;
   transition: transform .32s var(--spring), opacity .18s;
 }
-.intro a:is(:hover,:focus-visible) span { transform: translate(-50%, 0) rotate(-8deg); opacity: 1; }
+.intro a:is([data-pressed],:focus-visible) span { transform: translate(-50%, 0) rotate(-8deg); opacity: 1; }
 .relay { display: grid; place-items: center; padding: .2rem; background: white; }
 .intro a img { display: block; width: 100%; height: auto; }
 .invite, .invite a, .available { display: flex; align-items: center; }
@@ -70,15 +70,15 @@
   background: var(--paper);
   transition: border-color .24s, transform .26s var(--spring);
 }
-.invite a:is(:hover,:focus-visible) { border-color: var(--muted); }
-.invite a:active { transform: scale(.97); }
+.invite a:is([data-pressed],:focus-visible) { border-color: var(--muted); }
+.invite a:is(:active, [data-pressed]) { transform: scale(.97); }
 .envelope { fill: var(--paper); overflow: visible; }
 .envelope g, .envelope > path { transition: transform .38s var(--ease), opacity .18s; }
 .envelope g { transform: translateY(1px) scale(.82); transform-origin: center; color: var(--accent); }
 .envelope > path:first-child { opacity: 0; }
-.invite a:is(:hover,:focus-visible) .envelope g { transform: translateY(-5px) rotate(-8deg); }
-.invite a:is(:hover,:focus-visible) .envelope > path:first-child { opacity: 1; }
-.invite a:is(:hover,:focus-visible) .envelope > path:last-child { opacity: 0; }
+.invite a:is([data-pressed],:focus-visible) .envelope g { transform: translateY(-5px) rotate(-8deg); }
+.invite a:is([data-pressed],:focus-visible) .envelope > path:first-child { opacity: 1; }
+.invite a:is([data-pressed],:focus-visible) .envelope > path:last-child { opacity: 0; }
 .available {
   gap: .5rem;
   color: var(--secondary);
@@ -109,7 +109,7 @@
   transform: translateY(8px) rotate(4deg) scale(.85);
   transition: opacity .2s, transform .35s var(--spring), visibility .2s;
 }
-.place:hover span { visibility: visible; opacity: 1; transform: rotate(-5deg); }
+.place[data-pressed] span { visibility: visible; opacity: 1; transform: rotate(-5deg); }
 
 .links {
   display: flex;
@@ -124,7 +124,7 @@
 .links svg { stroke-width: 1.7; }
 .links a > span[data-kind], .contact button svg { color: var(--muted); }
 .contact button svg { width: 15px; height: 15px; }
-.links a:is(:hover,:focus-visible) { color: var(--accent); }
+.links a:is([data-pressed],:focus-visible) { color: var(--accent); }
 .github { display: flex; gap: .55rem; }
 .github .activity {
   font: italic 600 .96rem/1.2 "Shantell Sans", cursive;
@@ -135,8 +135,8 @@
   transition: transform .4s var(--spring);
 }
 .github .activity svg { width: 3rem; height: 1.5rem; stroke-width: 2.15; color: inherit; }
-.github .activity:hover { transform: translate(2px,5px) rotate(-2deg); }
-.activity:hover path { animation: draw .65s var(--ease); stroke-dasharray: 120; }
+.github .activity[data-pressed] { transform: translate(2px,5px) rotate(-2deg); }
+.activity[data-pressed] path { animation: draw .65s var(--ease); stroke-dasharray: 120; }
 @keyframes draw { from { stroke-dashoffset: 120; } }
 .contact a { user-select: all; text-decoration: underline; text-decoration-color: #9ea1ac; text-underline-offset: 3px; font-weight: 400; }
 .contact a svg {
@@ -147,9 +147,9 @@
   transform: translateX(5px) rotate(12deg);
   transition: opacity .18s, transform .3s var(--spring);
 }
-.contact a:is(:hover,:focus-visible) svg { opacity: 1; transform: rotate(-9deg); }
+.contact a:is([data-pressed],:focus-visible) svg { opacity: 1; transform: rotate(-9deg); }
 .contact button { position: relative; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 6px; }
-.contact button:hover { background: var(--card-hover); }
+.contact button[data-pressed] { background: var(--card-hover); }
 .contact button svg { animation: pop .3s var(--spring); }
 .contact span:not(:empty), .pdf {
   position: absolute;
@@ -168,7 +168,7 @@
 @keyframes confirm { 0%, 100% { opacity: 0; transform: translateY(3px); } 10%, 90% { opacity: 1; transform: none; } }
 @keyframes pop { from { transform: scale(.6) rotate(-12deg); } }
 .pdf { left: 110%; opacity: 0; transform: translateX(-5px) rotate(3deg); transition: opacity .18s, transform .35s var(--spring); }
-.links a:is(:hover,:focus-visible) .pdf { opacity: 1; transform: rotate(-3deg); }
+.links a:is([data-pressed],:focus-visible) .pdf { opacity: 1; transform: rotate(-3deg); }
 
 @media (min-width: 56rem) and (min-height: 44rem) {
   .profile { position: sticky; top: 4.5rem; }
@@ -202,4 +202,21 @@
   .invite { column-gap: .8rem; font-size: .84rem; }
   .available { font-size: .8rem; gap: .4rem; }
   .invite a { padding-inline: .65rem; gap: .4rem; }
+}
+
+@media (hover: hover) {
+  .role:hover, .intro a:hover { color: var(--accent); text-decoration-style: solid; }
+  .role:hover::after { transform: none; opacity: 1; }
+  .intro a:hover span { transform: translate(-50%, 0) rotate(-8deg); opacity: 1; }
+  .invite a:hover { border-color: var(--muted); }
+  .invite a:hover .envelope g { transform: translateY(-5px) rotate(-8deg); }
+  .invite a:hover .envelope > path:first-child { opacity: 1; }
+  .invite a:hover .envelope > path:last-child { opacity: 0; }
+  .place:hover span { visibility: visible; opacity: 1; transform: rotate(-5deg); }
+  .links a:hover { color: var(--accent); }
+  .github .activity:hover { transform: translate(2px,5px) rotate(-2deg); }
+  .activity:hover path { animation: draw .65s var(--ease); stroke-dasharray: 120; }
+  .contact a:hover svg { opacity: 1; transform: rotate(-9deg); }
+  .contact button:hover { background: var(--card-hover); }
+  .links a:hover .pdf { opacity: 1; transform: rotate(-3deg); }
 }

@@ -37,7 +37,7 @@ export function Hero({ onStack }: { onStack: () => void }) {
       <div className={styles.intro}>
         <p>
           I build web interfaces and AI agents from{' '}
-          <span className={styles.place}>Kerala, India
+          <span className={styles.place} data-pressable>Kerala, India
             <span aria-hidden="true"><SkeletonImage src="/kerala.webp" width={196} height={98} sizes="192px" alt="" /></span>
           </span>.
         </p>

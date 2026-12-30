@@ -16,7 +16,7 @@
   text-decoration: underline dashed #8e97a38f;
   text-underline-offset: .21em;
 }
-.about a:hover { color: var(--accent); text-decoration-style: solid; }
+.about a[data-pressed] { color: var(--accent); text-decoration-style: solid; }
 .intro { display: flow-root; }
 .photo {
   width: 30%;
@@ -31,7 +31,7 @@
   box-shadow: 0 1px 3px #37281633, 0 7px 18px #423e351c;
   transition: rotate .52s var(--spring), scale .5s var(--ease);
 }
-.photo:hover { rotate: 1deg; scale: 1.04; }
+.photo[data-pressed] { rotate: 1deg; scale: 1.04; }
 .photo img { aspect-ratio: 1.82; object-fit: cover; margin-bottom: .18rem; }
 .history li {
   display: flex;
@@ -55,7 +55,7 @@
 }
 .history li:nth-child(2) img { border-radius: 50%; }
 .medal { display: grid; place-items: center; background: #fff1df; color: #a35d23; }
-.history li:hover :is(img,.medal) { transform: rotate(-4deg) translateY(-2px); }
+.history li[data-pressed] :is(img,.medal) { transform: rotate(-4deg) translateY(-2px); }
 .contact { display: flex; align-items: center; gap: 1.5rem; margin-top: .55rem; }
 .contact a { display: flex; gap: .2rem; align-items: center; min-height: 2.75rem; font-size: .9375rem; font-weight: 480; }
 @container (max-width: 29rem) {
@@ -64,4 +64,10 @@
   .history h4 { flex-direction: column; }
   .history h4 span { order: 1; }
   .history li { gap: .7rem; }
+}
+
+@media (hover: hover) {
+  .about a:hover { color: var(--accent); text-decoration-style: solid; }
+  .photo:hover { rotate: 1deg; scale: 1.04; }
+  .history li:hover :is(img,.medal) { transform: rotate(-4deg) translateY(-2px); }
 }

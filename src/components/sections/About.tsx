@@ -9,7 +9,7 @@ export function About() {
   return (
     <section aria-labelledby="bio" className={styles.about}>
       <div className={styles.intro}>
-        <figure className={styles.photo}>
+        <figure className={styles.photo} data-pressable>
           <SkeletonImage src="/kerala.webp" width={1152} height={576} sizes="190px" alt="A houseboat on the Kerala backwaters at sunset" />
           <figcaption>Home in Kerala</figcaption>
         </figure>
@@ -32,7 +32,7 @@ export function About() {
 
       <h3>Experience &amp; education</h3>
       <ul className={styles.history}>
-        <li>
+        <li data-pressable>
           <SkeletonImage src="/brototype.jpg" width={38} height={38} alt="" />
           <div>
             <h4>Brocamp</h4>
@@ -40,14 +40,14 @@ export function About() {
             <p>I build and deploy web apps, review code and plan work in sprints.</p>
           </div>
         </li>
-        <li>
+        <li data-pressable>
           <SkeletonImage src="/calicut-university.png" width={38} height={38} alt="" />
           <div>
             <h4>University of Calicut <span>2022–2025</span></h4>
             <p>Bachelor of Computer Applications</p>
           </div>
         </li>
-        <li>
+        <li data-pressable>
           <span className={styles.medal}><Medal aria-hidden="true" size={23} strokeWidth={1.65} /></span>
           <div>
             <h4>Codex Community Hackathon</h4>

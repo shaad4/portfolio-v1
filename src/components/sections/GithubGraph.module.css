@@ -34,7 +34,7 @@
 
 .heading h2 { color: var(--text-main); font-size: .9375rem; }
 .credit a { min-height: 2rem; color: var(--secondary); }
-.credit a:hover { color: var(--text-main); text-decoration: underline; text-underline-offset: .22em; }
+.credit a[data-pressed] { color: var(--text-main); text-decoration: underline; text-underline-offset: .22em; }
 .heading span, .months, .message { color: var(--muted, var(--secondary)); }
 
 .wrapper { position: relative; }
@@ -135,7 +135,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .days button { transition: transform 120ms ease; }
-  .days button:is(:hover, :focus-visible) { transform: scale(1.1); }
+  .days button:is([data-pressed], :focus-visible) { transform: scale(1.1); }
+  @media (hover: hover) {
+    .days button:hover { transform: scale(1.1); }
+  }
   .credit a { transition: color 150ms ease; }
 }
 
@@ -152,7 +155,7 @@
   transition: color .2s, background .2s;
 }
 .views button[aria-pressed=true] { color: var(--text-main); background: var(--card-hover); }
-.views button:hover { color: var(--text-main); }
+.views button[data-pressed] { color: var(--text-main); }
 .credit { justify-content: space-between; margin-top: .55rem; color: var(--muted); font-size: .8rem; }
 .ridge {
   --summit: #59c4a8;
@@ -230,3 +233,8 @@
   align-items: center;
 }
 .pendingMonths span { width: min(1.25rem, 5cqi); height: .55rem; }
+
+@media (hover: hover) {
+  .credit a:hover { color: var(--text-main); text-decoration: underline; text-underline-offset: .22em; }
+  .views button:hover { color: var(--text-main); }
+}

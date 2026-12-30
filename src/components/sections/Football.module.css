@@ -35,9 +35,15 @@
   translate: 0 .34rem;
   stroke-width: 1.95;
 }
-.kick:is(:hover,:focus-visible) .hint { translate: 3px -2px; }
-.kick:is(:hover,:focus-visible) img { transform: translateY(-8%) rotate(18deg); }
-.kick:active img { transform: scale(.89) rotate(-8deg); }
+.kick:is([data-pressed],:focus-visible) .hint { translate: 3px -2px; }
+.kick:focus-visible img { transform: translateY(-8%) rotate(18deg); }
+@media (hover: hover) {
+  .kick:hover .hint { translate: 3px -2px; }
+  .kick:hover img { transform: translateY(-8%) rotate(18deg); }
+  .head button:hover { background: var(--card-hover); }
+  .net button:hover::before { background: white; }
+}
+.kick:is(:active, [data-pressed]) img { transform: scale(.89) rotate(-8deg); }
 
 @media (56rem <= width <= 74rem) {
   .kick { left: auto; right: .45rem; }
@@ -94,7 +100,7 @@
   height: 2.75rem;
   border-radius: 50%;
 }
-.head button:hover { background: var(--card-hover); }
+.head button[data-pressed] { background: var(--card-hover); }
 .field {
   position: relative;
   isolation: isolate;
@@ -169,7 +175,7 @@
 .net[data-charging=true] button::before, .net button[aria-disabled=true]::before { display: none; }
 .net button[aria-disabled=true]:focus-visible { outline: none; }
 .net button:focus-visible { outline: 2px dashed white; outline-offset: -2px; }
-.net button:is(:hover,:focus-visible)::before { background: white; }
+.net button:is([data-pressed],:focus-visible)::before { background: white; }
 .cheer {
   position: absolute;
   z-index: 2;

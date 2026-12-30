@@ -12,7 +12,7 @@
   font-size: .85rem;
   transition: background .2s;
 }
-.filter:hover { background: var(--card-hover); }
+.filter[data-pressed] { background: var(--card-hover); }
 .filter svg { position: absolute; left: .75rem; pointer-events: none; }
 .filter svg:last-child { left: auto; right: .55rem; }
 .filter select {
@@ -27,7 +27,7 @@
 .filter option { background: var(--bg-body); color: var(--text-main); }
 .hint { color: var(--muted); font-size: .9rem; margin: .38rem 0 .2rem; }
 .hint a { width: fit-content; gap: .2rem; color: var(--accent); }
-.hint a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hint a[data-pressed] { text-decoration: underline; text-underline-offset: 3px; }
 .group {
   padding-block: 1.15rem .9rem;
   border-bottom: 1px solid var(--border-main);
@@ -60,9 +60,12 @@
   color: var(--accent);
   transition: transform .38s var(--spring);
 }
-.group button[aria-expanded=true] { background: var(--card-hover); color: var(--text-main); }
+.group button:is([data-pressed], [aria-expanded=true]) { background: var(--card-hover); color: var(--text-main); }
 .group button[aria-expanded=true] > :first-child { transform: scale(1.1) rotate(-6deg); }
 @media (hover: hover) {
+  .filter:hover { background: var(--card-hover); }
+  .hint a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .examples a:hover strong { color: var(--accent); }
   .group button:hover { background: var(--card-hover); color: var(--text-main); }
   .group button:hover > :first-child { transform: translateY(-1px) rotate(-6deg); }
 }
@@ -84,7 +87,7 @@
   padding-block: .4rem;
 }
 .examples strong { gap: .2rem; font-weight: 490; color: var(--text-main); }
-.examples a:hover strong { color: var(--accent); }
+.examples a[data-pressed] strong { color: var(--accent); }
 @keyframes appear { from { opacity: .3; transform: translateY(4px); } }
 @container (max-width: 32rem) {
   .group ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .1rem; }

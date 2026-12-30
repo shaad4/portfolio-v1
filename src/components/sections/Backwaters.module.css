@@ -30,9 +30,9 @@
 }
 .links { justify-self: end; gap: 1.4rem; }
 .links a { min-height: 2.75rem; }
-.links a:hover { color: var(--accent); }
+.links a[data-pressed] { color: var(--accent); }
 .links svg { transition: transform .32s var(--spring); }
-.links a:hover svg { transform: rotate(-8deg) translateY(-2px); }
+.links a[data-pressed] svg { transform: rotate(-8deg) translateY(-2px); }
 .links a:first-child { color: var(--accent); }
 
 .controls {
@@ -55,7 +55,7 @@
   color: var(--secondary);
 }
 .controls button + button { min-width: 6.25rem; }
-.controls button:hover { background: var(--card-hover); color: var(--text-main); }
+.controls button[data-pressed] { background: var(--card-hover); color: var(--text-main); }
 .controls .dayAction { display: var(--day); }
 .controls .nightAction { display: var(--night); }
 .hint {
@@ -157,4 +157,10 @@
   .controls button { min-width: 4.75rem; }
   .controls button + button { min-width: 5.7rem; }
   .hint { padding-left: .55rem; }
+}
+
+@media (hover: hover) {
+  .links a:hover { color: var(--accent); }
+  .links a:hover svg { transform: rotate(-8deg) translateY(-2px); }
+  .controls button:hover { background: var(--card-hover); color: var(--text-main); }
 }
