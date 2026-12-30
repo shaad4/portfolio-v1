@@ -1,51 +1,41 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, MoveUpRight } from 'lucide-react';
 import { projects } from '@/data/portfolioData';
-import type { Project } from '@/types';
-import { ProjectVisual } from '@/components/ui/ProjectVisual';
+import { Cover } from '@/components/ui/Cover';
 import styles from './Projects.module.css';
 
-function ProjectCard({ project }: { project: Project }) {
-  const { id, title, liveUrl, githubUrl, highlight } = project;
-  const url = `/work/${id}`;
-
+export function Projects({ list = false, onAbout }: { list?: boolean; onAbout?: () => void }) {
   return (
-    <article className={styles.project} id={`project-${id}`}>
-      <Link href={url} className={styles.caseLink}>
-        <div className={styles.cover} aria-hidden="true">
-          <ProjectVisual kind={id} />
-        </div>
-        <h3>{title} <ArrowUpRight size="0.85em" /></h3>
-      </Link>
-      <div className={styles.destinations}>
-        {liveUrl && <a href={liveUrl} aria-label={`Visit ${title} live site`}>Live <ArrowUpRight size={16} /></a>}
-        {githubUrl && <a href={githubUrl} aria-label={`View ${title} source code`}>Code <ArrowUpRight size={16} /></a>}
-      </div>
-      <p>{highlight}</p>
-    </article>
-  );
-}
-
-export function Projects() {
-  return (
-    <section id="projects" aria-labelledby="work-heading">
-      <div className={styles.heading}>
-        <h2 id="work-heading">Selected work</h2>
-        <a href="#about">About <ArrowUpRight size={17} /></a>
-      </div>
-      <div className={styles.grid}>
-        {projects.slice(0, 3).map(project => <ProjectCard key={project.id} project={project} />)}
-      </div>
-      <div className={styles.more}>
-        <h2>More work</h2>
-        {projects.slice(3).map(project => (
-          <a key={project.id} id={`project-${project.id}`} href={project.githubUrl}>
-            <strong>{project.title}</strong>
-            <span>{project.highlight}</span>
-            <ArrowUpRight size={18} />
-          </a>
-        ))}
-      </div>
+    <section aria-label="Selected work" className={list ? styles.list : styles.gallery}>
+      {projects.map(({ id, title, highlight, category, liveUrl, githubUrl }) => (
+        <article id={`project-${id}`} className={styles.project} key={id}>
+          <Link className={styles.open} href={`/work/${id}`} scroll={false}>
+            <div className={styles.cover}><Cover id={id} /></div>
+            <div className={styles.caption}>
+              <h2>{title}</h2>
+              <p>{list ? highlight : category}</p>
+              <MoveUpRight className={styles.arrow} size={15} />
+            </div>
+          </Link>
+          {list && (
+            <div className={styles.links}>
+              {liveUrl && <a aria-label={`Live site for ${title}`} href={liveUrl}>Live <ArrowUpRight /></a>}
+              {githubUrl && <a aria-label={`Code for ${title}`} href={githubUrl}>Code <ArrowUpRight /></a>}
+            </div>
+          )}
+        </article>
+      ))}
+      {!list && onAbout && (
+        <button type="button" onClick={onAbout} className={styles.postcard} aria-label="About Shaad in Kerala">
+          <span className={styles.photo}>
+            <Image src="/kerala.webp" alt="" width={1152} height={576} sizes="260px" />
+            <span>Kerala, India</span>
+          </span>
+          <span className={styles.postmark} aria-hidden="true">IN · KL</span>
+          <span className={styles.invite}>About me <ArrowRight size={15} /></span>
+        </button>
+      )}
     </section>
   );
 }

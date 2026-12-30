@@ -10,6 +10,7 @@
 }
 
 .content {
+  container-type: inline-size;
   min-width: 0;
   padding-inline: clamp(1rem, 5.5vw, 1.625rem);
 }
