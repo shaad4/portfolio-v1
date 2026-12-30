@@ -54,11 +54,11 @@ export function AboutSkeleton() {
           <span className={`skeleton ${styles.name}`} />
           <Paragraph lines={7} />
         </div>
-        <Paragraph lines={5} />
         <Paragraph lines={6} />
+        <Paragraph lines={7} />
         <span className={`skeleton ${styles.subtitle}`} />
         <ul className={about.history}>
-          {[3, 2, 2].map((count, i) => (
+          {[4, 4, 2].map((count, i) => (
             <li key={i}>
               <span className={`skeleton ${styles.mark}`} />
               <div><Paragraph lines={count} /></div>
@@ -66,8 +66,8 @@ export function AboutSkeleton() {
           ))}
         </ul>
         <span className={`skeleton ${styles.subtitle}`} />
-        <Paragraph lines={5} />
-        <Paragraph lines={3} />
+        <Paragraph lines={7} />
+        <Paragraph lines={4} />
         <div className={`${about.contact} ${styles.links}`}>
           <span className={`skeleton ${styles.title}`} />
           <span className={`skeleton ${styles.title}`} />

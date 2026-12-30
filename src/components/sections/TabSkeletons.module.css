@@ -34,10 +34,30 @@ li .paragraph span { margin-bottom: .72em; }
 li .paragraph span:last-child { margin-bottom: 0; }
 li .paragraph span:first-child { width: 46%; }
 .links { min-height: 2.75rem; }
+/* Start with enough lines for narrow phones. As more words fit, remove full lines
+   and leave the shorter last line of each paragraph in place. */
 @container (max-width: 29rem) {
   .photo span:first-child { aspect-ratio: 1.3; }
-  li .paragraph { padding-block: .7em; }
+}
+@container (min-width: 18.5rem) {
+  .copy > .paragraph span:first-child,
+  li:nth-child(2) .paragraph span:nth-child(3) { display: none; }
+}
+@container (min-width: 21.5rem) {
+  .subtitle + .paragraph span:nth-child(2) { display: none; }
+}
+@container (min-width: 23rem) {
+  .copy > .paragraph span:nth-child(2):nth-last-child(n + 5) { display: none; }
+}
+@container (min-width: 27rem) {
+  .copy > .paragraph span:nth-last-child(n + 5) { display: none; }
 }
 @container (min-width: 29rem) {
-  .copy > .paragraph span:nth-child(odd):not(:last-child) { display: none; }
+  li .paragraph span:nth-child(2):not(:last-child) { display: none; }
+}
+@container (min-width: 34rem) {
+  .copy > .paragraph span:nth-child(2),
+  .copy > .paragraph span:nth-last-child(4) { display: none; }
+  /* The photo leaves less space for the introduction. */
+  .copy .copy > .paragraph span:nth-last-child(4) { display: block; }
 }
