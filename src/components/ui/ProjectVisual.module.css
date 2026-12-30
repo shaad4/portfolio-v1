@@ -7,13 +7,13 @@
 .groven {
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, #f4e8dc, #cfb8a4);
+  background: #464a28 url('/projects/grove.webp') center / cover;
 }
 
 /* Frame the angled dashboard in the original 1777 × 885 Groven banner. */
 .dashboard {
   position: relative;
-  width: 82%;
+  width: 78%;
   aspect-ratio: 720 / 500;
   overflow: hidden;
   border-radius: 3% / 4.3%;

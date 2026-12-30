@@ -39,7 +39,7 @@
 }
 .relayLogo img {
   width: 16cqw;
-  filter: brightness(0) invert(1);
+  filter: invert(1);
   transition: rotate .5s var(--spring);
 }
 
@@ -132,7 +132,6 @@
   background: repeating-linear-gradient(#162137 0 .5cqw, transparent .5cqw 1cqw, #162137 1cqw 1.3cqw, transparent 1.3cqw 1.6cqw, #162137 1.6cqw 2.7cqw, transparent 2.7cqw 3cqw) right / 65% 100% no-repeat;
 }
 .shoeverse { --photo: url('/projects/stride.webp'); background: #ffced9; }
-.shoeverse::before { background-size: 100% auto; background-repeat: no-repeat; }
 .shoeLogo {
   position: absolute;
   top: 7%;

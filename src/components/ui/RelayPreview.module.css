@@ -2,7 +2,7 @@
   display: grid;
   place-items: center;
   aspect-ratio: 1.7;
-  background: #1941a6 url('/projects/relay.webp') center / cover;
+  background: #29140e url('/projects/motion.webp') center / cover;
   container-type: inline-size;
   color: #101119;
   font-weight: 600;
@@ -14,7 +14,7 @@
   width: 78%;
   background: white;
   border-radius: 1.8cqw;
-  box-shadow: 0 1.8cqw 4cqw #00164355, 0 .2cqw .8cqw #00115128;
+  box-shadow: 0 1.8cqw 4cqw #23060055, 0 .2cqw .8cqw #23060028;
   overflow: hidden;
 }
 
