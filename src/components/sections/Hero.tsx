@@ -4,7 +4,7 @@ import { portfolioData } from '@/data/portfolioData';
 import styles from './Hero.module.css';
 
 export function Hero() {
-  const { name, title, status, subtitle, email, resumeUrl, socials } = portfolioData;
+  const { name, title, email, resumeUrl, socials } = portfolioData;
   return (
     <header className={styles.profile}>
       <Image className={styles.mark} src="/favicon.svg" alt="" width={44} height={56} />
@@ -24,11 +24,11 @@ export function Hero() {
       />
       <div className={styles.location}>
         <span><MapPin size={16} /> Kerala, India</span>
-        <span><span className={styles.dot} />{status}</span>
+        <span><span className={styles.dot} />Open to work</span>
       </div>
 
       <div className={styles.intro}>
-        <p>{subtitle}</p>
+        <p>I build web apps and AI agents.</p>
         <p>
           I made <a href="#project-relay">Relay</a> to automate workflows and{' '}
           <a href="#project-groven">Groven</a> to help teams work with clients.

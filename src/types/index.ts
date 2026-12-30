@@ -1,6 +1,7 @@
 export interface Project {
-  id: 'relay' | 'groven' | 'hired';
+  id: 'relay' | 'groven' | 'hired' | 'metups' | 'shoeverse';
   title: string;
+  category: string;
   highlight: string;
   description: string;
   liveUrl?: string;

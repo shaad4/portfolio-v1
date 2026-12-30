@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { moreWork, projects } from '@/data/portfolioData';
+import { projects } from '@/data/portfolioData';
 import type { Project } from '@/types';
 import { ProjectVisual } from '@/components/ui/ProjectVisual';
 import styles from './Projects.module.css';
@@ -34,11 +34,11 @@ export function Projects() {
         <a href="#about">About <ArrowUpRight size={17} /></a>
       </div>
       <div className={styles.grid}>
-        {projects.map(project => <ProjectCard key={project.id} project={project} />)}
+        {projects.slice(0, 3).map(project => <ProjectCard key={project.id} project={project} />)}
       </div>
       <div className={styles.more}>
         <h2>More work</h2>
-        {moreWork.map(project => (
+        {projects.slice(3).map(project => (
           <a key={project.id} id={`project-${project.id}`} href={project.githubUrl}>
             <strong>{project.title}</strong>
             <span>{project.highlight}</span>

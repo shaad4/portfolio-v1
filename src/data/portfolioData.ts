@@ -3,8 +3,6 @@ import type { Project } from '@/types';
 export const portfolioData = {
   name: 'Mohammed Shaad N',
   title: 'Full-Stack & AI Engineer',
-  subtitle: 'I build web apps and AI agents.',
-  status: 'Open to work',
   email: 'mohammedshaadn@gmail.com',
   resumeUrl: '/Mohammed_Shaad_N_Resume.pdf',
   socials: {
@@ -17,83 +15,67 @@ export const projects: Project[] = [
   {
     id: 'relay',
     title: 'Relay',
-    highlight: 'I built a visual editor for AI workflows with human approval.',
-    description: 'From a single canvas, teams can connect documents, AI models and external tools, and pause a workflow for a human decision.',
+    category: 'AI workflows',
+    highlight: 'A visual editor for AI workflows with human approvals.',
+    description: 'I built a canvas where teams connect documents, AI models and tools. A workflow can draft an email, pause for review and send it only after a person approves it.',
     liveUrl: 'https://relay.shaadn.in',
     githubUrl: 'https://github.com/shaad4/relay-workflow-automation',
-    tags: ['Next.js', 'FastAPI', 'PostgreSQL', 'Kafka', 'gRPC', 'pgvector', 'MCP', 'K3s'],
+    tags: ['Next.js', 'FastAPI', 'PostgreSQL', 'Kafka', 'MCP'],
     notes: [
-      {
-        heading: 'Where a person steps in',
-        body: 'I built the Next.js editor and the FastAPI services that execute a workflow. In the example above, a webhook starts a run and an AI step drafts an email. The approval gate pauses the run. The draft only moves to the send step when a reviewer approves it.',
-      },
-      {
-        heading: 'What if the workflow changes during review?',
-        body: 'A reviewer might leave a draft open while someone edits the workflow. I tied each run to the version published when it started and stored its progress in PostgreSQL. That keeps the remaining steps consistent with what the reviewer saw.',
-      },
-      {
-        heading: 'Handling a repeated event',
-        body: 'If Kafka delivers the same event again, Relay finds the existing run by event ID. Retrying a failed step is a separate decision. I added checks for actions that may already have happened, such as sending an email, before allowing a replay.',
-      },
+      { heading: 'Editing a running workflow', body: 'I tied every run to a published version and stored its progress in PostgreSQL. Changes to a draft leave an earlier run intact, even when it’s waiting for approval.' },
+      { heading: 'Avoiding duplicate work', body: 'A repeated Kafka event retrieves the original run. Before retrying a failed step, Relay checks whether it could repeat an action like sending a message.' },
     ],
   },
   {
     id: 'groven',
     title: 'Groven',
-    highlight: 'Client portals and subscription billing',
-    description: 'Groven gives service providers a dashboard for client work and each client a portal to send requests, share files and follow progress.',
+    category: 'Client workspace',
+    highlight: 'One workspace for client requests, chat and billing.',
+    description: 'I built two views of the same work. Providers track requests across clients in a dashboard. Each client gets a private portal to share files, follow progress and ask questions.',
     liveUrl: 'https://groven.in',
     githubUrl: 'https://github.com/shaad4/groven-platform',
-    tags: ['React', 'Django', 'DRF', 'PostgreSQL', 'Redis', 'Celery', 'Stripe', 'AWS'],
+    tags: ['React', 'Django', 'PostgreSQL', 'Redis', 'Stripe'],
     notes: [
-      {
-        heading: 'One request, two views',
-        body: 'I built a React dashboard for providers and a separate portal for clients. A provider can track active requests across clients. Each client can follow their own requests and ask questions through real-time chat. Django Channels and Redis deliver messages and notifications to open sessions.',
-      },
-      {
-        heading: 'Access belongs to a workspace',
-        body: 'The same person can hold different roles in different workspaces. I linked each account to a workspace through a membership. When the client requests a record, the Django API checks the membership and role in that workspace before returning data.',
-      },
-      {
-        heading: 'Subscriptions and deployment',
-        body: 'I integrated Stripe for two subscription plans, used S3 for file uploads and deployed the application on AWS. HTTP requests, WebSockets and Celery jobs run as separate processes that share the Django codebase.',
-      },
+      { heading: 'Workspace permissions', body: 'An account can have different roles across workspaces. I made the API verify membership and role in the requested workspace before returning client data.' },
+      { heading: 'Keeping clients in sync', body: 'I connected the React interfaces through Django Channels and Redis for live messages and notifications, and integrated Stripe for subscription billing.' },
     ],
   },
   {
     id: 'hired',
     title: 'HireD',
-    highlight: 'API and docs lead · 21 APIs',
-    description: 'A five-person team at the Byte-Club buildathon built HireD to manage drivers and trips across an admin portal, a partner portal and a mobile app.',
-    tags: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'React', 'Flutter', 'Supabase'],
+    category: 'Trip management',
+    highlight: '21 management APIs for a five-person buildathon team.',
+    description: 'I led API development and documentation for HireD at the Byte-Club buildathon. Our team connected an admin portal, a partner portal and a driver app.',
+    tags: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Supabase'],
     notes: [
-      {
-        heading: 'My role on the team',
-        body: 'I led API development and documentation. I implemented 21 management APIs for admin accounts, companies, partner users and payout splits. I worked with teammates to connect those APIs to the web portals and driver app.',
-      },
-      {
-        heading: 'Who can change a payout?',
-        body: 'I scoped access by company and role and supported payout splits with effective dates. A split scheduled for a future date needs to coexist with the current one. I also worked on transaction and duplicate-request checks for trips, payroll and wallets.',
-      },
-      {
-        heading: 'Working across three clients',
-        body: 'I maintained API, migration and setup notes for the team and contributed to regression and integration tests. I also connected Supabase private storage and Geoapify location services.',
-      },
+      { heading: 'My contribution', body: 'I implemented 21 management APIs for accounts, companies, partner users and payout splits. I also wrote migration notes and helped teammates integrate the web and mobile clients.' },
+      { heading: 'Payout rules', body: 'I scoped permissions by company and role and added effective dates so a future payout split could coexist with the current one.' },
     ],
   },
-];
-
-export const moreWork = [
   {
     id: 'metups',
     title: 'MetUps',
-    highlight: 'Live RSVPs and event search',
+    category: 'Events',
+    highlight: 'Event discovery, live RSVPs and notifications.',
+    description: 'I built a meetup platform where people can search for events, RSVP and get live updates. The web app brings together separate services for accounts, events, attendance and notifications.',
     githubUrl: 'https://github.com/shaad4/metups-microservice',
+    tags: ['React', 'Django', 'Elasticsearch', 'RabbitMQ', 'Redis'],
+    notes: [
+      { heading: 'Finding an event', body: 'I paired Elasticsearch prefix matching with debounced autocomplete. A short pause in typing triggers the search, and updates to an event invalidate cached results.' },
+      { heading: 'What happens after an RSVP?', body: 'WebSockets deliver updates to open sessions. Email notifications travel through RabbitMQ to Celery workers, so the page can respond without waiting for email delivery.' },
+    ],
   },
   {
     id: 'shoeverse',
     title: 'Shoeverse',
-    highlight: 'Storefront, checkout and wallets',
+    category: 'E-commerce',
+    highlight: 'A footwear storefront with a wallet and checkout.',
+    description: 'I built a Django store that connects the customer experience with the tools needed to run a shoe shop.',
     githubUrl: 'https://github.com/shaad4/shoeverse-ecommerce',
+    tags: ['Django', 'PostgreSQL', 'PWA'],
+    notes: [
+      { heading: 'Shopping flow', body: 'I worked on the path from saving a pair to a wishlist through applying a coupon, using a wallet and completing payment.' },
+      { heading: 'Store operations', body: 'I also built an admin dashboard so the people running the store could manage the shop alongside the customer-facing storefront.' },
+    ],
   },
 ];

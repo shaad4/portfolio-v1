@@ -5,6 +5,9 @@ import styles from './ProjectVisual.module.css';
 
 export function ProjectVisual({ kind }: { kind: Project['id'] }) {
   if (kind === 'relay') return <RelayPreview />;
+  if (kind === "metups" || kind === "shoeverse") {
+    return <Image src={`/projects/${kind}.png`} alt="" width={1777} height={885} sizes="(max-width: 768px) 100vw, 740px" />;
+  }
 
   if (kind === 'groven') {
     return (
