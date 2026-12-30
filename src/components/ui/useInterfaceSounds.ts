@@ -4,6 +4,7 @@ const preference = 'portfolio-muted';
 const cues = {
   click: 'click',
   'portfolio:kick': 'kick',
+  'portfolio:save': 'save',
   'portfolio:goal': 'goal',
   'portfolio:burst': 'burst',
 } as const;
@@ -50,18 +51,40 @@ function makePlayer(context: AudioContext) {
     source.start(start, Math.random() * (1 - duration), duration);
   }
 
+  // The low thump of the compressed ball dies away under the surface noise.
+  function thump(volume: number) {
+    const start = context.currentTime;
+    const ball = context.createOscillator();
+    const gain = context.createGain();
+    ball.frequency.setValueAtTime(163, start);
+    ball.frequency.exponentialRampToValueAtTime(64, start + .095);
+    gain.gain.setValueAtTime(0, start);
+    gain.gain.linearRampToValueAtTime(volume, start + .004);
+    gain.gain.exponentialRampToValueAtTime(.0001, start + .14);
+    ball.connect(gain).connect(context.destination);
+    ball.start(start);
+    ball.stop(start + .15);
+  }
+
   return (cue: Cue) => {
     switch (cue) {
       case 'click':
         hit(5000, .095, .038);
         break;
       case 'kick':
-        hit(330, .58, .18);
-        hit(2500, .12, .065);
+        thump(.135);
+        hit(500, .38, .17);
+        hit(3200, .11, .048);
+        break;
+      case 'save':
+        thump(.07);
+        hit(1480, .23, .095);
+        hit(3300, .09, .06, .018);
         break;
       case 'goal':
-        hit(1200, .22, .24);
-        hit(3500, .09, .32, .06);
+        hit(950, .21, .18);
+        hit(4300, .085, .29, .04);
+        hit(2700, .044, .21, .12);
         break;
       case 'burst':
         hit(460, .43, .3);
