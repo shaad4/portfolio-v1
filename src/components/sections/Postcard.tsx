@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Image from 'next/image';
-import { ArrowUpRight, Check, ChevronDown, Send, X } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronDown, CircleAlert, LoaderCircle, Mail, MailCheck, Plus, UserRound, X } from 'lucide-react';
 import { portfolioData } from '@/data/portfolioData';
 import { reasons } from '@/data/contact';
 import styles from './Postcard.module.css';
@@ -15,6 +15,7 @@ export function Postcard() {
   const [state, setState] = useState<State>('checking');
   const [error, setError] = useState('');
   const [length, setLength] = useState(0);
+  const [hasPostscript, setHasPostscript] = useState(false);
 
   useEffect(() => {
     const card = dialog.current!;
@@ -50,7 +51,9 @@ export function Postcard() {
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
     setError('');
     if (data.name.trim().length < 2 || data.message.trim().length < 5) {
-      setError('Please enter your name and a message of at least five characters.');
+      setError(data.name.trim().length < 2
+        ? 'Please enter a name with at least two characters.'
+        : 'Please write a message with at least five characters.');
       return;
     }
     if (state === 'email') {
@@ -75,6 +78,7 @@ export function Postcard() {
       }
       form.reset();
       setLength(0);
+      setHasPostscript(false);
       setState('sent');
     } catch {
       setError('Delivery could not be confirmed. Your draft is still here.');
@@ -95,38 +99,51 @@ export function Postcard() {
       onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
       <div className={styles.paper}>
         <button type="button" className={styles.close} aria-label="Close contact form" onClick={() => dialog.current?.close()}>
-          <X size={19} />
+          <X size={18} aria-hidden="true" />
         </button>
         <header>
           <div>
             <h2 id="card-title">A note for Shaad</h2>
-            <a href={`mailto:${portfolioData.email}`}>{portfolioData.email} <ArrowUpRight size={14} /></a>
+            <a href={`mailto:${portfolioData.email}`}>{portfolioData.email} <ArrowUpRight size={14} aria-hidden="true" /></a>
           </div>
-          <div className={styles.stamp} aria-hidden="true">
-            <Image alt="" src="/kerala.webp" width={1152} height={576} sizes="112px" />
-            <span>KERALA · IN</span>
+          <div className={styles.postage} aria-hidden="true">
+            <div className={styles.stamp}>
+              <Image alt="" src="/kerala.webp" width={1152} height={576} sizes="112px" />
+              <span>KERALA · IN</span>
+            </div>
+            <svg viewBox="0 0 96 34" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <path d="M1 6Q13 -1 25 6T49 6T73 6T97 6M1 16Q13 9 25 16T49 16T73 16T97 16M1 26Q13 19 25 26T49 26T73 26T97 26" />
+            </svg>
           </div>
         </header>
         {state === 'sent' ? (
           <div className={styles.sent} role="status">
-            <Image src="/favicon.svg" alt="" width={55} height={55} />
+            <MailCheck size={48} strokeWidth={1.5} aria-hidden="true" />
             <h3>Thanks for writing!</h3>
             <p>Your message is on its way to Shaad.</p>
-            <button type="button" className={styles.send} onClick={() => dialog.current?.close()}><Check size={16} /> Done</button>
+            <button type="button" autoFocus className={styles.send} onClick={() => dialog.current?.close()}>
+              <Check size={16} aria-hidden="true" /> Done
+            </button>
           </div>
         ) : (
-          <form onSubmit={submit}>
+          <form onSubmit={submit} onChange={() => { if (error && state === 'ready') setError(''); }}>
             <fieldset disabled={state === 'sending'}>
               <div className={styles.pair}>
                 <label>Your name
-                  <input name="name" autoComplete="name" placeholder="Name" pattern=".*\S.*" minLength={2} maxLength={100} required />
+                  <span className={styles.control}>
+                    <UserRound size={17} aria-hidden="true" />
+                    <input name="name" autoComplete="name" placeholder="Alex Morgan" pattern=".*\S.*" minLength={2} maxLength={100} required />
+                  </span>
                 </label>
-                <label>Reply to
-                  <input name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required />
+                <label>Your email
+                  <span className={styles.control}>
+                    <Mail size={17} aria-hidden="true" />
+                    <input name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required />
+                  </span>
                 </label>
               </div>
-              <label>What’s on your mind?
-                <span className={styles.choice}>
+              <label>What’s this about?
+                <span className={styles.control}>
                   <select name="reason" defaultValue={reasons[1]}>
                     {reasons.map(reason => <option key={reason}>{reason}</option>)}
                   </select>
@@ -134,23 +151,24 @@ export function Postcard() {
                 </span>
               </label>
               <label>Message
-                <textarea name="message" placeholder="Hi Shaad, …" rows={3} onChange={event => setLength(event.target.value.length)}
+                <textarea name="message" placeholder="Hi Shaad, let’s talk about…" rows={4} onChange={event => setLength(event.target.value.length)}
                   minLength={5} maxLength={2000} required />
               </label>
               <div className={styles.extra}>
                 <details>
-                  <summary>Add a P.S.</summary>
-                  <textarea name="additionalMessage" aria-label="Postscript" placeholder="One more thing…" maxLength={2000} rows={2} />
+                  <summary><Plus size={16} aria-hidden="true" />{hasPostscript ? 'Your P.S.' : 'Add a P.S.'}</summary>
+                  <textarea name="additionalMessage" aria-label="Postscript" placeholder="One more thing…" maxLength={2000} rows={2}
+                    onChange={event => setHasPostscript(Boolean(event.target.value.trim()))} />
                 </details>
                 <span>{length} / 2000</span>
               </div>
             </fieldset>
-            {error && <p className={styles.error} role="alert">{error}</p>}
+            {error && <p className={styles.error} role="alert"><CircleAlert size={16} aria-hidden="true" />{error}</p>}
             <div className={styles.bottom}>
               <span>{state === 'email' ? 'Finish sending in your email app.' : 'To Kerala, India'}</span>
               <button className={styles.send} type="submit" disabled={state === 'sending' || state === 'checking'}>
+                {state === 'sending' ? <LoaderCircle size={17} aria-hidden="true" /> : <Mail size={17} aria-hidden="true" />}
                 {state === 'sending' ? 'Sending…' : state === 'email' ? 'Open email app' : 'Send note'}
-                <Send size={15} aria-hidden="true" />
               </button>
             </div>
           </form>
