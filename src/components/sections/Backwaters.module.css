@@ -13,72 +13,194 @@
 .row a:hover svg { transform: rotate(-8deg) translateY(-2px); }
 .row a:first-of-type { color: var(--accent); }
 .scene {
-  --haze: #fff3dc;
-  --horizon: #ffbf96;
-  --far: #beb2bf;
-  --mid: #7998a0;
-  --trees: #487979;
-  --near: #164a47;
-  --lake: #ffe4b3;
-  --sun: #f78449;
-  --boat: #382c2a;
-  --window: #ffe496;
-  display: block;
-  width: 100%;
-  aspect-ratio: 1000 / 192;
-  min-height: 9.5rem;
-  overflow: hidden;
-  border-radius: .6rem;
-  color: var(--near);
+  --day: flex;
+  --night: none;
+  --glow: #ffb76570, #ffdaaa3b 48%;
+  --shade: brightness(1);
+  --lanterns: 0;
+  container-type: inline-size;
+  position: relative;
+  width: min(100%, 53rem);
+  margin: 1.2rem auto;
 }
-.scene svg {
-  display: block;
+.scene[data-inverted=true], :global(.dark) .scene[data-inverted=false] {
+  --day: none;
+  --night: flex;
+  --glow: #203571, #4860a8cf 45%, #6776b735 80%;
+  --shade: brightness(.63) saturate(.8) hue-rotate(15deg);
+  --lanterns: 1;
+}
+.world {
+  position: relative;
+  aspect-ratio: 3;
+  isolation: isolate;
+  pointer-events: none;
+}
+.world::before {
+  content: '';
+  position: absolute;
+  inset: 72% 8% -4%;
+  background: radial-gradient(ellipse, #0f234657, transparent 70%);
+}
+.island, .glints, .sky {
+  position: absolute;
   width: 100%;
   height: 100%;
-  mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent);
 }
-:global(.dark) .scene {
-  --haze: #222841;
-  --horizon: #515686;
-  --far: #42496e;
-  --mid: #303958;
-  --trees: #1f2b48;
-  --near: #0b172a;
-  --lake: #434c70;
-  --sun: #ffdd9d;
-  --boat: #0f1526;
-  --window: #ffdc71;
-  color: #96a9cc;
+.island {
+  filter: var(--shade);
+  transition: filter .75s;
 }
-.stars, :global(.dark) .sun { opacity: 0; }
-:global(.dark) .stars { opacity: 1; }
-.left { transform: translateX(108px); }
-.right { transform: translate(915px,19px) scale(-1.14,.85); }
+.sky {
+  width: 80%;
+  left: 10%;
+  height: 56%;
+  overflow: hidden;
+  background: radial-gradient(ellipse 46% 99% at 50% 95%, var(--glow), transparent);
+}
+.sun {
+  position: absolute;
+  bottom: -1%;
+  width: 10%;
+  left: 45%;
+  aspect-ratio: 1;
+  background: linear-gradient(#ffaf68,#ff8367);
+  clip-path: polygon(30% 0,70% 0,70% 6%,84% 6%,84% 16%,94% 16%,94% 30%,100% 30%,100% 70%,94% 70%,94% 84%,84% 84%,84% 94%,70% 94%,70% 100%,30% 100%,30% 94%,16% 94%,16% 84%,6% 84%,6% 70%,0 70%,0 30%,6% 30%,6% 16%,16% 16%,16% 6%,30% 6%);
+  transition: transform .8s var(--ease);
+}
+.scene[data-inverted=true] .sun, :global(.dark) .scene[data-inverted=false] .sun {
+  background: #ffe990;
+  mask: radial-gradient(circle at 75% 31%, transparent 42%, black 43%);
+  transform: translateY(-70%) scale(.74);
+}
+.birds {
+  display: var(--day);
+  position: absolute;
+  width: 12%;
+  left: 61%;
+  top: 31%;
+  color: #55606c;
+}
+.stars {
+  display: var(--night);
+  position: absolute;
+  left: 30%;
+  top: 56%;
+  width: .47cqw;
+  aspect-ratio: 1;
+  color: #eabd65;
+  background: currentColor;
+  box-shadow: -3cqw -7cqw, 6cqw -3cqw, 9cqw 2cqw, 11cqw -5cqw, 16cqw 3cqw,
+    22cqw -7cqw, 24cqw -2cqw, 30cqw 1cqw, 34cqw -6cqw;
+}
+.beacon, .windows {
+  position: absolute;
+  opacity: var(--lanterns);
+  transition: opacity .5s;
+}
+.beacon {
+  left: 85.1%;
+  top: 15.6%;
+  width: 3.2%;
+  height: 4%;
+  border-radius: 50%;
+  background: radial-gradient(#ffffe0, #ffe89da1 65%, transparent);
+  box-shadow: 0 0 1cqw .4cqw #ffdd78b0, 0 0 4cqw 1cqw #ffb351ad;
+}
+.beacon::before {
+  content: '';
+  position: absolute;
+  right: 50%;
+  top: -4cqw;
+  width: 33cqw;
+  height: 9cqw;
+  background: linear-gradient(90deg, transparent, #ffedaf80);
+  clip-path: polygon(0 0,100% 45%,100% 55%,0 100%);
+  transform-origin: right;
+}
+.windows {
+  top: 45.5%;
+  left: 12.35%;
+  width: 1.1%;
+  height: 4.7%;
+  border-radius: 40%;
+  background: #ffe79e8c;
+  box-shadow: 0 0 1.4cqw .25cqw #ffab36b8, 3.6cqw .35cqw .2cqw #ffda73aa, 3.6cqw .35cqw 1cqw #ffaf33cc,
+    5.7cqw .35cqw .2cqw #ffda73aa, 5.7cqw .35cqw 1cqw #ffaf33cc,
+    8cqw -.75cqw .2cqw #ffda73aa, 8cqw -.75cqw 1cqw #ffaf33cc;
+  mix-blend-mode: screen;
+  filter: blur(.23cqw);
+}
+.glints { fill: #fff; opacity: .63; }
+.boat {
+  position: absolute;
+  width: 20%;
+  left: 26%;
+  bottom: 28%;
+  filter: var(--shade);
+}
+.boat img { width: 100%; }
+.boat::after {
+  content: '';
+  position: absolute;
+  inset: 97% 0 -55%;
+  background: url('/kettuvallam.webp') center / 100% 100%;
+  transform: scaleY(-1);
+  opacity: .35;
+  mask: repeating-linear-gradient(black 0 2px, transparent 2px 4px);
+}
+.scene[data-sailing=true] .boat { translate: 150% 0; }
+.controls, .controls button, .controls span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+}
+.controls { margin-top: .3rem; }
+.controls .dayAction { display: var(--day); }
+.controls .nightAction { display: var(--night); }
+.controls button {
+  min-width: 6.4rem;
+  min-height: 2.75rem;
+  font-size: .8rem;
+  font-weight: 480;
+  border-radius: .6rem;
+  color: var(--secondary);
+}
+.controls button:hover { background: var(--card-hover); color: var(--text-main); }
+/* Share the controls' hit areas with the boat channel and lighthouse. */
+.controls button::before {
+  content: '';
+  position: absolute;
+  top: 13cqw;
+  left: 26%;
+  width: 50%;
+  height: 13cqw;
+}
+.controls .switch::before {
+  top: 1.4cqw;
+  left: 81%;
+  width: 14%;
+  height: 17cqw;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .scene:hover .light { animation: shimmer 2s ease-in-out infinite; }
-  .scene[data-sailing=true] .boat { animation: sail 5s ease-in-out; }
-  .scene[data-sailing=true] .birds { animation: glide 4.8s ease-in-out; }
+  .boat {
+    transition: translate 3.3s ease-in-out, filter .75s;
+    animation: bob 3s ease-in-out infinite alternate;
+  }
+  .scene[data-sailing=true] .birds { animation: fly 3.4s ease-out; }
+  .glints { animation: shimmer 1.9s ease-in-out infinite alternate; }
+  .beacon::before { animation: sweep 5s ease-in-out infinite alternate; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .scene[data-sailing=true] .boat { transform: translateX(-92px); }
-}
-@keyframes shimmer { 50% { opacity: .55; translate: 3px 0; } }
-@keyframes sail {
-  44% { transform: translate(-124px, 1px); opacity: 1; }
-  50% { transform: translate(-146px, 1px); opacity: 0; }
-  51% { transform: translate(110px, -3px); opacity: 0; }
-  60% { opacity: 1; }
-}
-@keyframes glide { 50% { transform: translate(86px, -14px); opacity: .58; } }
+@keyframes bob { to { transform: translateY(-.45cqw) rotate(-1.5deg); } }
+@keyframes shimmer { to { opacity: .18; translate: .45cqw .22cqw; } }
+@keyframes sweep { from { rotate: -9deg; } to { rotate: 8deg; } }
+@keyframes fly { 55% { translate: -9cqw -2cqw; } }
 @media (width < 56rem) {
   .footer { max-width: 39rem; padding: 0 1.3rem; }
-  .left { transform: translateX(213px); }
-  .right { transform: translate(790px,17px) scale(-.96,.86); }
 }
 @media (max-width: 36rem) {
   .row { font-size: .81rem; flex-wrap: wrap; gap: .2rem; }
   .row > span { flex-basis: 100%; }
-  .scene { min-height: 8.75rem; }
-  .left { transform: translate(244px,12px) scale(.89); }
-  .right { transform: translate(764px,12px) scale(-.89,.89); }
+  .scene { width: calc(100% + 1.5rem); margin-inline: -.75rem; }
 }
