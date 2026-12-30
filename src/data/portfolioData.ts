@@ -67,7 +67,6 @@ export const projects: Project[] = [
   },
   {
     id: 'loop',
-    listOnly: true,
     title: 'Loop',
     category: 'AI browser agent',
     highlight: 'A browser agent that finds friction on a first visit.',
@@ -81,6 +80,7 @@ export const projects: Project[] = [
   },
   {
     id: 'shoeverse',
+    listOnly: true,
     title: 'Shoeverse',
     category: 'E-commerce',
     highlight: 'A footwear storefront with a wallet and checkout.',

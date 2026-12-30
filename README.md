@@ -45,7 +45,7 @@ Without the first two variables, the form prepares a draft in the visitor’s em
 - Update links and project descriptions in [portfolioData.ts](src/data/portfolioData.ts). The intro and biography live in [Hero](src/components/sections/Hero.tsx) and [About](src/components/sections/About.tsx).
 - Keep the résumé at [its existing URL](public/Mohammed_Shaad_N_Resume.pdf) to preserve links.
 - Add or change project examples for each skill in [stack.ts](src/data/stack.ts).
-- [Cover](src/components/ui/Cover.tsx) draws the interactive gallery artwork. [ProjectVisual](src/components/ui/ProjectVisual.tsx) renders each project’s interactive demo. These use local sample data. Set `listOnly` on projects like Loop to include them in Projects without changing the five index tiles.
+- [Cover](src/components/ui/Cover.tsx) draws the interactive gallery artwork. [ProjectVisual](src/components/ui/ProjectVisual.tsx) renders each project’s interactive demo. These use local sample data. Set `listOnly` on projects like Shoeverse to include them in Projects without changing the five index tiles.
 - [ProjectDetail](src/components/sections/ProjectDetail.tsx) supplies both the in-page preview and the standalone `/work/[slug]` page. Opening a project from the homepage retains the current tab. Reloading the URL shows the full page with engineering notes expanded.
 
 ## Before publishing
