@@ -128,9 +128,9 @@
   border-radius: .55rem;
   font-weight: 550;
 }
-.actions button:hover { background: #34343d; }
+.actions button[data-pressed] { background: #34343d; }
 .actions button + button { color: #282833; background: #fff; border-color: #dadbe4; }
-.actions button + button:hover { background: #f3f3f7; }
+.actions button + button[data-pressed] { background: #f3f3f7; }
 .actions button:focus-visible { outline-color: #155ada; }
 
 @container (width < 560px) {
@@ -153,3 +153,8 @@
 }
 @keyframes confirm { from { scale: 0; } }
 @keyframes review { 50% { box-shadow: 0 0 0 .9cqw #f6a83e30; } }
+
+@media (hover: hover) {
+  .actions button:hover { background: #34343d; }
+  .actions button + button:hover { background: #f3f3f7; }
+}

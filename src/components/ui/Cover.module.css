@@ -225,4 +225,13 @@
   .metups:hover .ticket { transform: translate(12%, -35%) rotate(18deg); }
   .metups:hover .ticket + .ticket { transform: translate(-9%, 20%) rotate(-13deg); }
 }
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  a[data-pressed] .loop .spark { animation: hello .55s var(--spring); }
+  a[data-pressed] .relay .photo, a[data-pressed] .shoeverse .photo { transform: scale(1.08); }
+  a[data-pressed] .relay .relayLogo img { rotate: -12deg; }
+  a[data-pressed] .groven .dashboard { transform: translateY(-10%) rotate(-3deg); }
+  a[data-pressed] .hired .car { offset-distance: 55%; }
+  a[data-pressed] .metups .ticket { transform: translate(9%, -28%) rotate(16deg); }
+  a[data-pressed] .metups .ticket + .ticket { transform: translate(-7%, 17%) rotate(-12deg); }
+}
 @keyframes ping { to { scale: 2; opacity: 0; } }

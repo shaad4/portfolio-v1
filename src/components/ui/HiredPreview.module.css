@@ -60,11 +60,15 @@
   font-size: .875rem;
   font-weight: 500;
 }
-.panel button:hover { background: #34393f; }
+.panel button[data-pressed] { background: #34393f; }
 .panel button:focus-visible { outline-color: #155ada; }
 
 @container (max-width: 24rem) {
   .panel { padding: .35rem .35rem .35rem .85rem; }
   .panel > svg { display: none; }
   .panel div { min-width: 4.8rem; }
+}
+
+@media (hover: hover) {
+  .panel button:hover { background: #34393f; }
 }

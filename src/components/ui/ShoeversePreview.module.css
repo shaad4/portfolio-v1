@@ -145,7 +145,6 @@
   background: #ffffff90;
   border: 1px solid #d7d7d6;
 }
-.sizes span:hover { background: white; }
 .sizes input:checked + span { background: white; border-color: currentColor; box-shadow: inset 0 0 0 .5px; }
 .panel input:focus-visible + span, .panel button:focus-visible { outline: 2px solid #1742aa; outline-offset: 2px; }
 .swatches input:focus-visible + span { outline-offset: 7px; }
@@ -156,8 +155,7 @@
   font-size: .875rem;
   border-radius: 2rem;
 }
-.panel button:hover { background: #36363a; }
-.panel label:active span, .panel button:active { transform: scale(.95); }
+.panel label:is(:active, [data-pressed]) span, .panel button:is(:active, [data-pressed]) { transform: scale(.95); }
 
 @container (width < 32rem) {
   .bar { padding: 4cqw; }
@@ -169,4 +167,9 @@
   .panel { gap: .6rem; }
   .product { display: flex; justify-content: space-between; align-items: center; }
   .swatches { margin: 0 -.45rem 0 0; }
+}
+
+@media (hover: hover) {
+  .sizes span:hover { background: white; }
+  .panel button:hover { background: #36363a; }
 }

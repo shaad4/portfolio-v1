@@ -21,9 +21,11 @@
 .open { position: relative; display: block; border-radius: 11px; }
 .gallery .open {
   height: 100%;
+  -webkit-user-select: none;
+  user-select: none;
   transition: transform .28s var(--ease);
 }
-.gallery .open:active, .postcard:active { transform: scale(.975); }
+.gallery .open:is(:active, [data-pressed]), .postcard:is(:active, [data-pressed]) { transform: scale(.975); }
 .cover { overflow: hidden; border-radius: inherit; height: 100%; }
 .gallery .caption, .invite {
   position: absolute;
@@ -47,8 +49,12 @@
 .caption p { color: var(--secondary); }
 .gallery .caption p { font-size: .75rem; }
 .arrow, .invite svg { margin-left: auto; }
-.gallery .open:focus-visible, .postcard:focus-visible { --label-opacity: 1; --label-shift: 0px; }
+.gallery .open:is([data-pressed], :focus-visible), .postcard:is([data-pressed], :focus-visible) { --label-opacity: 1; --label-shift: 0px; }
 @media (hover: hover) {
+  .postcard:hover .photo { rotate: -2deg; translate: 0 -4%; }
+  .postcard:hover .postmark { rotate: 28deg; }
+  .list .open:hover .arrow { transform: translate(2px,-2px); color: var(--text-main); }
+  .links a:hover { color: var(--accent); }
   .gallery .open:hover, .postcard:hover { --label-opacity: 1; --label-shift: 0px; }
 }
 
@@ -99,8 +105,8 @@
   left: 90%;
   transform: skewY(-15deg);
 }
-.postcard:hover .photo { rotate: -2deg; translate: 0 -4%; }
-.postcard:hover .postmark { rotate: 28deg; }
+.postcard[data-pressed] .photo { rotate: -2deg; translate: 0 -4%; }
+.postcard[data-pressed] .postmark { rotate: 28deg; }
 
 .list .project {
   position: relative;
@@ -115,7 +121,7 @@
 }
 .list .cover { flex: none; width: 26%; aspect-ratio: 1.5; height: auto; border-radius: 7px; }
 .list .arrow { position: absolute; right: .25rem; top: 1.45rem; color: var(--muted); transition: transform .2s; }
-.list .open:hover .arrow { transform: translate(2px,-2px); color: var(--text-main); }
+.list .open[data-pressed] .arrow { transform: translate(2px,-2px); color: var(--text-main); }
 .list h2 { font-size: 1rem; }
 .list p { font-size: .875rem; line-height: 1.5; margin-top: .25rem; }
 .list .caption { flex: 1; padding-right: 1rem; }
@@ -123,7 +129,7 @@
 .list .project:has(.links:empty) .caption { padding-bottom: 0; }
 .links { position: absolute; left: calc(26% + 1.25rem); bottom: 1.05rem; display: flex; gap: 1rem; }
 .links a { display: flex; gap: .25rem; align-items: center; font-size: .8125rem; min-height: 1.85rem; }
-.links a:hover { color: var(--accent); }
+.links a[data-pressed] { color: var(--accent); }
 .links svg { width: .9rem; }
 
 @container (width < 550px) {

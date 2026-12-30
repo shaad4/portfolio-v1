@@ -170,7 +170,7 @@
   font-size: .875rem;
   font-weight: 550;
 }
-.panel button:hover { background: #113dc2; }
+.panel button[data-pressed] { background: #113dc2; }
 .panel button:focus-visible { outline-color: #191b24; }
 @container (max-width: 24rem) {
   .tickets { width: 93%; }
@@ -180,4 +180,8 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .preview:hover .ticket { transform: translate(7%, -15%) rotate(12deg); }
   .preview:hover .ticket + .ticket { transform: translate(-6%, 15%) rotate(-9deg); }
+}
+
+@media (hover: hover) {
+  .panel button:hover { background: #113dc2; }
 }

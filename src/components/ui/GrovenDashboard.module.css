@@ -162,9 +162,7 @@
 
 .requests button svg { width: .85rem; height: .85rem; }
 .requests .undo { color: #006349; background: #e0f5ec; }
-.requests button:hover { background: #005c44; }
-.requests .undo:hover { background: #cdeddf; }
-.requests button:active { transform: scale(.95); }
+.requests button:is(:active, [data-pressed]) { transform: scale(.95); }
 .requests button:focus-visible { outline: 2px solid #007558; outline-offset: 2px; }
 
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6cqw; }
@@ -201,4 +199,9 @@
 @container (width < 292px) {
   .requests > div > svg, .heading span { display: none; }
   .requests button { min-width: 4.3rem; font-size: .65rem; }
+}
+
+@media (hover: hover) {
+  .requests button:hover { background: #005c44; }
+  .requests .undo:hover { background: #cdeddf; }
 }

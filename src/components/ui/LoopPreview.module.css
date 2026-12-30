@@ -133,7 +133,7 @@
   font-weight: 590;
   transition: background-color .18s;
 }
-.panel button:hover { background: #eee5ff; }
+.panel button[data-pressed] { background: #eee5ff; }
 .panel button:focus-visible { outline-color: #ffedb0; }
 
 @container (width < 31rem) {
@@ -154,3 +154,7 @@
   82% { transform: scale(.72); }
 }
 @keyframes type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+@media (hover: hover) {
+  .panel button:hover { background: #eee5ff; }
+}
