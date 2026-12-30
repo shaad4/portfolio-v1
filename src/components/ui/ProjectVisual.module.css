@@ -1,0 +1,36 @@
+.groven, .route {
+  width: 100%;
+  aspect-ratio: 1.5;
+  object-fit: cover;
+}
+
+.groven {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #f4e8dc, #cfb8a4);
+}
+
+/* Frame the angled dashboard in the original 1777 × 885 Groven banner. */
+.dashboard {
+  position: relative;
+  width: 82%;
+  aspect-ratio: 720 / 500;
+  overflow: hidden;
+  border-radius: 3% / 4.3%;
+  box-shadow: 0 10px 26px #51301938;
+}
+
+.dashboard img {
+  position: absolute;
+  max-width: none;
+  width: 246.8%;
+  left: -126.9%;
+  top: -50%;
+  transform-origin: 51.43% 28.25%;
+  transform: rotate(-5deg);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dashboard, .route { transition: scale .4s ease; }
+  .groven:hover .dashboard, .route:hover { scale: 1.035; }
+}

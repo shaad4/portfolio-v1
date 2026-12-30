@@ -37,7 +37,7 @@ export const portfolioData: PortfolioData = {
       liveUrl: 'https://relay.shaadn.in',
       githubUrl: 'https://github.com/shaad4/relay-workflow-automation',
       status: 'completed',
-      highlight: 'RAG + MCP · Deployed on Oracle Cloud with K3s',
+      highlight: 'I built a visual editor for AI workflows with human approval.',
       tags: ['FastAPI', 'Next.js', 'PostgreSQL', 'Kafka', 'gRPC', 'pgvector', 'MCP', 'K3s'],
     },
     {
@@ -50,7 +50,7 @@ export const portfolioData: PortfolioData = {
       liveUrl: 'https://groven.in',
       githubUrl: 'https://github.com/shaad4/groven-platform',
       status: 'live',
-      highlight: 'Tenant-scoped access · Stripe billing · AWS deployment',
+      highlight: 'Client portals and subscription billing',
       tags: ['Django', 'DRF', 'React', 'PostgreSQL', 'Redis', 'Celery', 'Stripe', 'AWS'],
     },
     {
@@ -61,7 +61,7 @@ export const portfolioData: PortfolioData = {
         'Driver and trip management across admin, partner, and mobile apps. Led API development and documentation in a five-person buildathon team, delivering 21 management APIs.',
       image: '',
       status: 'completed',
-      highlight: 'API & documentation lead · Byte-Club buildathon',
+      highlight: 'Led API development and documentation · 21 APIs',
       tags: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'React', 'Supabase', 'Docker'],
     },
     {
@@ -73,7 +73,7 @@ export const portfolioData: PortfolioData = {
       image: '/projects/metups.png',
       githubUrl: 'https://github.com/shaad4/metups-microservice',
       status: 'completed',
-      highlight: 'Independent services · Real-time updates · Full-text search',
+      highlight: 'Live RSVPs and event search',
       tags: ['Django', 'React', 'gRPC', 'RabbitMQ', 'Redis', 'Elasticsearch', 'Docker'],
     },
     {
@@ -85,7 +85,7 @@ export const portfolioData: PortfolioData = {
       image: '/projects/shoeverse.png',
       githubUrl: 'https://github.com/shaad4/shoeverse-ecommerce',
       status: 'completed',
-      highlight: 'Storefront, checkout, and operations in one platform',
+      highlight: 'Storefront, checkout and wallets',
       tags: ['Django', 'PostgreSQL', 'Payments', 'E-Commerce', 'PWA'],
     },
   ],

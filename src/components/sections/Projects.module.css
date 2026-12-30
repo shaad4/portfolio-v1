@@ -1,0 +1,66 @@
+.heading, .caption, .caption a, .heading a, .more a {
+  display: flex;
+  align-items: center;
+}
+
+.heading { margin-bottom: 1.15rem; gap: 1.25rem; }
+.heading h2 { display: flex; align-items: center; flex: 1; gap: inherit; }
+.heading h2::after { content: ''; flex: 1; height: 1px; background: var(--border-main); }
+
+.heading h2, .more h2, .caption h3 {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  font-weight: 650;
+  letter-spacing: -.04em;
+}
+
+.heading a, .caption a {
+  min-height: 2.75rem;
+  gap: .3em;
+  font-weight: 500;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 1.125rem;
+}
+
+.project:first-child { grid-column: 1 / -1; }
+.project:first-child h3 { font-size: clamp(1.375rem, 2.1vw, 1.75rem); }
+.cover { display: block; border-radius: .85rem; overflow: hidden; }
+
+.caption {
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-top: .5rem;
+  font-size: .9375rem;
+}
+
+.caption h3 { margin-right: auto; }
+.caption h3 a { font-weight: inherit; gap: .12em; }
+.project p, .more span { color: var(--secondary); line-height: 1.5; }
+.project:first-child p { font-size: 1.125rem; }
+.heading a:hover, .caption a:hover, .more a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.more { margin-top: 3rem; }
+.more h2 { margin-bottom: 1rem; }
+.more a {
+  padding-block: 1rem;
+  gap: 1.25rem;
+  border-top: 1px solid var(--border-main);
+}
+
+.more svg { margin-left: auto; flex: none; }
+.more strong { min-width: 5rem; font-weight: 600; }
+
+@media (max-width: 36rem) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .heading { margin-bottom: .65rem; }
+  .caption { margin-top: .2rem; font-size: .875rem; gap: .75rem; }
+  .project:first-child p { font-size: 1rem; }
+  .more a { display: grid; grid-template-columns: 1fr auto; gap: .25rem; }
+  .more svg { grid-column: 2; grid-row: 1; }
+}
