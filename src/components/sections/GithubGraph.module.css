@@ -1,0 +1,101 @@
+.activity {
+  --empty: #eceef0;
+  --low: #b8eac3;
+  --mid: #71cf8a;
+  --high: #30a454;
+  --peak: #16743c;
+  margin-top: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-main);
+  font-size: .875rem;
+  font-weight: 400;
+  container-type: inline-size;
+}
+
+:global(.dark) .activity {
+  --empty: #2a2b2e;
+  --low: #14472b;
+  --mid: #176b3a;
+  --high: #2ca653;
+  --peak: #73d389;
+}
+
+.heading, .heading a {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+}
+
+.heading {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: .5rem;
+}
+
+.heading h2 { color: var(--text-main); font-size: .9375rem; }
+.heading a { min-height: 2rem; color: var(--secondary); }
+.heading a:hover { color: var(--text-main); text-decoration: underline; text-underline-offset: .22em; }
+.heading span, .months, .message { color: var(--muted, var(--secondary)); }
+
+.wrapper { position: relative; }
+.viewport {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-main) transparent;
+}
+
+.calendar { min-width: 34rem; padding: 0 2px 5px; }
+.message { min-height: max(6rem, 13cqi + 1.75rem); }
+.months { position: relative; height: 1.55rem; font-size: .8125rem; }
+.months span { position: absolute; }
+
+.days {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.days button {
+  aspect-ratio: 1;
+  width: 100%;
+  min-width: 0;
+  border-radius: 2px;
+  background-color: var(--empty);
+}
+
+.days [data-level="1"] { background-color: var(--low); }
+.days [data-level="2"] { background-color: var(--mid); }
+.days [data-level="3"] { background-color: var(--high); }
+.days [data-level="4"] { background-color: var(--peak); }
+.days button:is(:hover, :focus-visible) {
+  outline: 1.5px solid var(--text-main);
+  outline-offset: 0;
+  z-index: 1;
+}
+
+.hint {
+  position: absolute;
+  z-index: 2;
+  transform: translateY(calc(-100% - .4rem));
+  width: min(14rem, 100%);
+  padding: .375rem .25rem;
+  border-radius: .375rem;
+  text-align: center;
+  font-size: .8125rem;
+  color: var(--bg-body);
+  background: var(--text-main);
+  pointer-events: none;
+}
+
+@container (max-width: 25rem) {
+  .heading span { display: none; }
+  .heading h2 { font-size: .875rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .days button { transition: transform 120ms ease; }
+  .days button:is(:hover, :focus-visible) { transform: scale(1.1); }
+  .heading a { transition: color 150ms ease; }
+}
