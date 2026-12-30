@@ -26,9 +26,10 @@ Open [localhost:3000](http://localhost:3000). The site uses the Next.js App Rout
 
 - Interface sounds are enabled on the first gesture. The speaker button saves a mute preference locally. Clicks, kicks and block breaks use short Web Audio effects.
 - Profile and project links reveal destination icons on hover or keyboard focus.
-- Tap the pixel portrait or **Did you know?** to see a short tech fact and its source. Tap again or choose **Next fact** to cycle through the set. Press Escape, select the close button or tap outside to dismiss it.
-- The About tab includes a five-shot penalty shootout. Tap anywhere in the net to shoot, or hold and drag to aim a more powerful strike. The ring fills in 0.7 seconds. On a keyboard, switch targets with the arrow keys, press Enter for a quick shot or hold Space and release to shoot. A green check marks a goal and a red cross marks a save. Five goals earn a trophy, confetti and applause when sound is on.
+- Tap the pixel portrait to see a short tech fact and its source. On mobile, the portrait waves in place of the desktop **Did you know?** prompt. Reduced motion keeps the hand still. Tap again or choose **Next fact** to cycle through the set. Press Escape, select the close button or tap outside to dismiss it.
 - In the Kerala footer, tap the houseboat to sail or the lighthouse to switch scenes. Hold anywhere for about half a second to blast up to 13 connected blocks, or press firmly on a pressure-sensitive device. Space and Enter trigger the effect from the keyboard. Each crater starts refilling from its edges after 10 seconds. Overlapping blasts keep separate repair times. Scrolling cancels a hold. A completed break triggers a short pulse where the browser supports vibration.
+- Three successful blasts less than four seconds apart reveal **Shootout**. Keep holding for all three or start a new hold for each blast. Each streak earns one five-kick round. Closing the dialog or choosing **Done** spends the reward. Another streak unlocks a new round.
+- In the shootout, tap anywhere in the net to shoot, or hold and drag to aim a more powerful strike. The ring fills in 0.7 seconds. On a keyboard, switch targets with the arrow keys, press Enter for a quick shot or hold Space and release to shoot. A green check marks a goal and a red cross marks a save. Five goals earn a trophy, confetti and applause when sound is on.
 - Reduced motion keeps the keeper still between shots, skips confetti and disables flying fragments and vibration during blasts.
 
 ### GitHub activity
