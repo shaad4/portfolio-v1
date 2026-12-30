@@ -1,7 +1,8 @@
 'use client';
 
 import { useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { ArrowUp, FolderClosed, Layers, LayoutGrid, UserRound } from 'lucide-react';
+import { FolderClosed, Layers, LayoutGrid, UserRound } from 'lucide-react';
+import { Backwaters } from '@/components/sections/Backwaters';
 import { Postcard } from '@/components/sections/Postcard';
 import { Hero } from '@/components/sections/Hero';
 import { Projects } from '@/components/sections/Projects';
@@ -84,12 +85,9 @@ export default function Home() {
             </div>
           </div>
           <GithubGraph />
-          <footer className={styles.footer}>
-            <span>© {new Date().getFullYear()} Mohammed Shaad N</span>
-            <a href="#top">Back to top <ArrowUp size={13} /></a>
-          </footer>
         </main>
       </div>
+      <Backwaters />
     </div>
   );
 }
