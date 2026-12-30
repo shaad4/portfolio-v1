@@ -41,7 +41,7 @@
 .detail summary svg { transition: rotate .35s var(--spring); }
 .detail details[open] svg { rotate: 45deg; }
 .detail section { margin-block: 1rem; animation: reveal .35s var(--ease); }
-.detail h3 { font-weight: 525; font-size: .95rem; }
+.detail section :is(h2, h3) { font-weight: 525; font-size: .95rem; }
 .detail section p { margin-top: .2rem; font-size: .95rem; }
 @keyframes reveal { from { opacity: .1; transform: translateY(-3px); } }
 @media (max-width: 32rem) {

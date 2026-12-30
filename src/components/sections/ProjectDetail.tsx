@@ -8,6 +8,7 @@ import styles from './ProjectDetail.module.css';
 export function ProjectDetail({ project, preview = false }: { project: Project; preview?: boolean }) {
   const { id, title, description, tags, liveUrl, githubUrl, notes } = project;
   const Heading = preview ? 'h2' : 'h1';
+  const NoteHeading = preview ? 'h3' : 'h2';
 
   return (
     <article className={styles.detail}>
@@ -41,7 +42,7 @@ export function ProjectDetail({ project, preview = false }: { project: Project; 
           <summary>Engineering notes <Plus size={17} /></summary>
           {notes.map(({ heading, body }) => (
             <section key={heading}>
-              <h3>{heading}</h3>
+              <NoteHeading>{heading}</NoteHeading>
               <p>{body}</p>
             </section>
           ))}
