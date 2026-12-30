@@ -1,4 +1,5 @@
 import { ActivitySkeleton } from '@/components/sections/ActivitySkeleton';
+import avatar from '@/components/sections/AvatarFacts.module.css';
 import activity from '@/components/sections/GithubGraph.module.css';
 import gallery from '@/components/sections/Projects.module.css';
 import styles from './page.module.css';
@@ -8,7 +9,7 @@ export default function LoadingPortfolio() {
     <div className={styles.portfolio} role="status">
       <span className="sr-only">Loading portfolio</span>
       <div aria-hidden="true" className="relative">
-        <span className="skeleton absolute -top-14 size-9 rounded-full min-[56rem]:top-0 min-[56rem]:-left-14 max-[74rem]:min-[56rem]:left-auto max-[74rem]:min-[56rem]:right-0" />
+        <span className={`skeleton aspect-square rounded-xl ${avatar.avatar}`} />
         <div className={styles.compactSkeleton}>
           <div className="absolute -top-14 right-0 flex gap-6 py-2">
             <span className="skeleton size-5 rounded-full" />

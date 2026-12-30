@@ -1,0 +1,134 @@
+.avatar {
+  --tip: 1.6rem;
+  position: absolute;
+  top: -.1rem;
+  left: -4.3rem;
+  width: 3.25rem;
+  z-index: 1;
+}
+.trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: .5rem;
+  transition: scale .25s var(--spring);
+}
+.trigger:is(:active, [data-pressed]) { scale: .94; }
+.hint {
+  position: absolute;
+  display: flex;
+  gap: .25rem;
+  align-items: center;
+  left: 1.6rem;
+  bottom: calc(100% + 1rem);
+  color: var(--accent);
+  font: italic 600 .96rem/1.2 "Shantell Sans", cursive;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  rotate: -6deg;
+  transition: translate .3s var(--spring);
+}
+.hint svg { width: 2.25rem; translate: 0 .35rem; stroke-width: 2; }
+.trigger:focus-visible .hint { translate: 3px -2px; }
+
+.bubble {
+  position: absolute;
+  top: calc(100% + .9rem);
+  left: 0;
+  width: min(20rem, 100vw - 2.5rem);
+  padding: .45rem 1.05rem .5rem;
+  border: 1px solid var(--border-main);
+  border-radius: 1rem;
+  background: var(--bg-body);
+  box-shadow: 0 10px 36px #1014221c, 0 2px 7px #1014220d;
+  color: var(--text-main);
+  font-size: .95rem;
+  font-weight: 420;
+  line-height: 1.52;
+  letter-spacing: -.016em;
+  transform-origin: var(--tip) 0;
+  animation: appear .25s var(--ease);
+}
+.bubble::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: var(--tip);
+  width: .8rem;
+  height: .8rem;
+  background: inherit;
+  border-left: inherit;
+  border-top: inherit;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.heading, .heading button, .actions, .actions a, .actions button {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.heading {
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 545;
+}
+.heading button {
+  margin-left: auto;
+  margin-right: -.7rem;
+  color: var(--muted);
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+}
+.bubble p {
+  /* Keep Next fact in place as the text changes. */
+  min-height: 4lh;
+  margin-block: .08rem .65rem;
+  animation: reveal .22s var(--ease);
+}
+.actions {
+  justify-content: space-between;
+  padding-top: .2rem;
+  border-top: 1px solid var(--border-main);
+  font-size: .79rem;
+  font-weight: 450;
+}
+.actions a, .actions button {
+  min-height: 2.75rem;
+  gap: .25rem;
+  border-radius: .3rem;
+}
+.actions a { color: var(--muted); }
+.actions button { font-weight: 540; gap: .4rem; white-space: nowrap; }
+.actions button svg { transition: rotate .35s var(--spring); }
+.bubble :is(button, a)[data-pressed] { color: var(--accent); }
+.actions button[data-pressed] svg { rotate: 90deg; }
+@media (hover: hover) {
+  .trigger:hover .hint { translate: 3px -2px; }
+  .bubble :is(button, a):hover { color: var(--accent); }
+  .actions button:hover svg { rotate: 90deg; }
+}
+@keyframes appear { from { opacity: 0; transform: translateY(-4px) scale(.97); } }
+@keyframes reveal { from { opacity: .2; transform: translateY(2px); } }
+
+@media (56rem <= width <= 74rem) {
+  .avatar { --tip: calc(100% - 1.6rem); left: auto; right: 0; }
+  .hint { left: auto; right: 1.6rem; flex-direction: row-reverse; rotate: 5deg; }
+  .hint svg { transform: scaleX(-1); }
+  .bubble { left: auto; right: 0; width: min(20rem, 31vw); padding-inline: .85rem; }
+}
+@media (width < 56rem) {
+  .avatar { --tip: 1.35rem; top: -4.1rem; left: 0; width: 2.875rem; }
+  .hint { left: calc(100% + .6rem); bottom: 25%; font-size: .92rem; }
+  .hint svg { width: 1.85rem; translate: 0 .1rem; transform: rotate(46deg); }
+}
+@media (width < 23rem) {
+  .hint { left: calc(100% + .4rem); font-size: .83rem; }
+  .hint svg { width: 1.4rem; stroke-width: 2.5; }
+  .actions { font-size: .76rem; }
+  .bubble { padding-inline: .85rem; }
+}
+@media (height < 23rem) {
+  .bubble { padding-block: .125rem; line-height: 1.4; font-size: .875rem; }
+  .bubble p { margin-bottom: .25rem; }
+}
