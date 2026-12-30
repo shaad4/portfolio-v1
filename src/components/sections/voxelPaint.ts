@@ -1,8 +1,6 @@
-import { colors, height, noise, silhouette, type Block, type Material } from './backwaterWorld';
+import { backdrop, colors, height, horizon, noise, silhouette, unit, type Block, type Material, type Target } from './backwaterWorld';
 
-export type Gap = { id: string; x: number; y: number; progress: number };
 type Brush = CanvasRenderingContext2D;
-const horizon = 340;
 
 function sky(ctx: Brush, width: number, night: boolean) {
   const light = ctx.createLinearGradient(0, 0, 0, horizon);
@@ -156,30 +154,33 @@ export function painter(ctx: Brush, blocks: Block[], night: boolean) {
   background.height = height;
   sky(background.getContext('2d')!, background.width, night);
   const sprites = new Map<string, HTMLCanvasElement>();
-  function paint(missing: ReadonlyMap<string, Gap>) {
+  function paint(missing: ReadonlyMap<string, Target>) {
     ctx.clearRect(0, 0, background.width, height);
     ctx.drawImage(background, 0, 0);
     for (const gap of missing.values()) {
       if (!gap.id.startsWith('sky/')) continue;
-      const x = gap.x - 16, y = gap.y - 16;
-      ctx.globalAlpha = 1 - gap.progress;
-      ctx.fillStyle = night ? '#0e193baf' : '#1f4c6f82';
-      ctx.fillRect(x, y, 32, 32);
-      ctx.fillRect(x, y, 32, 7);
-      ctx.fillRect(x, y + 7, 5, 25);
-      ctx.fillStyle = '#ffffff70';
-      ctx.fillRect(x, y + 31, 32, 2);
-      ctx.globalAlpha = 1;
+      const x = gap.x - unit / 2, y = gap.y - unit / 2;
+      const water = gap.y >= horizon;
+      const open = (dx: number, dy: number) => missing.has(backdrop(gap.x + dx, gap.y + dy).id);
+      ctx.fillStyle = night ? '#0e193baa' : '#1f4c6f82';
+      ctx.fillRect(x, y, unit, unit);
+      if (!open(0, -unit)) ctx.fillRect(x, y, unit, 9);
+      if (!open(-unit, 0)) ctx.fillRect(x, y, 6, unit);
+      ctx.fillStyle = water ? '#c5f4ffad' : '#ffffff70';
+      if (!open(0, unit)) ctx.fillRect(x, y + unit - 2, unit, 2);
+      if (water) {
+        const ripple = Math.floor(noise(x, y) * 12);
+        ctx.fillRect(x + 7, y + 11 + ripple, 11, 2);
+        ctx.fillRect(x + 21, y + 23 - ripple, 6, 2);
+      }
     }
     let beacon: Block | undefined;
     for (const block of blocks) {
       const { id, x, y, shade, material, neighbors } = block;
-      const gap = missing.get(id);
-      if (gap?.progress === 0) continue;
+      if (missing.has(id)) continue;
       if (neighbors.length === 3 && neighbors.every(key => !missing.has(key))) continue;
       const tag = material + shade;
       if (!sprites.has(tag)) sprites.set(tag, sprite(material, night, shade));
-      if (gap) ctx.globalAlpha = gap.progress;
       ctx.drawImage(sprites.get(tag)!, x - 24, y - 9);
       if (neighbors.some(key => missing.has(key))) {
         // Freshly exposed faces are in shadow until their neighbour returns.
@@ -198,7 +199,6 @@ export function painter(ctx: Brush, blocks: Block[], night: boolean) {
         ctx.fillStyle = light;
         ctx.fillRect(x - 62, y - 42, 124, 124);
       }
-      if (gap) ctx.globalAlpha = 1;
     }
     if (beacon) {
       const x = beacon.x - 8, y = beacon.y + 14;

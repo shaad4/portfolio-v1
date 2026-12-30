@@ -2,6 +2,7 @@
 // and (-16, 12). Each voxel is 32 pixels tall, with a 48 × 18 diamond top.
 export const unit = 32;
 export const height = 16 * unit;
+export const horizon = 340;
 
 export const colors = {
   grass: '#96b875', earth: '#996f50', stone: '#8e989c', sand: '#e8cd9d',
@@ -10,11 +11,9 @@ export const colors = {
   red: '#c85646', slate: '#545863', glass: '#709ba5', lantern: '#ffd480',
 };
 export type Material = keyof typeof colors;
-export type Block = {
-  id: string;
+export type Target = { id: string; x: number; y: number };
+export type Block = Target & {
   depth: number;
-  x: number;
-  y: number;
   material: Material;
   shade: number;
   plant?: 'fern' | 'flower';
@@ -144,6 +143,20 @@ function bank(width: number, west: boolean): Block[] {
 
 export function landscape(width: number) {
   return [...bank(width, true), ...bank(width, false)];
+}
+
+export function backdrop(x: number, y: number): Target {
+  const col = Math.floor(x / unit), row = Math.floor(y / unit);
+  return { id: 'sky/' + col + '/' + row, x: (col + .5) * unit, y: (row + .5) * unit };
+}
+
+// The painter only needs the three faces towards the camera. A blast can
+// also travel through the three opposite faces, but never between banks.
+export function adjacent(block: Block) {
+  const [bank, ...coordinates] = block.id.split('/');
+  const [x, z, y] = coordinates.map(Number);
+  return [...block.neighbors, [bank, x - 1, z, y].join('/'),
+    [bank, x, z - 1, y].join('/'), [bank, x, z, y - 1].join('/')];
 }
 
 // Relative to the centre of a projected block, including its two visible sides.
