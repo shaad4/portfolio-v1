@@ -27,7 +27,7 @@ Open [localhost:3000](http://localhost:3000). The site uses the Next.js App Rout
 - Interface sounds are enabled on the first gesture. The speaker button saves a mute preference locally. Clicks, kicks and block breaks use short Web Audio effects.
 - Profile and project links reveal destination icons on hover or keyboard focus.
 - Select the football to play a five-shot penalty shootout. Tap a target or move between targets with the arrow keys and shoot with Space or Enter.
-- In the Kerala footer, tap the houseboat to sail or the lighthouse to switch scenes. Hold anywhere for about half a second to break blocks, or press firmly on a pressure-sensitive device. Space and Enter trigger the effect from the keyboard. Scrolling cancels a hold.
+- In the Kerala footer, tap the houseboat to sail or the lighthouse to switch scenes. Hold anywhere for about half a second to break blocks, or press firmly on a pressure-sensitive device. Space and Enter trigger the effect from the keyboard. Scrolling cancels a hold. A completed break triggers a short pulse where the browser supports vibration. Reduced motion skips the flying fragments and vibration.
 - Reduced motion keeps the keeper still during each shot and replaces flying debris with a brief change to the terrain.
 
 ### GitHub activity

@@ -9,10 +9,19 @@ const firmPressure = .75;
 
 type Point = { x: number; y: number };
 
+function vibrate() {
+  try {
+    navigator.vibrate?.(24);
+  } catch {
+    // Some embedded browsers expose the API but block it at runtime.
+  }
+}
+
 export function BlockBurst({ onTap }: { onTap: (point: Point) => void }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const frame = useRef(0);
-  const press = useRef<(Point & { id: number }) | null>(null);
+  const press = useRef<(Point & { id: number; firm: boolean }) | null>(null);
+  const pendingPulse = useRef<number | null>(null);
 
   useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
@@ -32,6 +41,12 @@ export function BlockBurst({ onTap }: { onTap: (point: Point) => void }) {
     function burst() {
       press.current = null;
       window.dispatchEvent(new Event('portfolio:burst'));
+      if (!reduced) {
+        // A first touch can unlock vibration only on release.
+        if (pointer !== undefined && navigator.userActivation?.hasBeenActive === false) {
+          pendingPulse.current = pointer;
+        } else vibrate();
+      }
       const pieces = fragments(layer, x, y, size / 480);
       const begin = performance.now();
       function render(now: number) {
@@ -44,8 +59,8 @@ export function BlockBurst({ onTap }: { onTap: (point: Point) => void }) {
       render(begin);
     }
 
-    if (pointer === undefined) return burst();
-    press.current = { id: pointer, x, y };
+    if (pointer === undefined || duration === 0) return burst();
+    press.current = { id: pointer, x, y, firm: duration < holdTime };
     const begin = performance.now();
     function charge(now: number) {
       const progress = (now - begin) / duration;
@@ -57,6 +72,7 @@ export function BlockBurst({ onTap }: { onTap: (point: Point) => void }) {
   }
 
   function cancel(event: PointerEvent<HTMLButtonElement>) {
+    if (pendingPulse.current === event.pointerId) pendingPulse.current = null;
     if (press.current?.id !== event.pointerId) return;
     press.current = null;
     cancelAnimationFrame(frame.current);
@@ -72,16 +88,20 @@ export function BlockBurst({ onTap }: { onTap: (point: Point) => void }) {
         event.currentTarget.setPointerCapture(event.pointerId);
         // Some touchscreens report maximum pressure for every contact, even a tap.
         const firm = event.pressure >= firmPressure;
-        const immediate = firm && event.pointerType !== 'touch';
-        start(event.clientX, event.clientY, immediate ? undefined : event.pointerId, firm ? 185 : holdTime);
+        const duration = event.pointerType === 'touch' ? 185 : 0;
+        start(event.clientX, event.clientY, event.pointerId, firm ? duration : holdTime);
       }}
       onPointerMove={event => {
         const point = press.current;
         if (point?.id !== event.pointerId) return;
         if (Math.hypot(event.clientX - point.x, event.clientY - point.y) > 14) cancel(event);
-        else if (event.pressure >= firmPressure) start(point.x, point.y);
+        else if (!point.firm && event.pressure >= firmPressure) start(point.x, point.y, point.id, 0);
       }}
       onPointerUp={event => {
+        if (pendingPulse.current === event.pointerId) {
+          pendingPulse.current = null;
+          vibrate();
+        }
         const point = press.current;
         if (point?.id !== event.pointerId) return;
         cancel(event);
