@@ -1,0 +1,88 @@
+'use client';
+
+import { useEffect, useRef, type PointerEvent } from 'react';
+import { drawBurst, drawCracks, fragments } from './blockEffects';
+import styles from './BlockBurst.module.css';
+
+const holdTime = 520;
+
+export function BlockBurst() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const frame = useRef(0);
+  const press = useRef<{ id: number; x: number; y: number } | null>(null);
+
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
+  function start(x: number, y: number, pointer?: number) {
+    const layer = canvas.current!;
+    const ctx = layer.getContext('2d');
+    if (!ctx) return;
+    cancelAnimationFrame(frame.current);
+    const bounds = layer.parentElement!.getBoundingClientRect();
+    const size = layer.offsetWidth;
+    layer.style.left = x - bounds.left + 'px';
+    layer.style.top = y - bounds.top + 'px';
+    layer.width = layer.height = Math.round(size * Math.min(devicePixelRatio, 2));
+    ctx.setTransform(layer.width / 480, 0, 0, layer.height / 480, layer.width / 2, layer.height * .6);
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function burst() {
+      press.current = null;
+      window.dispatchEvent(new Event('portfolio:burst'));
+      const pieces = fragments(layer, x, y, size / 480);
+      const begin = performance.now();
+      function render(now: number) {
+        const time = Math.max(0, now - begin) / (reduced ? 550 : 1350);
+        ctx!.clearRect(-240, -288, 480, 480);
+        if (time >= 1) return;
+        drawBurst(ctx!, pieces, time, reduced);
+        frame.current = requestAnimationFrame(render);
+      }
+      render(begin);
+    }
+
+    if (pointer === undefined) return burst();
+    press.current = { id: pointer, x, y };
+    const begin = performance.now();
+    function charge(now: number) {
+      const progress = (now - begin) / holdTime;
+      if (progress >= 1) return burst();
+      drawCracks(ctx!, progress);
+      frame.current = requestAnimationFrame(charge);
+    }
+    charge(begin);
+  }
+
+  function cancel(event: PointerEvent<HTMLButtonElement>) {
+    if (press.current?.id !== event.pointerId) return;
+    press.current = null;
+    cancelAnimationFrame(frame.current);
+    canvas.current!.width = 1;
+  }
+
+  return (
+    <button type="button" className={styles.terrain} data-silent=""
+      aria-label="Hold to break blocks in the Kerala backwaters"
+      onContextMenu={event => event.preventDefault()}
+      onPointerDown={event => {
+        if (event.button !== 0 || !event.isPrimary) return;
+        event.currentTarget.setPointerCapture(event.pointerId);
+        start(event.clientX, event.clientY, event.pressure >= .75 ? undefined : event.pointerId);
+      }}
+      onPointerMove={event => {
+        const point = press.current;
+        if (point?.id !== event.pointerId) return;
+        if (Math.hypot(event.clientX - point.x, event.clientY - point.y) > 14) cancel(event);
+        else if (event.pressure >= .75) start(point.x, point.y);
+      }}
+      onPointerUp={cancel} onPointerCancel={cancel} onLostPointerCapture={cancel}
+      onClick={event => {
+        // Keyboard and assistive activation don't require a timed hold.
+        if (event.detail !== 0) return;
+        const box = event.currentTarget.getBoundingClientRect();
+        start(box.left + box.width * .5, box.top + box.height * .68);
+      }}>
+      <canvas ref={canvas} width={1} height={1} aria-hidden />
+    </button>
+  );
+}

@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import { ArrowUp, Box, Mail, Moon, Sailboat, Sun } from 'lucide-react';
+import { BlockBurst } from './BlockBurst';
 import styles from './Backwaters.module.css';
 
 export function Backwaters() {
@@ -42,6 +43,7 @@ export function Backwaters() {
         <div className={styles.boat}>
           <Image src="/kettuvallam.webp" width={540} height={180} alt="" unoptimized draggable={false} />
         </div>
+        <BlockBurst />
       </div>
     </footer>
   );
