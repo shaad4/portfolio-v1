@@ -20,9 +20,9 @@ function sky(ctx: Brush, width: number, night: boolean) {
       ctx.fillRect(Math.floor(width * noise(i, 1)), Math.floor(54 + noise(i, 2) * 212), size, size);
     }
   }
-  ctx.fillStyle = night ? '#e3ecff' : '#fff9d6';
-  ctx.shadowColor = night ? '#c2d6ff88' : '#ffdc8c';
-  ctx.shadowBlur = 68;
+  ctx.fillStyle = night ? '#e3ecff' : '#fff8d6';
+  ctx.shadowColor = night ? '#c2d6ffbb' : '#ffbd5c';
+  ctx.shadowBlur = 50;
   ctx.fillRect(center - 31, 176, 62, 62);
   ctx.shadowBlur = 0;
 
@@ -33,6 +33,15 @@ function sky(ctx: Brush, width: number, night: boolean) {
     ctx.fillRect(x - 90 * size, y, 176 * size, 14 * size);
     ctx.fillRect(x - 47 * size, y - size * 15, 68 * size, size * 15);
     ctx.fillRect(x + 102 * size, y + 4, 29 * size, 10 * size);
+  }
+  if (!night) {
+    // Two tiny, stepped gulls.
+    ctx.fillStyle = '#647b8a';
+    for (const [x, y] of [[center - 137, 202], [center - 92, 187]]) {
+      ctx.fillRect(x, y, 8, 4);
+      ctx.fillRect(x + 8, y + 4, 8, 4);
+      ctx.fillRect(x + 16, y, 8, 4);
+    }
   }
   const hills = night ? ['#516280', '#3a516c', '#2b4056'] : ['#c1d4d3', '#9bbcb7', '#779e94'];
   hills.forEach((color, i) => {
@@ -93,7 +102,10 @@ function sprite(material: Material, night: boolean, shade: number) {
       if (kind === 'leaves' || kind === 'tips') grain = coarse * .33 + fine * .15;
       if (kind === 'grass' || kind === 'earth') grain = fine * .13 + coarse * .24;
       if (kind === 'plaster' || kind === 'red' || kind === 'slate') grain *= .45;
-      if (kind === 'palm' || kind === 'timber') grain += noise(u, 1) * .18 - .1;
+      if (kind === 'palm' || kind === 'timber' || kind === 'door') grain += noise(u, 1) * .18 - .1;
+      if (kind === 'door') {
+        color = u >= 11 && u <= 12 && v >= 12 && v <= 13 ? '#ffca68' : colors.timber;
+      }
       if (kind === 'roof' || kind === 'ridge' || kind === 'planks') {
         grain += v % 5 === 0 ? -.16 : v % 5 === 1 ? .06 : 0;
       }
@@ -159,6 +171,7 @@ export function painter(ctx: Brush, blocks: Block[], night: boolean) {
       ctx.fillRect(x, y + 31, 32, 2);
       ctx.globalAlpha = 1;
     }
+    let beacon: Block | undefined;
     for (const block of blocks) {
       const { id, x, y, shade, material, neighbors } = block;
       const gap = missing.get(id);
@@ -177,14 +190,32 @@ export function painter(ctx: Brush, blocks: Block[], night: boolean) {
         ctx.restore();
       }
       if (block.plant) plant(ctx, block, night);
-      if (night && material === 'lantern' && id === 'e/0/1/8') {
-        const glow = ctx.createRadialGradient(x, y + 16, 0, x, y + 16, 96);
-        glow.addColorStop(0, '#ffd38dbb');
-        glow.addColorStop(1, '#ffb84300');
-        ctx.fillStyle = glow;
-        ctx.fillRect(x - 96, y - 80, 192, 192);
+      if (night && id === 'e/0/1/8') beacon = block;
+      if (night && material === 'glass') {
+        const light = ctx.createRadialGradient(x, y + 20, 0, x, y + 20, 62);
+        light.addColorStop(0, '#ffbe686b');
+        light.addColorStop(1, '#ff9a3100');
+        ctx.fillStyle = light;
+        ctx.fillRect(x - 62, y - 42, 124, 124);
       }
       if (gap) ctx.globalAlpha = 1;
+    }
+    if (beacon) {
+      const x = beacon.x - 8, y = beacon.y + 14;
+      const glow = ctx.createRadialGradient(x, y, 0, x, y, 102);
+      glow.addColorStop(0, '#ffe4a38f');
+      glow.addColorStop(1, '#ffb84300');
+      ctx.fillStyle = glow;
+      ctx.fillRect(x - 102, y - 102, 204, 204);
+      const length = background.width * .24;
+      const beam = ctx.createLinearGradient(x - length, 0, x, 0);
+      beam.addColorStop(0, '#fff4c600');
+      beam.addColorStop(1, '#ffe2a873');
+      ctx.fillStyle = beam;
+      for (let d = 0; d < length; d += 16) {
+        const step = Math.floor(d / 48) * 4;
+        ctx.fillRect(x - d - 16, y - 8, 16, 16 + step * 2);
+      }
     }
   }
   return paint;

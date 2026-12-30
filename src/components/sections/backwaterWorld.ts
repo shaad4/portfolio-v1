@@ -5,7 +5,7 @@ export const height = 16 * unit;
 
 export const colors = {
   grass: '#96b875', earth: '#996f50', stone: '#8e989c', sand: '#e8cd9d',
-  leaves: '#5b935c', tips: '#87ae64', palm: '#9f7146', timber: '#855336',
+  leaves: '#5b935c', tips: '#87ae64', palm: '#9f7146', timber: '#855336', door: '#986438',
   planks: '#b78252', plaster: '#fff1d6', roof: '#bf6142', ridge: '#dc8053',
   red: '#c85646', slate: '#545863', glass: '#709ba5', lantern: '#ffd480',
 };
@@ -80,9 +80,11 @@ function bank(width: number, west: boolean): Block[] {
         put(x, z, 0, 'grass');
         for (const y of [1, 2, 3]) {
           const frame = x === -3 || x === 1;
-          const door = x === -1 && z === -1;
+          const door = x === -1 && z === -1 && y < 3;
           const window = y === 2 && (!frame || z === -2);
-          put(x, z, y, door ? 'timber' : window ? 'glass' : 'plaster');
+          const post = frame && z !== -2;
+          const wall = post ? 'timber' : window ? 'glass' : 'plaster';
+          put(x, z, y, door ? (y === 2 ? 'door' : 'timber') : wall);
         }
       }
     }
@@ -93,7 +95,8 @@ function bank(width: number, west: boolean): Block[] {
     }
     coconut(-5, -1, 8, narrow ? 0 : -1);
     if (span > 66) coconut(-9, 1, 6, 1);
-    for (let x = 1; x <= 3; x++) put(x, 1, 0, 'planks');
+    put(-1, 0, 0, 'planks');
+    for (let x = -1; x <= 3; x++) put(x, 1, 0, 'planks');
     for (let z = 1; z <= 6; z++) put(3, z, 0, 'planks');
   } else {
     // A striped coastal beacon with a stone footing and an overhanging cap.
@@ -105,6 +108,7 @@ function bank(width: number, west: boolean): Block[] {
       }
     }
     put(0, 1, 1, 'timber');
+    put(0, 1, 2, 'door');
     put(0, 1, 4, 'glass');
     put(0, 0, 10, 'red');
     coconut(narrow ? 4 : 5, 0, 7, narrow ? 0 : 1);
@@ -120,11 +124,20 @@ function bank(width: number, west: boolean): Block[] {
     if (screenX < -24 || screenX > width + 24 || screenY > height + 9) continue;
     const neighbors = [id(x, z, k + 1), id(x + 1, z, k), id(x, z + 1, k)].filter(s => fields.has(s));
     const covered = fields.has(id(x, z, k + 1));
-    const shadow = fields.has(id(x, z - 1, k + 1)) || fields.has(id(x + 1, z - 1, k + 2));
-    const plant = material === 'grass' && !covered && noise(z + 3, x) > .86
+    // Trace towards the sun to cast stepped shadows from the eaves and palms.
+    let shadow = false;
+    if (!covered) {
+      for (let step = 1; step <= 11 - k; step++) {
+        if (fields.has(id(x - Math.round(step * .45), z - step, k + step))) {
+          shadow = true;
+          break;
+        }
+      }
+    }
+    const plant = material === 'grass' && !covered && noise(z + 3, x) > .84
       ? noise(z, x) > .67 ? 'flower' : 'fern' : undefined;
     blocks.push({ id: key, depth: x + z + k, x: screenX, y: screenY, material, plant, neighbors,
-      shade: covered && k <= 0 ? .32 : shadow ? .12 : 0 });
+      shade: covered && k <= 0 ? .32 : shadow ? .18 : 0 });
   }
   return blocks.sort((a, b) => a.depth - b.depth);
 }
