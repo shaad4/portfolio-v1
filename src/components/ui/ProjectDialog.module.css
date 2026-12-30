@@ -39,8 +39,7 @@
   box-shadow: 0 1px 5px #0002;
   transition: transform .36s var(--spring);
 }
-.close:hover { transform: rotate(8deg) scale(1.08); }
-.close:active { transform: scale(.92); }
+.close:is(:active, [data-pressed]) { transform: scale(.92); }
 @keyframes slide { from { opacity: 0; transform: var(--start); } }
 @keyframes exit { to { opacity: 0; transform: var(--start); } }
 @keyframes fade { from { opacity: 0; } }
@@ -69,7 +68,7 @@
     padding: .5rem .5rem calc(.75rem + env(safe-area-inset-bottom));
     mask-image: linear-gradient(transparent, black .5rem);
   }
-  .dialog:not(:has(.grip:active)) { transition: translate .28s var(--ease); }
+  .dialog:not(:has(.grip:is(:active, [data-pressed]))) { transition: translate .28s var(--ease); }
   .controls {
     position: relative;
     top: 0;
@@ -101,4 +100,8 @@
     color: var(--secondary);
     box-shadow: none;
   }
+}
+
+@media (hover: hover) {
+  .close:hover:not(:active) { transform: rotate(8deg) scale(1.08); }
 }

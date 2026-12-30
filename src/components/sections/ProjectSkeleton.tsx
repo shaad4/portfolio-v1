@@ -22,7 +22,7 @@ export function ProjectSkeleton({ preview = false }: { preview?: boolean }) {
           </div>
           <div className={`${styles.tags} py-1`}>
             {[12, 15, 19, 10].map(width => (
-              <span className="skeleton mr-3 h-3" key={width} style={{ width: width + '%' }} />
+              <span className="skeleton h-3" key={width} style={{ width: width + '%' }} />
             ))}
           </div>
           <div className="flex h-12 items-center justify-between border-t border-[var(--border-main)]">

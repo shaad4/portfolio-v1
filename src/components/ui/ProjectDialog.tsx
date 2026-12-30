@@ -46,6 +46,7 @@ export function ProjectDialog({ children }: { children: ReactNode }) {
         <div className={styles.controls}>
           <div
             className={styles.grip}
+            data-pressable
             aria-hidden="true"
             onPointerDown={event => {
               if (!event.isPrimary) return;
