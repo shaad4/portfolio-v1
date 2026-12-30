@@ -1,0 +1,50 @@
+import { ActivitySkeleton } from '@/components/sections/ActivitySkeleton';
+import activity from '@/components/sections/GithubGraph.module.css';
+import gallery from '@/components/sections/Projects.module.css';
+import styles from './page.module.css';
+
+export default function LoadingPortfolio() {
+  return (
+    <div className={styles.portfolio} role="status">
+      <span className="sr-only">Loading portfolio</span>
+      <div aria-hidden="true" className="relative">
+        <span className="skeleton absolute -top-14 size-9 rounded-full min-[56rem]:top-0 min-[56rem]:-left-14 max-[74rem]:min-[56rem]:left-auto max-[74rem]:min-[56rem]:right-0" />
+        <div className="grid gap-3 pt-1">
+          <span className="skeleton h-5 w-44" />
+          <span className="skeleton h-3.5 w-40" />
+        </div>
+        <div className="mt-6 grid gap-3">
+          <span className="skeleton h-3.5 w-[93%]" />
+          <span className="skeleton h-3.5 w-2/3" />
+          <span className="skeleton mt-4 h-3.5" />
+          <span className="skeleton h-3.5 w-[94%]" />
+          <span className="skeleton h-3.5 w-[73%]" />
+        </div>
+        <div className="mt-7 flex items-center gap-5">
+          <span className="skeleton h-10 w-36 rounded-lg" />
+          <span className="skeleton h-3 w-20" />
+        </div>
+        <div className="mt-8 flex flex-wrap gap-5 min-[56rem]:mt-14 min-[56rem]:flex-col">
+          <span className="skeleton h-3.5 w-16" />
+          <span className="skeleton order-last h-3.5 w-56 min-[56rem]:order-none" />
+          <span className="skeleton h-3.5 w-16" />
+          <span className="skeleton h-3.5 w-16" />
+        </div>
+      </div>
+      <div className={styles.content} aria-hidden="true">
+        <div className={`${styles.tabs} h-10 items-center`}>
+          {[16, 19, 16, 17].map((width, i) => (
+            <span key={i} className={i ? 'skeleton mx-2 h-4' : 'skeleton h-9 rounded-lg'} style={{ width: width + '%' }} />
+          ))}
+        </div>
+        <div className={gallery.gallery}>
+          {Array.from({ length: 5 }, (_, i) => (
+            <div className={gallery.project} key={i}><span className="skeleton h-full rounded-xl" /></div>
+          ))}
+          <span className="skeleton col-start-2 row-start-5 rounded-xl" />
+        </div>
+        <div className={activity.activity}><ActivitySkeleton /></div>
+      </div>
+    </div>
+  );
+}
