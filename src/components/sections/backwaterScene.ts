@@ -1,7 +1,7 @@
 import { height, landscape, silhouette, unit } from './backwaterWorld';
 import { painter, type Gap } from './voxelPaint';
 
-const repairDelay = 3500;
+const repairDelay = 10_000;
 
 export function backwaterScene(canvas: HTMLCanvasElement) {
   const face = new Path2D(silhouette);
