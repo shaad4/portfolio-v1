@@ -54,13 +54,12 @@
     grid-template-columns: 31% minmax(0, 1fr);
   }
 }
-@container (max-width: 435px) {
-  .tabs { justify-content: space-between; gap: .1rem; margin-inline: -.25rem; margin-bottom: 1rem; }
-  .tabs button { padding-inline: .5rem; gap: .29rem; font-size: .8375rem; min-height: 2.65rem; }
-  .tabs button svg { width: 15px; }
-}
-@container (max-width: 330px) {
-  .tabs button { padding-inline: .45rem; }
+@media (max-width: 36rem) {
+  .portfolio { gap: 1.65rem; }
+  .tabs { justify-content: space-between; gap: .3rem; border-bottom: 1px solid var(--border-main); margin-bottom: 1rem; }
+  .tabs::before { top: auto; bottom: -1px; height: 2px; background: var(--text-main); }
+  .tabs button { padding-inline: .25rem; font-size: .91rem; min-height: 2.9rem; }
+  .tabs button[aria-selected=true] { font-weight: 550; }
   .tabs button svg { display: none; }
 }
 

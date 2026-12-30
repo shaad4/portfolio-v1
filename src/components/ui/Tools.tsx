@@ -14,9 +14,20 @@ function LocalTime() {
   const [time, setTime] = useState('');
   useEffect(() => {
     const update = () => setTime(clock.format(new Date()));
-    update();
-    const timer = setInterval(update, 1000);
-    return () => clearInterval(timer);
+    const compact = window.matchMedia('(max-width: 36rem)');
+    let timer: number | undefined;
+    function sync() {
+      window.clearInterval(timer);
+      if (compact.matches) return;
+      update();
+      timer = window.setInterval(update, 1000);
+    }
+    sync();
+    compact.addEventListener('change', sync);
+    return () => {
+      compact.removeEventListener('change', sync);
+      window.clearInterval(timer);
+    };
   }, []);
   return (
     <span className={styles.time} title="Local time in Kerala, India">
