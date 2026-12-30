@@ -14,7 +14,7 @@ function LocalTime() {
   const [time, setTime] = useState('');
   useEffect(() => {
     const update = () => setTime(clock.format(new Date()));
-    const compact = window.matchMedia('(max-width: 36rem)');
+    const compact = window.matchMedia('(width < 56rem)');
     let timer: number | undefined;
     function sync() {
       window.clearInterval(timer);
