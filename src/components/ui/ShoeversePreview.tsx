@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import { SkeletonImage } from '@/components/ui/SkeletonImage';
 import { Check, ShoppingBag } from 'lucide-react';
 import { useId, useState } from 'react';
 import styles from './ShoeversePreview.module.css';
@@ -28,7 +28,7 @@ export function ShoeversePreview() {
       <div className={styles.display}>
         <div className={styles.stage}>
           <span aria-hidden="true">01</span>
-          <Image className={styles.shoe} src="/projects/stride-studio.webp" width={1140} height={760}
+          <SkeletonImage className={styles.shoe} src="/projects/stride-studio.webp" width={1140} height={760}
             sizes="(max-width: 32rem) 76vw, 340px" alt={`${color} and silver mesh runner with a sculpted white sole`} />
         </div>
         <div className={styles.panel}>

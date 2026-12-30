@@ -1,5 +1,5 @@
 import { LinkIcon } from '@/components/ui/LinkIcon';
-import Image from 'next/image';
+import { SkeletonImage } from '@/components/ui/SkeletonImage';
 import Link from 'next/link';
 import { ArrowRight, MoveUpRight } from 'lucide-react';
 import { projects } from '@/data/portfolioData';
@@ -31,7 +31,7 @@ export function Projects({ list = false, onAbout }: { list?: boolean; onAbout?: 
       {!list && onAbout && (
         <button type="button" onClick={onAbout} className={styles.postcard}>
           <span className={styles.photo}>
-            <Image src="/kerala.webp" alt="" width={1152} height={576} sizes="192px" />
+            <SkeletonImage src="/kerala.webp" alt="" width={1152} height={576} sizes="192px" />
             <span>Kerala, India</span>
           </span>
           <span className={styles.postmark} aria-hidden="true">IN · KL</span>

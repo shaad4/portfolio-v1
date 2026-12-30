@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
+import { SkeletonImage } from '@/components/ui/SkeletonImage';
 import {
   CalendarDays, Check, CircleCheck, ClipboardList, House, MessageSquare,
   Palette, Settings, Smartphone, Undo2, Users, Zap,
@@ -39,7 +39,7 @@ export function GrovenDashboard() {
       <div className={styles.workspace}>
         <div className={styles.sidebar} aria-hidden="true">
           <div className={styles.brand}>
-            <Image src="/groven-icon.png" width={32} height={32} alt="" />
+            <SkeletonImage src="/groven-icon.png" width={32} height={32} alt="" />
             <span>Groven<small>Workspace</small></span>
           </div>
           {navigation.map(({ label, icon: Icon }) => (

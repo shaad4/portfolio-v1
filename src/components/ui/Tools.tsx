@@ -21,9 +21,11 @@ function LocalTime() {
   return (
     <span className={styles.time} title="Local time in Kerala, India">
       <span>Kerala</span>
-      <time dateTime={time || undefined}>
-        {Array.from(time || '--:--:--', (digit, i) => <span key={i}><span key={digit}>{digit}</span></span>)}
-      </time>
+      {time ? (
+        <time dateTime={time}>
+          {Array.from(time, (digit, i) => <span key={i}><span key={digit}>{digit}</span></span>)}
+        </time>
+      ) : <i aria-hidden="true" className="skeleton w-14 h-3 self-center" />}
     </span>
   );
 }

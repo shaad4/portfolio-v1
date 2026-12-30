@@ -20,6 +20,8 @@
 }
 
 .photo {
+  --skeleton-highlight: #ffffff2b;
+  background-color: inherit;
   z-index: -1;
   object-fit: cover;
   transition: transform .75s var(--ease);
