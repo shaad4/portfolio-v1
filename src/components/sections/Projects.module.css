@@ -38,8 +38,8 @@
   color: var(--text-main);
   box-shadow: 0 1px 12px #0001;
   border-radius: 7px;
-  opacity: 0;
-  transform: translateY(5px);
+  opacity: var(--label-opacity, 0);
+  transform: translateY(var(--label-shift, 5px));
   transition: opacity .2s, transform .32s var(--ease);
   font-size: .8125rem;
 }
@@ -47,9 +47,9 @@
 .caption p { color: var(--secondary); }
 .gallery .caption p { font-size: .75rem; }
 .arrow, .invite svg { margin-left: auto; }
-.gallery .open:is(:hover, :focus-visible) .caption, .postcard:is(:hover, :focus-visible) .invite {
-  opacity: 1;
-  transform: none;
+.gallery .open:focus-visible, .postcard:focus-visible { --label-opacity: 1; --label-shift: 0px; }
+@media (hover: hover) {
+  .gallery .open:hover, .postcard:hover { --label-opacity: 1; --label-shift: 0px; }
 }
 
 .postcard {

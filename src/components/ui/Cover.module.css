@@ -88,6 +88,8 @@
   align-items: center;
   position: absolute;
   bottom: 13%;
+  opacity: calc(1 - var(--label-opacity, 0));
+  transition: opacity .15s;
   padding: 1.9cqw 4cqw;
   font-size: 5.3cqw;
   font-weight: 550;
