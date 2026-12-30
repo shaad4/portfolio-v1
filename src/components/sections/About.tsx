@@ -1,94 +1,74 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import type { Variants } from 'framer-motion';
+import { LinkIcon } from '@/components/ui/LinkIcon';
+import Image from 'next/image';
+import Link from 'next/link';
+import { Medal } from 'lucide-react';
 import { portfolioData } from '@/data/portfolioData';
-
-const SPRING = { type: 'spring', stiffness: 340, damping: 28 } as const;
-const ease = [0.16, 1, 0.3, 1] as [number, number, number, number];
+import styles from './About.module.css';
 
 export function About() {
-  const { bio } = portfolioData;
-
   return (
-    <section id="about" className="py-16 px-4 sm:px-8 md:px-10 max-w-[1760px] mx-auto border-t border-neutral-200 dark:border-neutral-800">
-      <div className="space-y-8">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="text-3xl sm:text-4xl font-bold tracking-tight text-[#37352f] dark:text-white"
-        >
-          About Me
-        </motion.h2>
+    <section aria-labelledby="bio" className={styles.about}>
+      <div className={styles.intro}>
+        <figure className={styles.photo}>
+          <Image src="/kerala.webp" width={1152} height={576} sizes="190px" alt="A houseboat on the Kerala backwaters at sunset" />
+          <figcaption>Home in Kerala</figcaption>
+        </figure>
+        <h2 id="bio">Hi, I’m Shaad.</h2>
+        <p>
+          I’m a full-stack engineer based in Kerala, India. I work in English and Malayalam.
+          I’m especially interested in what happens when someone uses a product for the first time.
+        </p>
+      </div>
+      <p>
+        That’s the idea behind <Link href="/work/loop" scroll={false}>Loop</Link>. I gave an AI agent a browser
+        and a simple task, like finding a contact form. Watching it try, click by click, makes it easier to
+        spot where a new visitor might get stuck.
+      </p>
+      <p>
+        I also care about when software should pause. In <Link href="/work/relay" scroll={false}>Relay</Link>,
+        I built a visual editor where a team can put a human review step between an AI draft and the
+        send button. I wrote the workflow engine in Python and deployed it on Oracle Cloud.
+      </p>
 
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: '-80px' }}
-          variants={{ show: { transition: { staggerChildren: 0.12 } } }}
-          className="space-y-5 text-lg sm:text-xl text-[#37352f] dark:text-neutral-200 leading-relaxed font-normal"
-        >
-          {/* Intro */}
-          <motion.p
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              show: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
-            } as Variants}
-            className="font-semibold text-[#37352f] dark:text-white"
-          >
-            {bio.intro}
-          </motion.p>
+      <h3>Experience &amp; education</h3>
+      <ul className={styles.history}>
+        <li>
+          <Image src="/brototype.jpg" width={38} height={38} alt="" />
+          <div>
+            <h4>Brocamp</h4>
+            <p>Self-directed software trainee</p>
+            <p>I build and deploy web apps, review code and plan work in sprints.</p>
+          </div>
+        </li>
+        <li>
+          <Image src="/calicut-university.png" width={38} height={38} alt="" />
+          <div>
+            <h4>University of Calicut <span>2022–2025</span></h4>
+            <p>Bachelor of Computer Applications</p>
+          </div>
+        </li>
+        <li>
+          <span className={styles.medal}><Medal aria-hidden="true" size={23} strokeWidth={1.65} /></span>
+          <div>
+            <h4>Codex Community Hackathon</h4>
+            <p>Third place in Calicut</p>
+          </div>
+        </li>
+      </ul>
 
-          {/* Details */}
-          <motion.p
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              show: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
-            } as Variants}
-          >
-            {bio.details}
-          </motion.p>
-
-          {/* Recently completed */}
-          <motion.p
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              show: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
-            } as Variants}
-            className="leading-relaxed"
-          >
-            <span>I recently completed and deployed </span>
-            <motion.a
-              href={bio.recentProject.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.04, y: -1 }}
-              whileTap={{ scale: 0.97 }}
-              transition={SPRING}
-              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-neutral-100 dark:bg-[#28282e] border border-neutral-300 dark:border-neutral-700 text-[#37352f] dark:text-white font-medium text-[13px] sm:text-sm hover:bg-neutral-200 dark:hover:bg-[#32323a] transition-colors shadow-sm align-middle my-0.5"
-            >
-              <img
-                src="/relay-icon.png"
-                alt="Relay Icon"
-                className="w-4 h-4 rounded-sm object-contain dark:invert"
-              />
-              <span>{bio.recentProject.name}</span>
-            </motion.a>
-            <span>{bio.recentProject.description}</span>
-          </motion.p>
-
-          {/* Closing */}
-          <motion.p
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              show: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
-            } as Variants}
-          >
-            {bio.closing}
-          </motion.p>
-        </motion.div>
+      <h3>Working with others</h3>
+      <p>
+        At the Byte-Club buildathon, I led API development for <Link href="/work/hired" scroll={false}>HireD</Link>.
+        Our five-person team built two web portals and a driver app. I documented the 21 APIs I wrote
+        and worked with teammates to connect all three interfaces.
+      </p>
+      <p>
+        I’m open to frontend, full-stack and AI engineering roles where I can work on both the interface
+        and the systems behind it.
+      </p>
+      <div className={styles.contact}>
+        <a href="#connect" aria-haspopup="dialog">Write to me <LinkIcon kind="email" /></a>
+        <a href={portfolioData.resumeUrl} target="_blank" rel="noopener">View résumé <LinkIcon kind="resume" /></a>
       </div>
     </section>
   );

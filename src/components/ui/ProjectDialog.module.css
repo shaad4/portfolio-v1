@@ -1,0 +1,85 @@
+.dialog {
+  --start: translateY(14px) scale(.97);
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(39rem, 94vw);
+  max-width: none;
+  max-height: 91dvh;
+  border: none;
+  border-radius: 1.3rem;
+  background: var(--bg-body);
+  color: var(--text-main);
+  box-shadow: 0 16px 72px #080a1230, 0 1px 5px #080a121c;
+  overscroll-behavior: contain;
+}
+.dialog[open] { animation: slide .35s var(--ease); }
+.dialog::backdrop {
+  background: #10121b55;
+  backdrop-filter: blur(7px);
+  animation: fade .25s ease-out;
+}
+.dialog[data-closing=true] { animation: exit .16s ease-in both; }
+.dialog[data-closing=true]::backdrop { animation: fade .16s ease-in reverse both; }
+.body { position: relative; padding: .5rem; }
+.controls { position: sticky; top: .65rem; z-index: 1; height: 0; }
+.grip { display: none; }
+.close {
+  position: absolute;
+  right: .65rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #161619;
+  background: #ffffffed;
+  width: 2.25rem;
+  height: 2.25rem;
+  box-shadow: 0 1px 5px #0002;
+  transition: transform .36s var(--spring);
+}
+.close:hover { transform: rotate(8deg) scale(1.08); }
+.close:active { transform: scale(.92); }
+@keyframes slide { from { opacity: 0; transform: var(--start); } }
+@keyframes exit { to { opacity: 0; transform: var(--start); } }
+@keyframes fade { from { opacity: 0; } }
+@media (max-width: 36rem) {
+  .dialog {
+    --start: translateY(32px);
+    margin-bottom: 0;
+    width: 100%;
+    max-height: 92dvh;
+    border-radius: 1.3rem 1.3rem 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .dialog:not(:has(.grip:active)) { transition: translate .28s var(--ease); }
+  .controls {
+    top: 0;
+    height: 2.75rem;
+    margin-top: -.5rem;
+    background: var(--bg-body);
+  }
+  .grip {
+    position: absolute;
+    inset: 0 15%;
+    display: grid;
+    place-items: center;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+  }
+  .grip::before {
+    content: '';
+    width: 2.5rem;
+    height: .28rem;
+    border-radius: 1rem;
+    background: color-mix(in srgb, var(--muted) 35%, transparent);
+  }
+  .close {
+    right: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: transparent;
+    color: var(--secondary);
+    box-shadow: none;
+  }
+}

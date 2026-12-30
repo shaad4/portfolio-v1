@@ -61,6 +61,7 @@ export async function sendContactEmail(payload: SendEmailPayload) {
       reply_to: payload.email,
       html: html,
     }),
+    redirect: 'error',
     signal: AbortSignal.timeout(15_000),
   });
 

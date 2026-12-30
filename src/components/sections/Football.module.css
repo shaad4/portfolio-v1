@@ -1,0 +1,176 @@
+.kick {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  top: 0;
+  left: -4rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  touch-action: manipulation;
+  user-select: none;
+}
+.kick img {
+  width: 2.5rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 .6px #85858f59, 0 3px 4px #12141a26;
+  transition: transform .4s var(--spring);
+}
+.hint {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  left: 1.75rem;
+  bottom: calc(100% + .65rem);
+  white-space: nowrap;
+  color: var(--accent);
+  font: italic 600 .99rem/1.2 "Shantell Sans", cursive;
+  letter-spacing: -.035em;
+  rotate: -7deg;
+  transition: translate .32s var(--spring);
+}
+.hint svg {
+  width: 2.45rem;
+  translate: 0 .34rem;
+  stroke-width: 1.95;
+}
+.kick:is(:hover,:focus-visible) .hint { translate: 3px -2px; }
+.kick:is(:hover,:focus-visible) img { transform: translateY(-8%) rotate(18deg); }
+.kick:active img { transform: scale(.89) rotate(-8deg); }
+
+@media (56rem <= width <= 74rem) {
+  .kick { left: auto; right: .45rem; }
+  .hint { left: auto; right: 1.7rem; flex-direction: row-reverse; rotate: 5deg; }
+  .hint svg { transform: scaleX(-1); }
+}
+@media (width < 56rem) {
+  .kick { top: -4rem; left: -.5rem; }
+  .kick img { width: 2.1rem; }
+  .hint {
+    bottom: auto;
+    left: calc(100% + .35rem);
+    font-size: .94rem;
+  }
+  .hint svg {
+    width: 1.9rem;
+    transform: rotate(46deg);
+    translate: 0 .1rem;
+    stroke-width: 2;
+  }
+}
+@media (width < 23rem) {
+  .hint { left: 100%; font-size: .82rem; gap: .15rem; }
+  .hint svg { width: 1.2rem; stroke-width: 2.9; }
+}
+
+.dialog {
+  margin: auto;
+  width: min(30rem, 95vw, max(19rem, 150dvh - 12rem));
+  max-height: calc(100dvh - 1rem);
+  max-width: none;
+  border-radius: 1.2rem;
+  background: var(--bg-body);
+  color: var(--text-main);
+  font-size: .925rem;
+  box-shadow: 0 14px 68px #080a1238;
+}
+.dialog::backdrop { background: #10172966; backdrop-filter: blur(6px); }
+.dialog > div { position: relative; padding-inline: .6rem; }
+.head {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  justify-content: space-between;
+  padding-left: .55rem;
+  font-weight: 485;
+  min-height: 3.5rem;
+}
+.head strong { font-weight: 575; font-size: 1.075rem; }
+.head button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+}
+.head button:hover { background: var(--card-hover); }
+.field {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1.5;
+  border-radius: .8rem;
+  background: #889f91 url('/pitch.svg') center / cover;
+}
+.field canvas {
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.net {
+  position: absolute;
+  display: flex;
+  left: 12.857%;
+  width: 74.286%;
+  top: 21.429%;
+  height: 34.286%;
+}
+.net button {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  cursor: crosshair;
+}
+.net button::before {
+  content: '';
+  border-radius: 50%;
+  width: 28%;
+  aspect-ratio: 1;
+  border: 2px solid white;
+  background: #fff3;
+  box-shadow: 0 1px 4px #16294040;
+}
+.net[data-charging=true] button::before, .net button[aria-disabled=true]::before { display: none; }
+.net button[aria-disabled=true]:focus-visible { outline: none; }
+.net button:focus-visible { outline: 2px dashed white; outline-offset: -2px; }
+.net button:is(:hover,:focus-visible)::before { background: white; }
+.cheer {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  padding: .44rem .88rem;
+  top: 79%;
+  left: 50%;
+  translate: -50% -50%;
+  background: #10221edb;
+  color: white;
+  border-radius: 2rem;
+  font-size: .99rem;
+  line-height: 1.25;
+  font-weight: 600;
+  pointer-events: none;
+}
+.cheer span {
+  padding-left: .65rem;
+  border-left: 1px solid #fff5;
+  font-size: .78rem;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cheer { animation: cheer .3s var(--spring); }
+}
+@keyframes cheer { from { scale: .8; opacity: 0; } }
+@media (width < 25rem), (height < 24rem) {
+  .cheer { font-size: .88rem; gap: .5rem; }
+}

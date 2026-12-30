@@ -1,0 +1,206 @@
+.activity {
+  --empty: #eceef0;
+  --low: #b8eac3;
+  --mid: #71cf8a;
+  --high: #30a454;
+  --peak: #16743c;
+  margin-top: 2.5rem;
+
+  font-size: .875rem;
+  font-weight: 400;
+  container-type: inline-size;
+}
+
+:global(.dark) .activity {
+  --empty: #2a2b2e;
+  --low: #14472b;
+  --mid: #176b3a;
+  --high: #2ca653;
+  --peak: #73d389;
+}
+
+.heading, .heading h2, .credit, .credit a {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+}
+
+.heading {
+  min-height: 2.1rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-bottom: .5rem;
+}
+
+.heading h2 { color: var(--text-main); font-size: .9375rem; }
+.credit a { min-height: 2rem; color: var(--secondary); }
+.credit a:hover { color: var(--text-main); text-decoration: underline; text-underline-offset: .22em; }
+.heading span, .months, .message { color: var(--muted, var(--secondary)); }
+
+.wrapper { position: relative; }
+.calendar { padding: .65rem 2px 5px; }
+.message { min-height: calc(clamp(7rem, 21cqi, 9rem) + 1.52rem); }
+.months {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  justify-items: center;
+  height: 1.55rem;
+  font-size: .8125rem;
+}
+
+.days {
+  display: grid;
+  grid-auto-flow: column;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  grid-template-rows: repeat(7, 1fr);
+}
+
+.days button {
+  aspect-ratio: 1;
+  width: 100%;
+  min-width: 0;
+  /* Transparent borders provide continuous hit areas while scrubbing. */
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  border-radius: 3px;
+  background-color: var(--empty);
+}
+
+.days [data-level="1"] { background-color: var(--low); }
+.days [data-level="2"] { background-color: var(--mid); }
+.days [data-level="3"] { background-color: var(--high); }
+.days [data-level="4"] { background-color: var(--peak); }
+.days button:focus-visible {
+  outline: 1.5px solid var(--text-main);
+  outline-offset: 0;
+  z-index: 1;
+}
+.wrapper:has(.hint) .days button:focus-visible { outline: none; }
+
+.cursor {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  width: max(.75rem, 1.9cqi);
+  aspect-ratio: 1;
+  border-radius: 3px;
+  border: 1.5px solid var(--text-main);
+  box-shadow: 0 0 0 1px var(--bg-body);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hint {
+  position: absolute;
+  z-index: 2;
+  top: var(--y);
+  left: clamp(0px, var(--x) - 7rem, 100% - 14rem);
+  transform: translateY(calc(-100% - .875rem));
+  width: min(14rem, 100%);
+  padding: .375rem .25rem;
+  border-radius: .375rem;
+  text-align: center;
+  font-size: .8125rem;
+  color: var(--bg-body);
+  background: var(--text-main);
+  pointer-events: none;
+}
+
+@container (max-width: 31rem) {
+  .days button { min-height: .5rem; border-radius: 1px; border-width: 0 1px 1px 0; }
+  .months { font-size: .7125rem; }
+  .wrapper:has(.hint) .months { visibility: hidden; }
+  .hint {
+    left: 0;
+    top: -.125rem;
+    transform: none;
+    width: 100%;
+    padding: 0;
+    color: var(--text-main);
+    background: transparent;
+  }
+}
+
+@container (max-width: 20rem) {
+  .months span:nth-child(odd) { visibility: hidden; }
+}
+
+@container (max-width: 25rem) {
+  .views button svg { display: none; }
+  .heading h2 { font-size: .875rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .days button { transition: transform 120ms ease; }
+  .days button:is(:hover, :focus-visible) { transform: scale(1.1); }
+  .credit a { transition: color 150ms ease; }
+}
+
+.views { display: flex; gap: .125rem; }
+.views button {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: .8rem;
+  min-height: 2.1rem;
+  padding-inline: .58rem;
+  color: var(--muted);
+  border-radius: .48rem;
+  transition: color .2s, background .2s;
+}
+.views button[aria-pressed=true] { color: var(--text-main); background: var(--card-hover); }
+.views button:hover { color: var(--text-main); }
+.credit { justify-content: space-between; margin-top: .55rem; color: var(--muted); font-size: .8rem; }
+.ridge {
+  --summit: #59c4a8;
+  --foothill: #bbebc6;
+  --pine: #08735e;
+  animation: reveal .45s var(--ease);
+}
+:global(.dark) .ridge { --summit: #55ddaf; --foothill: #1f645c; --pine: #26896d; }
+.plot { position: relative; height: clamp(7rem, 21cqi, 9rem); }
+.plot input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.plot:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: .35rem; }
+.pin {
+  position: absolute;
+  width: .55rem;
+  aspect-ratio: 1;
+  background: var(--pine);
+  border: 2px solid var(--bg-body);
+  box-shadow: 0 0 0 1px var(--pine);
+  border-radius: 100%;
+  translate: -50% -50%;
+}
+.pin svg { position: absolute; bottom: .4rem; left: 0; color: #d45328; fill: #ff9562; }
+.readout {
+  position: absolute;
+  pointer-events: none;
+  top: .35rem;
+  display: grid;
+  justify-items: start;
+  font-size: .75rem;
+  line-height: 1.55;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--bg-body) 94%, transparent);
+  padding: .2rem .45rem .2rem 0;
+  border-radius: .4rem;
+}
+.readout[data-right=true] { right: 0; padding-inline: .45rem 0; justify-items: end; }
+.readout strong { font-size: .9125rem; font-weight: 510; color: var(--text-main); }
+.ridge .months { margin-top: .42rem; height: 1.1rem; font-size: .72rem; }
+@container (width < 335px) {
+  .views button { font-size: .75rem; padding-inline: .4rem; }
+  .readout strong { font-size: .8rem; }
+}
+@keyframes reveal { from { opacity: 0; transform: translateY(6px); } }

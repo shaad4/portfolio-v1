@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mohammed Shaad N · Portfolio
 
-## Getting Started
+[shaadn.in](https://www.shaadn.in/) is my portfolio for full-stack and AI engineering. The index pairs a short profile with an interactive gallery. The Projects tab lists my contributions and links to each app or repository. Stack lets visitors filter tools by project and open the work behind each example. About covers my experience and training.
 
-First, run the development server:
+| Project | Focus |
+| --- | --- |
+| [Relay](https://relay.shaadn.in) | Visual workflow editor, AI generation and human approval |
+| [Groven](https://groven.in) | Client portals, chat and billing |
+| HireD | Driver and trip management APIs and documentation |
+| [MetUps](https://github.com/shaad4/metups-microservice) | Event search, RSVPs and live notifications |
+| [Shoeverse](https://github.com/shaad4/shoeverse-ecommerce) | Footwear storefront, checkout and store management |
+| [Loop](https://github.com/shaad4/loop-synthetic-user-agent) | AI agent for browser testing, with [session and report screenshots](https://github.com/shaad4/loop-synthetic-user-agent#screenshots) |
 
-```bash
+## Local development
+
+Use Node.js 22 or 24 and npm.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000). The site uses the Next.js App Router, React, TypeScript, Tailwind CSS, CSS Modules and locally hosted Inter and Shantell Sans. The [handwritten font](src/app/fonts/OFL.txt) is subset for the prompts and Kerala captions. Include any new characters in the subset when editing those lines.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Interactive details
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Interface sounds are enabled on the first gesture. The speaker button saves a mute preference locally. Clicks, kicks and block breaks use short Web Audio effects.
+- Profile and project links reveal destination icons on hover or keyboard focus.
+- Select the football to play a five-shot penalty shootout. Tap anywhere in the net to shoot, or hold and drag to aim a more powerful strike. The ring fills in 0.7 seconds. On a keyboard, switch targets with the arrow keys, press Enter for a quick shot or hold Space and release to shoot. A green check marks a goal and a red cross marks a save. Five goals earn a trophy, confetti and applause when sound is on.
+- In the Kerala footer, tap the houseboat to sail or the lighthouse to switch scenes. Hold anywhere for about half a second to blast up to 13 connected blocks, or press firmly on a pressure-sensitive device. Space and Enter trigger the effect from the keyboard. Each crater starts refilling from its edges after 10 seconds. Overlapping blasts keep separate repair times. Scrolling cancels a hold. A completed break triggers a short pulse where the browser supports vibration.
+- Reduced motion keeps the keeper still between shots, skips confetti and disables flying fragments and vibration during blasts.
 
-## Learn More
+### GitHub activity
 
-To learn more about Next.js, take a look at the following resources:
+The [calendar API](src/app/api/github-graph/route.ts) requests the last year of contributions for `shaad4`. Set `GITHUB_TOKEN` on the server to use GitHub GraphQL. Without a token, local and preview builds read the public calendar via [GitHub Contributions API](https://github-contributions-api.jogruber.de/). Responses are validated and the upstream data is cached for an hour. If the calendar is unavailable, visitors can still follow the GitHub profile link.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Weekly mode plots the sum of each week returned by the API and marks the busiest week. Drag or use the arrow keys to inspect the ridge. Daily mode keeps the full calendar available.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Contact postcard
 
-## Deploy on Vercel
+The profile and footer open the same [contact form](src/components/sections/Postcard.tsx) at `/#connect`. The draft stays in memory while you browse the page. Configure these server-side environment variables for [Resend](https://resend.com/) delivery.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Authorizes email delivery |
+| `CONTACT_EMAIL` | Destination inbox |
+| `FROM_EMAIL` | Sender address on a verified domain. Defaults to the Resend testing address |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The form sends directly through `/api/contact` and keeps the draft if delivery fails. **Local development and previews can deliver real email.** When credentials are missing on localhost, a Cloud preview or a Vercel preview, the server forwards a validated note to the live portfolio at `https://www.shaadn.in/api/contact`. It never retries a failed send through another service. Production requires both `RESEND_API_KEY` and `CONTACT_EMAIL`. Keep credentials server-side.
+
+## Editing the portfolio
+
+- Update links and project descriptions in [portfolioData.ts](src/data/portfolioData.ts). The intro and biography live in [Hero](src/components/sections/Hero.tsx) and [About](src/components/sections/About.tsx).
+- Keep the résumé at [its existing URL](public/Mohammed_Shaad_N_Resume.pdf) to preserve links.
+- Add or change project examples for each skill in [stack.ts](src/data/stack.ts).
+- [Cover](src/components/ui/Cover.tsx) draws the interactive gallery artwork. [ProjectVisual](src/components/ui/ProjectVisual.tsx) renders each project’s interactive demo. These use local sample data. Set `listOnly` on projects like Shoeverse to include them in Projects without changing the five index tiles.
+- [ProjectDetail](src/components/sections/ProjectDetail.tsx) supplies both the in-page preview and the standalone `/work/[slug]` page. Opening a project from the homepage retains the current tab. Reloading the URL shows the full page with engineering notes expanded.
+
+## Before publishing
+
+Run `npm run lint`, `npm run build` and `npm start`. Check the gallery and list on desktop and mobile. Test direct project links, browser Back, Escape and mobile swipe dismissal. Verify the résumé, theme switch, postcard validation and both contribution views. Mock the contact API when testing so no real emails are sent. Use the arrow keys to explore tabs and dates, and check reduced motion.

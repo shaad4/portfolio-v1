@@ -1,0 +1,23 @@
+.groven {
+  display: grid;
+  grid-template-columns: 100%;
+  container-type: inline-size;
+  place-items: center;
+  background: #464a28 url('/projects/grove.webp') center / cover;
+}
+
+.dashboard {
+  width: 84%;
+  margin-block: 5.75%;
+  border-radius: 3% / 4.5%;
+  box-shadow: 0 10px 26px #1622094d;
+}
+
+@container (width < 530px) {
+  .dashboard { width: 90%; margin-block: 2.875rem 1.5rem; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dashboard { transition: translate .4s var(--ease); }
+  .groven:hover .dashboard { translate: 0 -1%; }
+}

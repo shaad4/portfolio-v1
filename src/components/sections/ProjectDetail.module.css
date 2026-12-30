@@ -1,0 +1,51 @@
+.detail { letter-spacing: -.018em; }
+.visual { overflow: hidden; border-radius: .8rem; }
+.visual > img { width: 100%; }
+.body { padding: 1.35rem 1rem .25rem; }
+.header, .actions, .actions a, .tags, .detail summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.header, .detail summary { justify-content: space-between; gap: .5rem; }
+.header :is(h1, h2) { font-size: 1.375rem; font-weight: 570; letter-spacing: -.04em; }
+.actions { gap: .45rem; }
+.actions a {
+  border-radius: .55rem;
+  gap: .32rem;
+  min-height: 2.3rem;
+  padding-inline: .8rem;
+  background: var(--card-hover);
+  font-weight: 485;
+  font-size: .875rem;
+  transition: transform .28s var(--spring), opacity .2s;
+}
+.actions svg { width: 1rem; height: 1rem; }
+.actions .visit { color: var(--bg-body); background: var(--text-main); }
+.actions a:hover { opacity: .84; transform: translateY(-1px); }
+.actions a:active { transform: scale(.96); }
+.detail p { color: var(--secondary); font-size: 1rem; line-height: 1.58; margin-top: .75rem; }
+.tags { margin-block: 1rem 1.25rem; font-size: .85rem; color: var(--muted); gap: .2rem 0; }
+.tags li:not(:last-child)::after { content: '·'; padding-inline: .5rem; }
+.detail details { border-top: 1px solid var(--border-main); }
+.detail summary {
+  padding-top: .45rem;
+  min-height: 2.85rem;
+  cursor: pointer;
+  font-size: .95rem;
+  font-weight: 490;
+  list-style: none;
+}
+.detail summary:hover { color: var(--accent); }
+.detail summary::-webkit-details-marker { display: none; }
+.detail summary svg { transition: rotate .35s var(--spring); }
+.detail details[open] svg { rotate: 45deg; }
+.detail section { margin-block: 1rem; animation: reveal .35s var(--ease); }
+.detail section :is(h2, h3) { font-weight: 525; font-size: .95rem; }
+.detail section p { margin-top: .2rem; font-size: .95rem; }
+@keyframes reveal { from { opacity: .1; transform: translateY(-3px); } }
+@media (max-width: 32rem) {
+  .body { padding: 1rem .6rem .25rem; }
+  .actions a { min-height: 2.5rem; padding-inline: .6rem; }
+  .tags { font-size: .8125rem; }
+}

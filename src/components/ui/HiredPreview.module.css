@@ -1,0 +1,70 @@
+.preview {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1.65;
+  background: #ecece8;
+}
+.map { width: 100%; height: 100%; }
+.car {
+  offset-distance: 8%;
+  filter: drop-shadow(1px 3px 3px #0004);
+}
+/* In reduced motion mode, Finish trip advances the car from this midpoint. */
+.preview[data-stage=driving] .car { offset-distance: 54%; }
+.preview[data-stage=arrived] .car { offset-distance: 94%; }
+@keyframes drive {
+  from { offset-distance: 8%; }
+  to { offset-distance: 94%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .preview[data-stage=driving] .car { animation: drive 4s ease-in-out both; }
+}
+
+.panel {
+  position: absolute;
+  bottom: 4cqw;
+  left: 4cqw;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .55rem .55rem .55rem 1rem;
+  color: #191c21;
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 1px 4px #171d2914, 0 5px 18px #171d291a;
+  line-height: 1.3;
+}
+.panel > svg { color: #1c75ec; }
+.panel div {
+  min-width: 5.5rem;
+  color: #68686f;
+  font-size: .75rem;
+}
+.panel strong {
+  display: block;
+  color: #191c21;
+  font-weight: 600;
+  font-size: .9375rem;
+}
+.panel button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-width: 7rem;
+  min-height: 2.65rem;
+  padding: .5rem;
+  background: #191c21;
+  color: #fff;
+  border-radius: .65rem;
+  font-size: .875rem;
+  font-weight: 500;
+}
+.panel button:hover { background: #34393f; }
+.panel button:focus-visible { outline-color: #155ada; }
+
+@container (max-width: 24rem) {
+  .panel { padding: .35rem .35rem .35rem .85rem; }
+  .panel > svg { display: none; }
+  .panel div { min-width: 4.8rem; }
+}
