@@ -1,94 +1,28 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import type { Variants } from 'framer-motion';
 import { portfolioData } from '@/data/portfolioData';
 
-const SPRING = { type: 'spring', stiffness: 340, damping: 28 } as const;
-const ease = [0.16, 1, 0.3, 1] as [number, number, number, number];
-
 export function About() {
-  const { bio } = portfolioData;
-
   return (
-    <section id="about" className="py-16 px-4 sm:px-8 md:px-10 max-w-[1760px] mx-auto border-t border-neutral-200 dark:border-neutral-800">
-      <div className="space-y-8">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="text-3xl sm:text-4xl font-bold tracking-tight text-[#37352f] dark:text-white"
-        >
-          About Me
-        </motion.h2>
-
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: '-80px' }}
-          variants={{ show: { transition: { staggerChildren: 0.12 } } }}
-          className="space-y-5 text-lg sm:text-xl text-[#37352f] dark:text-neutral-200 leading-relaxed font-normal"
-        >
-          {/* Intro */}
-          <motion.p
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              show: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
-            } as Variants}
-            className="font-semibold text-[#37352f] dark:text-white"
-          >
-            {bio.intro}
-          </motion.p>
-
-          {/* Details */}
-          <motion.p
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              show: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
-            } as Variants}
-          >
-            {bio.details}
-          </motion.p>
-
-          {/* Recently completed */}
-          <motion.p
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              show: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
-            } as Variants}
-            className="leading-relaxed"
-          >
-            <span>I recently completed and deployed </span>
-            <motion.a
-              href={bio.recentProject.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.04, y: -1 }}
-              whileTap={{ scale: 0.97 }}
-              transition={SPRING}
-              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-neutral-100 dark:bg-[#28282e] border border-neutral-300 dark:border-neutral-700 text-[#37352f] dark:text-white font-medium text-[13px] sm:text-sm hover:bg-neutral-200 dark:hover:bg-[#32323a] transition-colors shadow-sm align-middle my-0.5"
-            >
-              <img
-                src="/relay-icon.png"
-                alt="Relay Icon"
-                className="w-4 h-4 rounded-sm object-contain dark:invert"
-              />
-              <span>{bio.recentProject.name}</span>
-            </motion.a>
-            <span>{bio.recentProject.description}</span>
-          </motion.p>
-
-          {/* Closing */}
-          <motion.p
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              show: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
-            } as Variants}
-          >
-            {bio.closing}
-          </motion.p>
-        </motion.div>
+    <section id="about" aria-labelledby="about-heading" className="mt-14 border-t border-(--border-main) pt-8">
+      <h2 id="about-heading" className="text-2xl font-semibold tracking-tight">About me</h2>
+      <div className="mt-5 max-w-prose space-y-4 text-[1.0625rem] leading-relaxed text-(--secondary)">
+        <p>
+          I’m Shaad, a full-stack and AI engineer in Kerala. I work on both sides of a
+          product, from the React and Next.js interfaces people use to the Python services
+          that power them.
+        </p>
+        <p>
+          On Relay, I connected a visual editor to a workflow engine using FastAPI and
+          PostgreSQL. I also built an MCP server so people can run workflows from ChatGPT or Claude.
+        </p>
+        <p>
+          I earned my BCA at the University of Calicut in 2025 and have been building
+          projects through Brocamp’s software training program. I placed third at the
+          Codex Community Hackathon in Calicut.
+        </p>
+        <p>
+          I’m open to full-stack and AI engineering roles.{' '}
+          <a className="underline underline-offset-4" href={portfolioData.resumeUrl}>View my résumé (PDF)</a>
+        </p>
       </div>
     </section>
   );

@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import '@fontsource-variable/inter';
 import './globals.css';
 import { ThemeProvider } from '@/providers/ThemeProvider';
-import { ContactFlow } from '@/components/contact-flow/ContactFlow';
 import { portfolioData } from '@/data/portfolioData';
 
 const title = `${portfolioData.name} — ${portfolioData.title}`;
@@ -30,9 +29,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="portfolio-font min-h-screen antialiased selection:bg-neutral-800 selection:text-white dark:selection:bg-neutral-200 dark:selection:text-black" style={{ backgroundColor: 'var(--bg-body)', color: 'var(--text-main)' }}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <ContactFlow />
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           {children}
         </ThemeProvider>
       </body>
