@@ -31,6 +31,30 @@ html.dark {
   --accent: #a8caff;
 }
 
+/* Skeletons use the same theme colors as the surfaces they replace. */
+:root, html.dark {
+  --skeleton-base: color-mix(in srgb, var(--text-main) 9%, var(--bg-body));
+  --skeleton-highlight: color-mix(in srgb, var(--text-main) 3%, var(--bg-body));
+}
+@layer base {
+  .skeleton {
+    display: block;
+    border-radius: .35rem;
+    background-color: var(--skeleton-base);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .skeleton {
+      background-image: linear-gradient(105deg, transparent 36%, var(--skeleton-highlight) 50%, transparent 64%);
+      background-size: 300% 100%;
+      animation: shimmer 1.65s ease-in-out infinite;
+    }
+  }
+  @keyframes shimmer {
+    from { background-position: 100% 0; }
+    to { background-position: 0 0; }
+  }
+}
+
 * { scrollbar-width: none; }
 *::-webkit-scrollbar { display: none; width: 0; height: 0; }
 html { scroll-padding-top: 1.5rem; -webkit-font-smoothing: antialiased; }
