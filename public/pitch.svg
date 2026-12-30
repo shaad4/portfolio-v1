@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="420" height="280" viewBox="0 0 420 280">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#9fcaf7"/>
+      <stop offset=".55" stop-color="#ffdebb"/>
+      <stop offset="1" stop-color="#ff9b72"/>
+    </linearGradient>
+    <linearGradient id="grass" x2="0" y2="1">
+      <stop stop-color="#119461"/>
+      <stop offset="1" stop-color="#36bd71"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#0d2b4f" stop-opacity=".3"/>
+      <stop offset=".5" stop-color="#0d2b4f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#003c24" stop-opacity=".15"/>
+    </linearGradient>
+    <pattern id="mesh" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 .5H10M.5 0V10" stroke="#e8fcff" stroke-opacity=".49"/>
+    </pattern>
+    <g id="palm" fill="#174c57">
+      <path d="M-2 0Q-7-38 9-67Q-3-35 3 0"/>
+      <path d="M9-65Q-10-86-23-62Q-9-70-3-66L-4-69ZM9-65Q-14-69-15-44Q-10-53-4-55L-3-59L-3-55ZM9-65Q6-84-21-89Q-10-96 3-84L1-88Q12-82 9-65M9-65Q20-83 43-69Q21-86 16-72L16-76Z"/>
+      <path d="M9-65Q12-92 33-89Q23-84 20-79L20-83L9-65M9-65Q34-55 31-40L22-52V-56L20-54ZM9-65Q21-72 29-63L26-63L45-56Q25-60 9-65"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H420V132H0Z"/>
+  <circle cx="295" cy="57" r="26" fill="#fff9c1"/>
+  <path d="M236 40H282M262 43H304M67 32H129M39 36H99M378 57H394" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".58"/>
+  <path d="M0 72L49 87L107 58L147 69L173 67L216 81L276 58L312 80L391 46L420 66V133H0" fill="#9a91a0"/>
+  <path d="M0 64L77 90L144 75L193 87L250 70L310 84L420 53V132H0" fill="#657894"/>
+  <path d="M0 89Q47 75 79 96T199 95T326 82T420 69V136H0Z" fill="#375d76"/>
+  <use xlink:href="#palm" transform="translate(12 122) scale(1.16)"/>
+  <use xlink:href="#palm" transform="translate(48 122) scale(-.68 .68)"/>
+  <use xlink:href="#palm" transform="translate(394 122) scale(-1 1)"/>
+  <use xlink:href="#palm" transform="translate(419 122) scale(-.54 .54)"/>
+  <path d="M0 108Q12 88 35 105Q69 84 92 97Q149 82 179 107L420 91V130H0Z" fill="#0c4047"/>
+  <path d="M0 116H420V132H0Z" fill="#18469c"/>
+  <path d="M0 118H420" stroke="#356dd9" stroke-width="3"/>
+  <path d="M0 130H420V280H0Z" fill="url(#grass)"/>
+  <path d="M150 130L63 280H160L190 130H230L260 280H357L270 130ZM116 130L0 239V176L78 130ZM304 130L420 239V176L342 130Z" fill="#fff" opacity=".095"/>
+  <path d="M0 130H420V280H0Z" fill="url(#shade)"/>
+  <path d="M0 156H420M0 179H420M0 263H420" stroke="#ecffe7" stroke-width="2.3" opacity=".9"/>
+  <ellipse cx="210" cy="242" rx="14" ry="3" fill="#fff"/>
+  <path d="M54 156L66 135H354L366 156" fill="#0f524d" opacity=".75"/>
+  <path d="M54 156V60H366V156Z" fill="#153f50" opacity=".48"/>
+  <path d="M54 156V60H366V156Z" fill="url(#mesh)"/>
+  <path d="M54 60L67 70H353L366 60M67 70V135L54 156M67 135H353L366 156M353 135V70" fill="none" stroke="#d4f5ff" stroke-opacity=".7" stroke-width="1.7"/>
+  <path d="M54 156V60H366V156" fill="none" stroke="#d3e1ef" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M53 154V59H365V154" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round"/>
+</svg>
