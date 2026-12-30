@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="24" viewBox="0 0 64 24" shape-rendering="crispEdges">
+  <!-- Pennant and the far side of the deck -->
+  <path fill="#654536" d="M53 0h1v17h-1zM4 14h55v5H4z"/>
+  <path fill="#af5040" d="M46 1h4V0h3v3h-4v1h-3V3h1V2h-1z"/>
+  <path fill="#b57947" d="M4 15h54v3H4z"/>
+
+  <!-- Timber cabin and open veranda -->
+  <path fill="#70452f" d="M8 11h42v7H8z"/>
+  <path fill="#392d29" d="M10 12h30v5H10zM43 9h6v7h-6z"/>
+  <path fill="#eba65b" d="M11 13h4v3h-4zM17 13h4v3h-4zM34 13h4v3h-4zM44 11h2v3h-2z"/>
+  <path fill="#ffe0a0" d="M11 14h3v2h-3zM17 14h3v2h-3zM34 14h3v2h-3zM44 12h2v2h-2z"/>
+  <path fill="#a16a3c" d="M9 12h1v6H9zM22 12h1v6h-1zM31 12h1v6h-1zM40 11h1v7h-1zM48 9h1v8h-1z"/>
+  <path fill="#d6994e" d="M9 16h13v1H9zM32 16h8v1h-8zM25 16h4v1h-4z"/>
+
+  <!-- Woven palm canopy, lit ridge and curved ribs -->
+  <path fill="#945a31" d="M6 13v-3h1V8h2V6h3V5h4V4h28v1h3v1h2v2h1v2h1v1h-4v-1h-1V9h-2v1h-1v2h-1v1z"/>
+  <path fill="#d99c51" d="M7 11V9h2V7h2V6h3V5h31v1h2v1h1v1h-5v1h-2v2z"/>
+  <path fill="#edc277" d="M10 8V7h2V6h3V5h29v1h2v1h-4v1z"/>
+  <path fill="#f6d796" d="M16 4h28v1H16zM12 6h6v1h-6zM29 6h8v1h-8zM8 9h5v1H8z"/>
+  <path fill="#b3783d" d="M13 12V9h1V7h2V6h2v1h-1v1h-1v2h-1v2zM22 12V9h1V7h2V6h2v1h-1v1h-1v2h-1v2zM31 12V9h1V7h2V6h2v1h-1v1h-1v2h-1v2zM40 12V9h1V7h2V6h2v1h-1v1h-1v2h-1v2z"/>
+  <path fill="#7c4d30" d="M6 12h36v1H6z"/>
+
+  <!-- Dark jackwood hull, brass trim and raised prow -->
+  <path fill="#31282a" d="M0 12h3v2h2v2h3v1h6v1h33v-1h6v-1h4v-2h2v-2h1v-2h3v1h1v2h-1v4h-2v2h-2v2h-3v1h-4v1h-6v1H14v-1H9v-1H6v-1H4v-2H2v-2H1v-2H0z"/>
+  <path fill="#694131" d="M2 15h2v2h4v1h6v1h35v-1h5v-1h4v-1h2v-2h1v3h-2v2h-4v1h-6v1H12v-1H7v-1H4v-1H2z"/>
+  <path fill="#d79a4d" d="M1 12h2v1H1zM5 17h3v1H5zM8 18h6v1H8zM14 19h33v1H14zM47 18h6v1h-6zM53 17h4v1h-4zM57 16h2v1h-2zM60 11h3v1h-3z"/>
+  <path fill="#885639" d="M16 21h5v1h-5zM37 21h5v1h-5z"/>
+</svg>
