@@ -5,12 +5,12 @@ export const portfolioData: PortfolioData = {
   handle: '@buildwithshaad',
 
   // HERO
-  title: "Hi, I'm Shaad",
+  title: 'Full-Stack & AI Engineer',
   tagline: 'I turn problems into products.',
   subtitle:
-    'Python backend & full-stack developer building SaaS products, distributed systems, and AI workflows that run in the real world.',
+    'I build web apps and AI agents.',
 
-  status: "psst... i'm open to work",
+  status: "Open to work",
 
   meetingLink: 'https://cal.com',
   email: 'mohammedshaadn@gmail.com',
@@ -58,10 +58,10 @@ export const portfolioData: PortfolioData = {
       kind: 'hired',
       title: 'HireD',
       description:
-        'Driver and trip management across admin, partner, and mobile apps. Led backend and documentation in a five-person buildathon team, delivering 21 management APIs.',
+        'Driver and trip management across admin, partner, and mobile apps. Led API development and documentation in a five-person buildathon team, delivering 21 management APIs.',
       image: '',
       status: 'completed',
-      highlight: 'Backend & documentation lead · Byte-Club buildathon',
+      highlight: 'API & documentation lead · Byte-Club buildathon',
       tags: ['FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'React', 'Supabase', 'Docker'],
     },
     {
@@ -298,7 +298,7 @@ export const portfolioData: PortfolioData = {
   // ABOUT
   bio: {
     intro:
-      "I'm Shaad, a Python backend and full-stack developer based in Kerala, India.",
+      "I'm Shaad, a full-stack and AI engineer based in Kerala, India.",
     details:
       'I build software from the API and database up to the interface. My work spans multi-tenant SaaS, distributed services, and AI automation, with a focus on reliable execution, testing, and thoughtful access control.',
     recentProject: {
