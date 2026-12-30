@@ -20,15 +20,15 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The site uses the Next.js App Router, React, TypeScript, Tailwind CSS, CSS Modules and locally hosted Inter and Caveat.
+Open [localhost:3000](http://localhost:3000). The site uses the Next.js App Router, React, TypeScript, Tailwind CSS, CSS Modules and locally hosted Inter and Shantell Sans. The [handwritten font](src/app/fonts/OFL.txt) is subset for the prompts and Kerala captions. Include any new characters in the subset when editing those lines.
 
 ### Interactive details
 
 - Interface sounds are enabled on the first gesture. The speaker button saves a mute preference locally. Clicks, kicks and block breaks use short Web Audio effects.
 - Profile and project links reveal destination icons on hover or keyboard focus.
-- Select the football to play a five-shot penalty shootout. Tap anywhere in the net to shoot, or hold and drag to aim a more powerful strike. The ring fills in 0.7 seconds. On a keyboard, switch targets with the arrow keys, press Enter for a quick shot or hold Space and release to shoot.
-- In the Kerala footer, tap the houseboat to sail or the lighthouse to switch scenes. Hold anywhere for about half a second to break blocks, or press firmly on a pressure-sensitive device. Space and Enter trigger the effect from the keyboard. Each block starts rebuilding 10 seconds after you mine it. Breaking another block leaves the first timer running. Scrolling cancels a hold. A completed break triggers a short pulse where the browser supports vibration.
-- Reduced motion keeps the keeper still during each shot and skips the flying fragments and vibration when you mine a block.
+- Select the football to play a five-shot penalty shootout. Tap anywhere in the net to shoot, or hold and drag to aim a more powerful strike. The ring fills in 0.7 seconds. On a keyboard, switch targets with the arrow keys, press Enter for a quick shot or hold Space and release to shoot. A green check marks a goal and a red cross marks a save. Five goals earn a trophy, confetti and applause when sound is on.
+- In the Kerala footer, tap the houseboat to sail or the lighthouse to switch scenes. Hold anywhere for about half a second to blast up to 13 connected blocks, or press firmly on a pressure-sensitive device. Space and Enter trigger the effect from the keyboard. Each crater starts refilling from its edges after 10 seconds. Overlapping blasts keep separate repair times. Scrolling cancels a hold. A completed break triggers a short pulse where the browser supports vibration.
+- Reduced motion keeps the keeper still between shots, skips confetti and disables flying fragments and vibration during blasts.
 
 ### GitHub activity
 
@@ -46,7 +46,7 @@ The profile and footer open the same [contact form](src/components/sections/Post
 | `CONTACT_EMAIL` | Destination inbox |
 | `FROM_EMAIL` | Sender address on a verified domain. Defaults to the Resend testing address |
 
-Without the first two variables, the form prepares a draft in the visitor’s email app. The visitor completes sending there. Never put credentials in client-side variables.
+The form sends directly through `/api/contact` and keeps the draft if delivery fails. **Local development and previews can deliver real email.** When credentials are missing on localhost, a Cloud preview or a Vercel preview, the server forwards a validated note to the live portfolio at `https://www.shaadn.in/api/contact`. It never retries a failed send through another service. Production requires both `RESEND_API_KEY` and `CONTACT_EMAIL`. Keep credentials server-side.
 
 ## Editing the portfolio
 
