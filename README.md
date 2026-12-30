@@ -1,12 +1,14 @@
 # Mohammed Shaad N · Portfolio
 
-[shaadn.in](https://www.shaadn.in/) showcases my full-stack and AI engineering work. The homepage pairs a Kerala backwaters illustration with a gallery of projects. Each featured project has a shareable page covering what I built and the choices behind it.
+[shaadn.in](https://www.shaadn.in/) is my portfolio for full-stack and AI engineering. The index pairs a short profile with an interactive gallery. The Projects tab lists my contributions and links to each app or repository. Stack and About cover my tools and background.
 
 | Project | Focus |
 | --- | --- |
 | [Relay](https://relay.shaadn.in) | Visual workflow editor, AI generation and human approval |
-| [Groven](https://groven.in) | Multi-tenant client portals and billing |
-| HireD | Driver and trip management APIs, documentation and team delivery |
+| [Groven](https://groven.in) | Client portals, chat and billing |
+| HireD | Driver and trip management APIs and documentation |
+| [MetUps](https://github.com/shaad4/metups-microservice) | Event search, RSVPs and live notifications |
+| [Shoeverse](https://github.com/shaad4/shoeverse-ecommerce) | Footwear storefront, checkout and store management |
 
 ## Local development
 
@@ -17,15 +19,19 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The site uses the Next.js App Router, React, TypeScript, Tailwind CSS, CSS Modules and locally hosted Inter. No credentials are required to render the portfolio. The existing contact and GitHub activity API routes are independent of the homepage.
+Open [localhost:3000](http://localhost:3000). The site uses the Next.js App Router, React, TypeScript, Tailwind CSS, CSS Modules and locally hosted Inter and Caveat.
+
+### GitHub activity
+
+The [calendar API](src/app/api/github-graph/route.ts) requests the last year of contributions for `shaad4`. Set `GITHUB_TOKEN` on the server to use GitHub GraphQL. Without a token, local and preview builds read the public calendar via [GitHub Contributions API](https://github-contributions-api.jogruber.de/). Responses are validated and the upstream data is cached for an hour. If the calendar is unavailable, visitors can still follow the GitHub profile link.
 
 ## Editing the portfolio
 
-- Edit profile links, availability, project notes and the archive in [portfolioData.ts](src/data/portfolioData.ts).
+- Update links and project descriptions in [portfolioData.ts](src/data/portfolioData.ts). The intro and biography live in [Hero](src/components/sections/Hero.tsx) and [About](src/components/sections/About.tsx).
 - Keep the résumé at [its existing URL](public/Mohammed_Shaad_N_Resume.pdf) to preserve links.
-- Update [ProjectVisual](src/components/ui/ProjectVisual.tsx) for new cover artwork. Relay uses an illustrative workflow, Groven uses a crop of its dashboard banner, and HireD uses a route illustration.
-- The detail pages under `/work/[slug]` are generated at build time from the featured projects.
+- [Cover](src/components/ui/Cover.tsx) draws the interactive gallery artwork. [ProjectVisual](src/components/ui/ProjectVisual.tsx) renders the product images and illustrations.
+- [ProjectDetail](src/components/sections/ProjectDetail.tsx) supplies both the in-page preview and the standalone `/work/[slug]` page. Opening a project from the homepage retains the current tab. Reloading the URL shows the full page with engineering notes expanded.
 
 ## Before publishing
 
-Run `npm run lint`, `npm run build` and `npm start`. Check the homepage and all three project links on desktop and mobile. Tab through the skip link, project links, contact actions and theme switch. Verify that the PDF opens and that each project page returns to its card.
+Run `npm run lint`, `npm run build` and `npm start`. Check the gallery and list on desktop and mobile. Test direct project links, browser Back, Escape and mobile swipe dismissal. Verify the résumé, theme switch, contact actions and calendar. Use the arrow keys to explore tabs and dates, and check reduced motion.
