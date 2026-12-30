@@ -44,8 +44,11 @@ export function Postcard() {
     setState('sending');
     try {
       const result = await fetch('/api/contact', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data), signal: AbortSignal.timeout(20000),
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+        redirect: 'error',
+        signal: AbortSignal.timeout(20_000),
       });
       const response = await result.json();
       if (!result.ok || response?.success !== true) {
