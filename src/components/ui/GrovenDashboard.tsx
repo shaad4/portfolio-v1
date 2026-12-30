@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import {
   CalendarDays, Check, CircleCheck, ClipboardList, House, MessageSquare,
   Palette, Settings, Smartphone, Undo2, Users, Zap,
@@ -38,10 +39,7 @@ export function GrovenDashboard() {
       <div className={styles.workspace}>
         <div className={styles.sidebar} aria-hidden="true">
           <div className={styles.brand}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
-              <circle cx="11" cy="9" r="5" />
-              <path d="M11 4h8M6 17q5 7 10 0" />
-            </svg>
+            <Image src="/groven-icon.png" width={32} height={32} alt="" />
             <span>Groven<small>Workspace</small></span>
           </div>
           {navigation.map(({ label, icon: Icon }) => (

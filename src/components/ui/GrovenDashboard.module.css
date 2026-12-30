@@ -72,12 +72,9 @@
   color: #13231f;
 }
 
-.brand svg {
+.brand img {
   width: 5.8cqw;
   height: 5.8cqw;
-  border-radius: 1.5cqw;
-  background: #008567;
-  color: white;
 }
 
 .brand + div {
