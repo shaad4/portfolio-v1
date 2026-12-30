@@ -1,8 +1,10 @@
+import { horizon, type Target } from './backwaterWorld';
+
 type Brush = CanvasRenderingContext2D;
 type Axis = [number, number, number];
 
 const tile = 16;
-const radius = 48;
+const radius = 96;
 const gravity = 1500;
 export const burstDuration = 1350;
 const cracks = [
@@ -49,29 +51,34 @@ export function drawCracks(ctx: Brush, progress: number, path: Path2D, scale: nu
   ctx.restore();
 }
 
-// Capture the block before removing it, so fragments retain its material.
-export function fragments(terrain: HTMLCanvasElement, x: number, y: number, scale: number) {
+// Sample the entire blast once, before removing any voxels. Launch chips
+// from each affected cell, using its own patch of the original terrain.
+export function fragments(terrain: HTMLCanvasElement, target: Target, cluster: Target[], scale: number) {
+  const { x, y } = target;
+  const water = target.id.startsWith('sky/') && y >= horizon;
   const texture = document.createElement('canvas');
-  texture.width = texture.height = radius * 4;
+  texture.width = texture.height = radius * 2;
   const sampler = texture.getContext('2d')!;
-  sampler.imageSmoothingEnabled = false;
-  sampler.drawImage(terrain, x - 18, y - 18, 36, 36, 0, 0, texture.width, texture.height);
+  sampler.drawImage(terrain, radius - x, radius - y);
   const ground = Math.min(105, (terrain.height - y) * scale - tile);
+  const sources = cluster.length ? cluster : [target];
   const pieces = [];
-  for (let i = 0; i < 25; i++) {
-    const col = i % 5 - 2, row = Math.floor(i / 5) - 2;
-    const distance = Math.hypot(col, row);
-    if (distance > 2.6 || (distance > 2 && Math.random() < .18)) continue;
-    const floor = Math.max(30, ground - Math.random() * 36);
-    const vy = row * 36 - 220 - Math.random() * 205;
-    const impact = Math.sqrt(vy * vy + 2 * gravity * (floor - row * tile));
+  for (let i = 0; i < 28; i++) {
+    const cell = sources[i % sources.length];
+    const dx = cell.x - x + Math.random() * 16 - 8;
+    const dy = cell.y - y + Math.random() * 16 - 8;
+    const startY = dy * scale;
+    const floor = water ? startY : Math.max(startY, ground - Math.random() * 36);
+    const vy = startY * 1.3 - 205 - Math.random() * (water ? 275 : 225);
+    const impact = Math.sqrt(vy * vy + 2 * gravity * (floor - startY));
     pieces.push({
-      x: col * tile, y: row * tile, floor, vy,
-      vx: col * 66 + (Math.random() - .5) * 165,
+      x: dx * scale, y: startY, floor, vy, water,
+      u: radius + dx - tile / 2, v: radius + dy - tile / 2,
+      vx: dx * 2 + (Math.random() - .5) * 205,
       landing: (impact - vy) / gravity,
-      rebound: impact * (.22 + Math.random() * .12),
+      rebound: water ? 0 : impact * (.22 + Math.random() * .12),
       pitch: Math.random() * 14 - 7, yaw: Math.random() * 16 - 8,
-      delay: distance * .029, size: 9 + Math.random() * 7,
+      delay: Math.hypot(dx, dy) * .0016, size: (water ? 6 : 10) + Math.random() * 8,
     });
   }
   return { texture, pieces };
@@ -93,7 +100,7 @@ function cube(ctx: Brush, texture: HTMLCanvasElement, p: Piece, t: number) {
     const u = axes[(i + 1) % 3], v = axes[(i + 2) % 3];
     ctx.save();
     ctx.transform(u[0], u[1], v[0], v[1], sign * nx / 2, sign * ny / 2);
-    ctx.drawImage(texture, (p.x + radius) * 2 - tile, (p.y + radius) * 2 - tile, 2 * tile, 2 * tile, -.5, -.5, 1, 1);
+    ctx.drawImage(texture, p.u, p.v, tile, tile, -.5, -.5, 1, 1);
     const light = sign * (.4 * nz - .4 * nx - .78 * ny);
     ctx.fillStyle = light > .4 ? 'white' : '#080c17';
     ctx.globalAlpha *= Math.abs(light - .4) * .57;
@@ -112,16 +119,27 @@ function debris(ctx: Brush, texture: HTMLCanvasElement, p: Piece, t: number) {
   const size = p.size * Math.min(1, 1.15 - t * .56);
   ctx.save();
   ctx.globalAlpha = Math.max(0, 1 - landed * 3);
-  const shadow = Math.max(0, 1 - (p.floor - y) / 100);
-  ctx.fillStyle = `rgb(8 13 22 / ${shadow * .42})`;
-  ctx.beginPath();
-  ctx.ellipse(x + 1, p.floor + size / 2, size * .84, size * .23, 0, 0, 2 * Math.PI);
-  ctx.fill();
+  if (p.water && landed) {
+    // A pair of short ripples instead of a solid bounce.
+    ctx.fillStyle = '#d5f6ffa1';
+    const spread = 5 + landed * 56;
+    ctx.fillRect(x - spread, y, 7, 2);
+    ctx.fillRect(x + spread - 7, y, 7, 2);
+    ctx.restore();
+    return;
+  }
+  if (!p.water) {
+    const shadow = Math.max(0, 1 - (p.floor - y) / 100);
+    ctx.fillStyle = `rgb(8 13 22 / ${shadow * .42})`;
+    ctx.beginPath();
+    ctx.ellipse(x + 1, p.floor + size / 2, size * .84, size * .23, 0, 0, 2 * Math.PI);
+    ctx.fill();
+  }
 
   // Smaller chips scatter a little faster and settle before the heavier pieces.
   if (t < .43) {
     const dx = p.x + p.vx * 1.42 * t, dy = p.y + p.vy * .84 * t + gravity * t ** 2 * .6;
-    ctx.fillStyle = p.pitch > 0 ? '#fffce4ae' : '#16151dab';
+    ctx.fillStyle = p.water ? '#e5f8ffcc' : p.pitch > 0 ? '#fffce4ae' : '#16151dab';
     const chip = 5 - 11 * t;
     ctx.fillRect(dx, dy, chip, chip);
   }

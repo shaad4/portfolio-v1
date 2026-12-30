@@ -84,8 +84,9 @@ export function BlockBurst({ onTap, night }: { night: boolean; onTap: (point: Po
           pendingPulse.current = pointer;
         } else vibrate();
       }
-      const pieces = reduced ? null : fragments(ground, target.x, target.y, scale);
-      world.mine(world.cluster(target), reduced);
+      const cluster = world.cluster(target);
+      const pieces = reduced ? null : fragments(ground, target, cluster, scale);
+      world.mine(cluster, reduced);
       ctx.clearRect(-240, -288, 480, 480);
       if (!pieces) return;
       const begin = performance.now();
