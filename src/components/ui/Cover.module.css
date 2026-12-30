@@ -133,10 +133,53 @@
   border-left: .45cqw dashed #1f21354d;
   background: repeating-linear-gradient(#162137 0 .5cqw, transparent .5cqw 1cqw, #162137 1cqw 1.3cqw, transparent 1.3cqw 1.6cqw, #162137 1.6cqw 2.7cqw, transparent 2.7cqw 3cqw) right / 65% 100% no-repeat;
 }
-.loop { background: #ffe387; }
-.loopLogo { font-size: 12cqw; letter-spacing: -.08em; font-weight: 660; color: #22202b; }
+.loop {
+  background: #ffe387 url('/projects/loop.webp') center / 100% 100%;
+  color: #251c2b;
+}
+.loopLogo {
+  position: absolute;
+  left: 8.5%;
+  top: 44%;
+  transform: translateY(-50%);
+  font-size: 13.5cqw;
+  letter-spacing: -.088em;
+  font-weight: 660;
+}
+.spark {
+  position: absolute;
+  width: 10cqw;
+  top: 11%;
+  right: 10%;
+  opacity: 0;
+  transform-origin: 0 100%;
+}
+/* Wink on the monitor, positioned relative to the studio artwork. */
+.loop::before {
+  content: '';
+  position: absolute;
+  left: 62.5%;
+  top: 41%;
+  width: 5.6%;
+  height: 10%;
+  border-radius: 50%;
+  rotate: 5deg;
+  background: radial-gradient(ellipse, #2c292a 56%, transparent 74%);
+  opacity: 0;
+}
+@keyframes wink {
+  0%, 48%, 78%, 100% { opacity: 0; }
+  54%, 72% { opacity: 1; }
+}
+@keyframes hello {
+  0%, 36% { scale: .25; opacity: 0; rotate: -12deg; }
+  58%, 80% { scale: 1; opacity: 1; rotate: 0deg; }
+  100% { scale: 1.12; opacity: 0; }
+}
 
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .loop:hover::before { animation: wink 1.1s; }
+  .loop:hover .spark { animation: hello 1.1s var(--spring); }
   .relay:hover::before { transform: scale(1.16) translateX(5%); }
   .relay:hover img { rotate: -12deg; }
   .groven:hover .dashboard { transform: translateY(-5%) rotate(-4deg) scale(1.05); }

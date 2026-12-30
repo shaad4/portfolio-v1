@@ -73,7 +73,14 @@ export function Cover({ id }: { id: Project['id'] }) {
       )}
       {id === 'hired' && <><RouteMap /><span className={styles.driver}><CarFront /> HireD</span></>}
       {id === 'metups' && <Tickets />}
-      {id === 'loop' && <span className={styles.loopLogo}>Loop</span>}
+      {id === 'loop' && (
+        <>
+          <span className={styles.loopLogo}>Loop</span>
+          <svg className={styles.spark} viewBox="0 0 48 40" fill="none">
+            <path d="m8 24-2-14m13 18L31 6m-2 30 14-6" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+          </svg>
+        </>
+      )}
     </div>
   );
 }
