@@ -68,7 +68,7 @@ function Shootout() {
             />
           ))}
         </div>
-        <Image className={styles.ball} alt="" src="/favicon.svg" width={56} height={56}
+        <Image className={styles.ball} alt="" src="/matchball.webp" unoptimized width={56} height={56}
           data-flying={aim !== null} style={{ left: aim === null ? '50%' : (54 + (aim + .5) * 312 / targets.length) / 4.2 + '%' }} />
         {result && <div className={styles.cheer} aria-hidden>{result}</div>}
       </div>
@@ -108,8 +108,13 @@ export function Football() {
           setPlaying(true);
           dialog.current?.showModal();
         }}>
-        <span className={styles.hint} aria-hidden="true">Kick me</span>
-        <Image src="/favicon.svg" width={32} height={32} alt="" draggable={false} />
+        <span className={styles.hint} aria-hidden="true">
+          <svg viewBox="0 0 42 26" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M40 5C29 3 11 4 3 22m-1-9 1 10 10-5" />
+          </svg>
+          Kick me
+        </span>
+        <Image src="/matchball.webp" unoptimized width={40} height={40} alt="" draggable={false} />
       </button>
       <dialog ref={dialog} className={styles.dialog} aria-label="Penalty shootout"
         onClose={() => setPlaying(false)}
