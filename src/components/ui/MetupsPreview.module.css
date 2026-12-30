@@ -13,6 +13,7 @@
   display: grid;
   place-items: center;
   container-type: inline-size;
+  margin-top: 3.5cqw;
   width: 84%;
   aspect-ratio: 1.82;
 }

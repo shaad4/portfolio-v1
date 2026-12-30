@@ -48,6 +48,7 @@
   padding: .43rem;
   background: #f6ebdc;
   rotate: 8deg;
+  pointer-events: none;
   mask-image: radial-gradient(circle at 3px 3px, transparent 2px, black 2.3px), linear-gradient(black,black);
   mask-size: 6px 6px, calc(100% - 8px) calc(100% - 8px);
   mask-repeat: repeat, no-repeat;
@@ -105,7 +106,7 @@
   .card h2 { font-size: 1.9rem; }
   .card header { margin-bottom: 1.2rem; }
   .card header a { font-size: .8125rem; }
-  .stamp { width: 4.25rem; margin-right: .5rem; }
+  .stamp { width: 4rem; margin-right: 1rem; }
   .stamp span { font-size: .45rem; }
   .bottom { flex-wrap: wrap; }
   .bottom .send { flex: 1; justify-content: center; }

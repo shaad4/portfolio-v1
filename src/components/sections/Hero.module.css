@@ -32,7 +32,7 @@
 }
 .role:is(:focus-visible,:hover)::after { transform: none; opacity: 1; }
 .intro { display: grid; gap: 1.45rem; margin-top: 1.45rem; }
-.intro a { color: var(--text-main); font-weight: 455; }
+.intro a { color: var(--text-main); font-weight: 455; white-space: nowrap; }
 .intro .available {
   color: #007669;
   text-decoration-color: #16887766;
