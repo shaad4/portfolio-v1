@@ -1,12 +1,14 @@
 'use client';
 
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { revealHome } from './introInk';
 import { IntroGarden } from './IntroGarden';
 import { createPortrait, duration, exitAt } from './introPortrait';
 import styles from './Startup.module.css';
 
 export function Startup() {
   const [phase, setPhase] = useState<'idle' | 'drawing' | 'done'>('idle');
+  const ink = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -18,6 +20,7 @@ export function Startup() {
     const options = { capture: true, passive: true, signal: controller.signal };
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const observer = new MutationObserver(finish);
+    let animations: Animation[] = [];
     let frame: number;
     let skip: Animation | undefined;
 
@@ -26,6 +29,7 @@ export function Startup() {
       observer.disconnect();
       cancelAnimationFrame(frame);
       skip?.cancel();
+      animations.forEach(animation => animation.cancel());
     }
 
     function finish() {
@@ -34,7 +38,17 @@ export function Startup() {
       setPhase('done');
     }
 
+    function write() {
+      if (root.dataset.startup !== 'playing' || document.fonts.status === 'loading') return finish();
+      delete root.dataset.startup;
+      animations = revealHome(ink.current!);
+      void Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+        if (!controller.signal.aborted) finish();
+      });
+    }
+
     function dismiss() {
+      if (animations.length) return finish();
       if (skip) return;
       cancelAnimationFrame(frame);
       skip = screen.animate({ opacity: [1, 0] }, { duration: 180, easing: 'ease-out' });
@@ -53,7 +67,7 @@ export function Startup() {
       const start = performance.now();
       const tick = (now: number) => {
         const elapsed = now - start;
-        if (elapsed >= duration) return finish();
+        if (elapsed >= duration) return write();
         draw(elapsed);
         frame = requestAnimationFrame(tick);
       };
@@ -73,9 +87,12 @@ export function Startup() {
 
   if (phase === 'done') return null;
   return (
-    <div className={styles.stage} ref={stage} aria-hidden="true" style={{ '--exit': exitAt + 'ms' } as CSSProperties}>
-      <canvas ref={canvas} className="absolute inset-0 size-full" />
-      {phase === 'drawing' && <IntroGarden />}
-    </div>
+    <>
+      <div className={styles.stage} ref={stage} aria-hidden="true" style={{ '--exit': exitAt + 'ms' } as CSSProperties}>
+        <canvas ref={canvas} className="absolute inset-0 size-full" />
+        {phase === 'drawing' && <IntroGarden />}
+      </div>
+      <div ref={ink} aria-hidden="true" className="pointer-events-none fixed inset-0 z-10 select-none" />
+    </>
   );
 }
