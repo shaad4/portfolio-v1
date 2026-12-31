@@ -16,11 +16,7 @@
   color: var(--muted);
   transition: color .2s;
 }
-.ring {
-  width: 17.5px;
-  height: 17.5px;
-  border: 1.67px solid currentColor;
-}
+.ring > * { grid-area: 1 / 1; }
 .ring span {
   position: relative;
   overflow: hidden;

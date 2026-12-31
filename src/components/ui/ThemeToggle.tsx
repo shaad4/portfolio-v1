@@ -2,12 +2,23 @@
 
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { flushSync } from 'react-dom';
-import { Check, Snowflake } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { themes, usePortfolioTheme } from '@/providers/ThemeProvider';
 import { Blueprint, measureBlueprint } from './Blueprint';
 import styles from './ThemeToggle.module.css';
 
 type Theme = (typeof themes)[number];
+
+function Crystal({ size, className }: { size: number; className?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="-10 -10 20 20" className={className}
+      aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round">
+      {[0, 60, 120, 180, 240, 300].map(angle => (
+        <path key={angle} transform={`rotate(${angle})`} d="M0 0V-5M-2.3 -8L0 -5 2.3 -8" />
+      ))}
+    </svg>
+  );
+}
 
 export function ThemeToggle() {
   const { current, setTheme } = usePortfolioTheme();
@@ -137,8 +148,13 @@ export function ThemeToggle() {
           if (touch.current && event.detail) setOpen(value => !value);
           else choose(next, event.currentTarget);
         }}>
-        <span className={styles.ring} aria-hidden="true"><span /></span>
-        <Snowflake className={styles.flake} size={20} aria-hidden="true" />
+        <span className={styles.ring} aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="7.9" stroke="currentColor" strokeWidth="1.65" />
+          </svg>
+          <span />
+        </span>
+        <Crystal className={styles.flake} size={20} />
       </button>
       <div id={groupId} className={styles.options} role="radiogroup" aria-label="Theme" inert={!open}>
         {themes.map(theme => (
@@ -147,7 +163,7 @@ export function ThemeToggle() {
             className={styles.option} data-color={theme.id}
             onClick={event => choose(theme, event.currentTarget)}>
             <span className={styles.swatch} aria-hidden="true">
-              {theme.id === 'winter' ? <Snowflake size={16} /> : current === theme && <Check size={14} strokeWidth={2.5} />}
+              {theme.id === 'winter' ? <Crystal size={16} /> : current === theme && <Check size={14} strokeWidth={2.5} />}
             </span>
             <span className={styles.label} aria-hidden="true">{theme.label}</span>
           </button>

@@ -13,6 +13,7 @@ function sprite(color: string, crystal = false) {
   if (crystal) {
     ctx.strokeStyle = color;
     ctx.lineWidth = 3.5;
+    ctx.filter = 'blur(1.8px)';
     ctx.lineCap = 'round';
     const branch = new Path2D('M0 0V-21M-6 -16L0 -11L6 -16');
     for (let i = 0; i < 6; i++) {
@@ -61,13 +62,17 @@ export function WinterSnow() {
       const dy = window.scrollY - scroll;
       scroll = window.scrollY;
       elapsed += dt;
+      const breeze = 9 * (Math.sin(elapsed * .37) + .4 * Math.sin(elapsed * .19 + 1.3)) / 1.4;
       ctx.clearRect(0, 0, width, height);
       ctx.globalAlpha = reduced.matches ? .65 : .82 * Math.min(elapsed / .7, 1);
       for (let i = 0; i < count; i++) {
         const p = particles[i];
         p.y += (dt * p.speed - dy * p.parallax) / (height + 20);
+        if (p.y >= 1) p.x = Math.random();
         p.y -= Math.floor(p.y);
-        const x = p.x * width + p.sway * Math.sin(elapsed * .55 + p.phase);
+        p.x += dt * breeze * (.4 + 4 * p.parallax) / (width + 80);
+        p.x -= Math.floor(p.x);
+        const x = p.x * (width + 80) - 40 + p.sway * Math.sin(elapsed * .55 + p.phase);
         const y = p.y * (height + 20) - 10;
         const r = p.radius;
         ctx.save();
@@ -78,7 +83,7 @@ export function WinterSnow() {
       }
     };
     const tick = (now: number) => {
-      if (now - last >= 1000 / 30 - 1) {
+      if (now - last >= 1000 / 60 - 1) {
         draw(Math.min((now - last) / 1000, .05));
         last = now;
       }
