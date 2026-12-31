@@ -1,16 +1,105 @@
 'use client';
 
-import { Moon, Sun } from 'lucide-react';
-import { useTheme } from 'next-themes';
-import styles from './Tools.module.css';
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { Check, Snowflake } from 'lucide-react';
+import { themes, usePortfolioTheme } from '@/providers/ThemeProvider';
+import styles from './ThemeToggle.module.css';
+
+type Theme = (typeof themes)[number];
 
 export function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { current, setTheme } = usePortfolioTheme();
+  const next = themes[(themes.indexOf(current) + 1) % themes.length];
+  const [open, setOpen] = useState(false);
+  const picker = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const touch = useRef(false);
+  const leaveTimer = useRef<number>(undefined);
+  const groupId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: Event) {
+      if (event.target instanceof Node && !picker.current?.contains(event.target)) setOpen(false);
+    }
+    function escape(event: globalThis.KeyboardEvent) {
+      if (event.key !== 'Escape') return;
+      if (picker.current?.contains(document.activeElement)) trigger.current?.focus({ preventScroll: true });
+      setOpen(false);
+    }
+    const controller = new AbortController();
+    const options = { signal: controller.signal, capture: true };
+    document.addEventListener('pointerdown', dismiss, options);
+    document.addEventListener('focusin', dismiss, options);
+    document.addEventListener('keydown', escape, options);
+    return () => {
+      controller.abort();
+      window.clearTimeout(leaveTimer.current);
+    };
+  }, [open]);
+
+  function choose(theme: Theme) {
+    if (theme === current) return;
+    setTheme(theme.id);
+  }
+
+  function navigate(event: KeyboardEvent<HTMLDivElement>) {
+    const index = themes.indexOf(current);
+    const positions: Record<string, number> = {
+      ArrowDown: index + 1, ArrowRight: index + 1, ArrowUp: index - 1, ArrowLeft: index - 1,
+      Home: 0, End: themes.length - 1,
+    };
+    if (!(event.key in positions)) return;
+    event.preventDefault();
+    if (!open) {
+      setOpen(true);
+      return;
+    }
+    const target = (positions[event.key] + themes.length) % themes.length;
+    const button = picker.current!.querySelectorAll<HTMLButtonElement>('[role=radio]')[target];
+    button.focus({ preventScroll: true });
+    choose(themes[target]);
+  }
+
   return (
-    <button type="button" aria-label="Switch color theme" data-hint="Switch theme"
-      className={styles.theme} onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}>
-      <Sun className={styles.sun} />
-      <Moon className={styles.moon} />
-    </button>
+    <div ref={picker} className={styles.picker} data-open={open} onKeyDown={navigate}
+      onPointerEnter={event => {
+        if (event.pointerType !== 'mouse') return;
+        window.clearTimeout(leaveTimer.current);
+        setOpen(true);
+      }}
+      onPointerLeave={event => {
+        if (event.pointerType !== 'mouse') return;
+        leaveTimer.current = window.setTimeout(() => {
+          if (!picker.current?.querySelector(':focus-visible')) setOpen(false);
+        }, 150);
+      }}
+      onFocus={event => {
+        if (!document.documentElement.hasAttribute('data-touch-input') && event.target.matches(':focus-visible')) setOpen(true);
+      }}>
+      <button ref={trigger} type="button" className={styles.trigger} aria-controls={groupId} aria-expanded={open}
+        aria-label={`Switch to ${next.id} theme`}
+        onPointerDown={event => { touch.current = event.pointerType !== 'mouse'; }}
+        onClick={event => {
+          if (touch.current && event.detail) setOpen(value => !value);
+          else choose(next);
+        }}>
+        <span className={styles.ring} aria-hidden="true"><span /></span>
+        <Snowflake className={styles.flake} size={20} aria-hidden="true" />
+      </button>
+      <div id={groupId} className={styles.options} role="radiogroup" aria-label="Theme" inert={!open}>
+        {themes.map(theme => (
+          <button key={theme.id} type="button" role="radio" aria-label={theme.label}
+            aria-checked={current === theme} tabIndex={current === theme ? 0 : -1}
+            className={styles.option} data-color={theme.id}
+            onClick={() => choose(theme)}>
+            <span className={styles.swatch} aria-hidden="true">
+              {theme.id === 'winter' ? <Snowflake size={16} /> : current === theme && <Check size={14} strokeWidth={2.5} />}
+            </span>
+            <span className={styles.label} aria-hidden="true">{theme.label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }

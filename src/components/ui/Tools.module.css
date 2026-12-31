@@ -21,7 +21,7 @@
 .time time > span { overflow: hidden; }
 .time time > span span { display: inline-block; animation: tick .3s var(--ease); }
 @keyframes tick { from { transform: translateY(45%); opacity: 0; } }
-.tools button, .theme {
+.tools > button {
   position: relative;
   display: grid;
   place-items: center;
@@ -31,9 +31,9 @@
   border-radius: 8px;
   transition: color .2s, background .2s, scale .2s var(--spring);
 }
-.tools svg, .theme svg { width: 18px; height: 18px; stroke-width: 1.7; }
-.tools button:is(:active, [data-pressed]) { scale: .87; }
-.tools button::after {
+.tools > button svg { width: 18px; height: 18px; stroke-width: 1.7; }
+.tools > button:is(:active, [data-pressed]) { scale: .87; }
+.tools > button::after {
   content: attr(data-hint);
   position: absolute;
   right: 0;
@@ -50,15 +50,11 @@
   transition: opacity .16s, transform .16s;
 }
 @media (hover: hover) {
-  .tools button:hover, .theme:hover { background: var(--card-hover); color: var(--text-main); }
-  .theme:hover svg { rotate: 12deg; }
-  .tools button:is(:focus-visible,:hover)::after { opacity: 1; transform: none; transition-delay: .4s; }
+  .tools > button:hover { background: var(--card-hover); color: var(--text-main); }
+  .tools > button:is(:focus-visible,:hover)::after { opacity: 1; transform: none; transition-delay: .4s; }
 }
-.theme svg { position: absolute; transition: transform .52s var(--spring), opacity .32s; }
-.sun, :global(.dark) .moon { transform: rotate(-90deg) scale(.25); opacity: 0; }
-:global(.dark) .sun { transform: none; opacity: 1; }
 @media (width < 56rem) {
   .tools { right: max(calc((100% - 39rem)/2), .9rem); top: 1.1rem; }
   .time { display: none; }
-  .tools button { width: 2.75rem; height: 2.75rem; }
+  .tools > button { width: 2.75rem; height: 2.75rem; }
 }
