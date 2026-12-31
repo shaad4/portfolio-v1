@@ -94,6 +94,8 @@ html[data-startup="pending"]::after {
   z-index: 21;
   background: var(--bg-body);
 }
+/* Keep the same snowfall in motion above the opening and across the handoff. */
+html.winter:is([data-startup="playing"], [data-startup="skipping"]) [data-winter-snow] { z-index: 21; }
 html[data-startup] [data-pixel-avatar] * { animation-play-state: paused; }
 ::selection { background: #76adfa48; }
 button { cursor: pointer; }

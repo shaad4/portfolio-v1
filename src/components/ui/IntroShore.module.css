@@ -1,0 +1,190 @@
+.scene {
+  --shore: #3b4148;
+  --mist: #66707b;
+  --line: #788d9b;
+  --step: calc(var(--portrait) / 26);
+  position: absolute;
+  width: min(100%, calc(var(--portrait) * 2.6));
+  height: 100%;
+  left: 50%;
+  translate: -50%;
+  bottom: 0;
+  color: var(--shore);
+  fill: currentColor;
+  pointer-events: none;
+  animation: dissolve 800ms cubic-bezier(.65, 0, .35, 1) var(--exit) forwards;
+}
+
+:global(.dark) .scene {
+  --shore: #c5cbd1;
+  --mist: #bac5d3;
+  --line: #87929e;
+}
+:global(.blueprint) .scene {
+  --shore: #25597e;
+  --mist: #4581aa;
+  --line: var(--blue-ink);
+}
+:global(.winter) .scene {
+  --shore: #6085a3;
+  --mist: #8bb6d2;
+  --line: #8aaec4;
+}
+
+.light { fill: var(--bg-body); }
+.flag { fill: var(--blue-ink); }
+
+/* A faint drawing plane behind the selection boxes, aligned to the avatar's
+   own 26-unit grid. The corners mark the paper's registration points. */
+.guides {
+  --rule: color-mix(in srgb, var(--line) 17%, transparent);
+  position: absolute;
+  width: calc(var(--step) * 30);
+  aspect-ratio: 30 / 28;
+  left: 50%;
+  bottom: var(--water);
+  translate: -50%;
+  background:
+    linear-gradient(to right, var(--rule) 1px, transparent 1px) 0 0 / var(--step) var(--step),
+    linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / var(--step) var(--step);
+  mask-image: radial-gradient(ellipse, #000 40%, transparent 72%);
+  animation: draft 600ms ease-out both;
+}
+.registration {
+  --cross: linear-gradient(var(--line) 0 0);
+  position: absolute;
+  bottom: var(--water);
+  height: calc(var(--step) * 28);
+  width: calc(var(--step) * 30);
+  left: 50%;
+  translate: -50%;
+  background:
+    var(--cross) 0 5px / 11px 1px, var(--cross) 5px 0 / 1px 11px,
+    var(--cross) 100% 5px / 11px 1px, var(--cross) right 5px top 0 / 1px 11px;
+  background-repeat: no-repeat;
+  animation: register 2.3s both;
+}
+/* In Blue, leave the construction marks on the drawing until the ink wipe. */
+:global(.blueprint) .guides {
+  mask-image: radial-gradient(ellipse, black 55%, transparent 86%);
+}
+:global(.blueprint) .registration {
+  animation: rise 460ms var(--ease) backwards;
+  opacity: .65;
+}
+:global(.blueprint) .registration::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  opacity: .5;
+  border: 1px dashed var(--line);
+  border-bottom: none;
+}
+.horizon {
+  position: absolute;
+  color: var(--line);
+  height: 1px;
+  background: currentColor;
+  mask-image: linear-gradient(90deg, transparent, black 12% 88%, transparent);
+  left: 0;
+  bottom: var(--water);
+  width: 100%;
+  animation: draw 800ms var(--ease) 1.3s backwards;
+}
+.ripples {
+  width: 100%;
+  left: 0;
+  top: calc(100% - var(--water));
+  color: var(--line);
+  opacity: .65;
+  animation: ripple 1.6s ease-out 1.7s both;
+}
+
+.scene svg { position: absolute; overflow: visible; }
+.palms {
+  width: 23%;
+  left: 5%;
+  bottom: var(--water);
+  transform-origin: bottom;
+  animation: grow 680ms var(--ease) 1.55s backwards;
+}
+.crown { animation: spread 500ms var(--spring) 1.78s backwards; }
+
+.hills {
+  width: 39%;
+  right: 4%;
+  bottom: var(--water);
+  color: var(--mist);
+  transform-origin: bottom;
+  animation: rise 850ms var(--ease) 1.32s backwards;
+}
+.ridge { fill: color-mix(in srgb, var(--mist) 13%, var(--bg-body)); }
+.sun { opacity: .3; animation: rise 810ms var(--ease) 1.55s backwards; }
+
+.birds {
+  width: 10%;
+  bottom: calc(var(--water) + var(--portrait) * .47);
+  right: 13%;
+  animation: soar 1.85s ease-out 1.46s both;
+}
+
+.birds use {
+  transform-origin: 7px 5px;
+  animation: flap 890ms step-end infinite;
+}
+.birds g:nth-of-type(2) use { animation-delay: -270ms; }
+.birds g:nth-of-type(3) use { animation-delay: -610ms; }
+
+.boat {
+  width: 12.5%;
+  right: 12%;
+  bottom: calc(var(--water) - var(--lagoon) * .77);
+  animation: sail 1.8s linear 1.6s both;
+}
+.bob { animation: float 680ms ease-in-out infinite alternate; }
+
+@media (width < 840px) and (max-aspect-ratio: 6/5) {
+  .palms { left: 1%; width: 24%; }
+  .hills { right: 1%; width: 39%; }
+  .sun { translate: 17% -15%; }
+  .boat { width: 24%; bottom: calc(var(--water) - var(--lagoon) * .86); right: 10%; }
+  .birds { right: 8%; bottom: calc(var(--water) + var(--portrait) * 1.16); width: 17%; }
+}
+@keyframes draft { from { opacity: 0; clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+@keyframes draw { from { transform: scaleX(0); } }
+@keyframes grow { from { opacity: 0; transform: scaleY(.05); } }
+@keyframes spread { from { transform: scale(.02); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8%); } }
+@keyframes sail {
+  0% { opacity: 0; transform: translateX(-42%); }
+  20% { opacity: 1; }
+  100% { transform: translateX(24%); }
+}
+@keyframes flap {
+  35%, 84% { transform: scaleY(.5); }
+  50% { transform: scaleY(-.75); }
+}
+@keyframes float { to { transform: translateY(-1px); } }
+@keyframes soar {
+  0% { opacity: 0; transform: translate(-24%, 66%); }
+  20% { opacity: .84; }
+  100% { opacity: .84; transform: translate(34%, -12%); }
+}
+@keyframes ripple {
+  from { opacity: 0; transform: scaleX(.85); }
+  to { transform: translateX(3px); }
+}
+@keyframes register {
+  0%, 100% { opacity: 0; }
+  24%, 78% { opacity: .65; }
+}
+/* Follow the portrait's right-to-left wipe with a soft trailing edge. */
+@keyframes dissolve {
+  from, to {
+    mask-image: linear-gradient(90deg, black 42%, transparent 58%);
+    mask-size: 250% 100%;
+    mask-repeat: no-repeat;
+  }
+  from { mask-position: left; }
+  to { mask-position: right; opacity: 0; }
+}

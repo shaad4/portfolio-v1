@@ -116,5 +116,5 @@ export function WinterSnow() {
     };
   }, []);
 
-  return <canvas ref={canvas} aria-hidden="true" className="pointer-events-none fixed inset-0 z-1 size-full mix-blend-multiply" />;
+  return <canvas data-winter-snow="" ref={canvas} aria-hidden="true" className="pointer-events-none fixed inset-0 z-1 size-full mix-blend-multiply" />;
 }

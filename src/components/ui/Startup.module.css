@@ -1,4 +1,6 @@
 .stage {
+  --lagoon: calc(var(--portrait, 0px) * .24);
+  --water: var(--lagoon);
   position: fixed;
   inset: 0;
   z-index: 20;
@@ -11,3 +13,16 @@
 
 /* Skip painting the covered page. Keep its layout and tab stops available. */
 :global(html:is([data-startup=pending], [data-startup=playing]) #top) > :not(.stage) { opacity: 0; }
+
+.portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% - var(--water));
+  z-index: 1;
+}
+
+/* Leave breathing room below the waterline on tall phones. */
+@media (orientation: portrait) {
+  .stage { --water: max(var(--lagoon), (100svh - var(--portrait, 0px)) * .44); }
+}
