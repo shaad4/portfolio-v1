@@ -1,0 +1,13 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  background: var(--bg-body);
+  user-select: none;
+}
+
+:global(html:not([data-startup])) .stage { display: none; }
+
+/* Skip painting the covered page. Keep its layout and tab stops available. */
+:global(html:is([data-startup=pending], [data-startup=playing]) #top) > :not(.stage) { opacity: 0; }

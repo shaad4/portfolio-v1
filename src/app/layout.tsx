@@ -23,6 +23,26 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title, description, images: ['/kerala.webp'] },
 };
 
+// Cover the first paint only on a fresh home visit. The portfolio remains
+// usable if JS is off, a chunk never loads, or rendering stalls.
+const startup = `(() => {
+  if (location.pathname !== '/' || location.hash ||
+      !matchMedia('(prefers-reduced-motion: no-preference)').matches ||
+      performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return;
+  const root = document.documentElement;
+  root.dataset.startup = 'pending';
+  const skip = () => {
+    if (root.dataset.startup === 'pending') delete root.dataset.startup;
+  };
+  const events = ['pointerdown', 'keydown', 'wheel', 'focusin'];
+  events.forEach(type => addEventListener(type, skip, { passive: true }));
+  setTimeout(() => {
+    events.forEach(type => removeEventListener(type, skip));
+    skip();
+  }, 2000);
+  setTimeout(() => delete root.dataset.startup, 6500);
+})();`;
+
 export default function RootLayout({
   children,
   preview,
@@ -32,8 +52,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: startup }} /></head>
       <body>
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+        <ThemeProvider>
           <TouchFeedback />
           {children}
           {preview}

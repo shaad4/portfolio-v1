@@ -6,7 +6,7 @@ import styles from './page.module.css';
 
 export default function LoadingPortfolio() {
   return (
-    <div className={styles.portfolio} role="status">
+    <div data-route-skeleton="" className={styles.portfolio} role="status">
       <span className="sr-only">Loading portfolio</span>
       <div aria-hidden="true" className="relative">
         <div className={avatar.avatar}>

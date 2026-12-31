@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: WorkPageProps): Promise<Metad
 export default async function WorkPage({ params }: WorkPageProps) {
   const project = getProject((await params).slug);
   return (
-    <div className="mx-auto max-w-2xl px-3 pt-3 pb-10 sm:pt-8">
+    <div data-route-content="" className="mx-auto max-w-2xl px-3 pt-3 pb-10 sm:pt-8">
       <nav aria-label="Portfolio" className="mb-4 flex items-center justify-between px-2 text-sm font-medium">
         <Link href={project.listOnly ? '/' : `/#project-${project.id}`} className="flex min-h-11 items-center gap-2 hover:underline">
           <ArrowLeft size={16} /> {portfolioData.name}

@@ -107,7 +107,7 @@ export function Cover({ id, compact }: { id: Project['id']; compact: boolean }) 
     <div className={`${styles.cover} ${styles[id]}`} aria-hidden="true">
       {photo && (
         <SkeletonImage className={styles.photo} src={photo} alt="" fill sizes={sizes}
-          loading={!compact && (id === 'relay' || id === 'groven') ? 'eager' : 'lazy'} />
+          loading={compact ? 'lazy' : 'eager'} />
       )}
       {id === 'relay' && (
         <span className={styles.relayLogo}>

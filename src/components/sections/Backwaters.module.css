@@ -6,7 +6,8 @@
 }
 
 /* Start with the page theme. The local toggle changes only this landscape. */
-.footer[data-inverted=true], :global(.dark) .footer[data-inverted=false] {
+:global(html:not(.dark)) .footer[data-inverted=true],
+:global(.dark) .footer[data-inverted=false] {
   --day: none;
   --night: flex;
   --dusk: 1;

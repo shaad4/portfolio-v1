@@ -14,19 +14,19 @@ export function Hero({ onStack }: { onStack: () => void }) {
   return (
     <header className={styles.profile}>
       <AvatarFacts />
-      <h1>{name}</h1>
-      <button type="button" className={styles.role} onClick={onStack} title="Explore my stack">
+      <h1 data-blueprint="">{name}</h1>
+      <button type="button" data-blueprint="" className={styles.role} onClick={onStack} title="Explore my stack">
         {title}
       </button>
       <div className={styles.intro}>
-        <p>
+        <p data-blueprint="">
           <span className={styles.available}>Open to work</span>
           <span className={styles.full}>I build web interfaces and AI agents from{' '}</span>
           <span className={styles.place} data-pressable>Kerala, India
             <span aria-hidden="true"><SkeletonImage src="/kerala.webp" width={196} height={98} sizes="192px" alt="" /></span>
           </span><span className={styles.full}>.</span>
         </p>
-        <p className={styles.full}>
+        <p data-blueprint="" className={styles.full}>
           I built <Link scroll={false} href="/work/relay">
             Relay<span className={styles.relay} aria-hidden><SkeletonImage src="/relay-icon.png" width={48} height={44} alt="" /></span>
           </Link> so people can review AI actions before they run, and{' '}
@@ -35,7 +35,7 @@ export function Hero({ onStack }: { onStack: () => void }) {
           </Link> to keep client projects in one place.
         </p>
       </div>
-      <nav className={styles.actions} aria-label="Contact and profiles">
+      <nav data-blueprint="" className={styles.actions} aria-label="Contact and profiles">
         <div className={styles.invite}>
           <a href="#connect" aria-haspopup="dialog">
             <svg className={styles.envelope} viewBox="0 0 24 24" width="19" height="19" fill="none"
