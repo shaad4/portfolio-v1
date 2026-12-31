@@ -122,3 +122,13 @@
   .picker { margin-inline: 4px; }
   .trigger::before { content: ''; position: absolute; inset: -4px; }
 }
+
+:global(html[data-theme-reveal]) .ring span::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bg-body);
+  border-radius: 50%;
+  animation: uncover .6s cubic-bezier(.65, 0, .35, 1) both;
+}
+@keyframes uncover { to { translate: 105%; } }

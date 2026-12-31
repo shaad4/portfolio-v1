@@ -122,3 +122,20 @@ html:has(dialog[open]) { overflow: hidden; }
     transition-delay: 0s !important;
   }
 }
+
+/* Only this theme change owns the root snapshots. Keep the previous palette
+   solid behind the expanding circle, with no browser crossfade. */
+html[data-theme-reveal]::view-transition { pointer-events: none; }
+html[data-theme-reveal]::view-transition-old(root),
+html[data-theme-reveal]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-theme-reveal]::view-transition-new(root) {
+  z-index: 1;
+  animation: reveal-theme 600ms cubic-bezier(.76, .32, .29, .99) both;
+}
+@keyframes reveal-theme {
+  from { clip-path: circle(0 at var(--wipe-center)); }
+  to { clip-path: circle(var(--wipe-radius) at var(--wipe-center)); }
+}

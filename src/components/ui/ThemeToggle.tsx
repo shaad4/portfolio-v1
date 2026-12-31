@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { flushSync } from 'react-dom';
 import { Check, Snowflake } from 'lucide-react';
 import { themes, usePortfolioTheme } from '@/providers/ThemeProvider';
 import styles from './ThemeToggle.module.css';
@@ -13,6 +14,7 @@ export function ThemeToggle() {
   const [open, setOpen] = useState(false);
   const picker = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const reveal = useRef<ViewTransition | null>(null);
   const touch = useRef(false);
   const leaveTimer = useRef<number>(undefined);
   const groupId = useId();
@@ -38,9 +40,43 @@ export function ThemeToggle() {
     };
   }, [open]);
 
-  function choose(theme: Theme) {
+  function finishReveal() {
+    const root = document.documentElement;
+    root.removeAttribute('data-theme-reveal');
+    root.style.removeProperty('--wipe-center');
+    root.style.removeProperty('--wipe-radius');
+    reveal.current = null;
+  }
+
+  function choose(theme: Theme, origin: HTMLButtonElement) {
+    if (reveal.current) {
+      reveal.current.skipTransition();
+      finishReveal();
+    }
     if (theme === current) return;
-    setTheme(theme.id);
+    const root = document.documentElement;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (theme.id === 'blueprint' || reduced || !document.startViewTransition) {
+      setTheme(theme.id);
+      return;
+    }
+
+    // The wipe begins at the actual control, including when a swatch is used.
+    const rect = origin.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.style.setProperty('--wipe-center', `${x}px ${y}px`);
+    root.style.setProperty('--wipe-radius', `${radius}px`);
+    root.setAttribute('data-theme-reveal', '');
+    const transition = document.startViewTransition(() => {
+      // An interrupted transition still calls its update callback.
+      if (reveal.current === transition) flushSync(() => setTheme(theme.id));
+    });
+    reveal.current = transition;
+    void transition.finished.then(() => {
+      if (reveal.current === transition) finishReveal();
+    });
   }
 
   function navigate(event: KeyboardEvent<HTMLDivElement>) {
@@ -58,7 +94,7 @@ export function ThemeToggle() {
     const target = (positions[event.key] + themes.length) % themes.length;
     const button = picker.current!.querySelectorAll<HTMLButtonElement>('[role=radio]')[target];
     button.focus({ preventScroll: true });
-    choose(themes[target]);
+    choose(themes[target], button);
   }
 
   return (
@@ -82,7 +118,7 @@ export function ThemeToggle() {
         onPointerDown={event => { touch.current = event.pointerType !== 'mouse'; }}
         onClick={event => {
           if (touch.current && event.detail) setOpen(value => !value);
-          else choose(next);
+          else choose(next, event.currentTarget);
         }}>
         <span className={styles.ring} aria-hidden="true"><span /></span>
         <Snowflake className={styles.flake} size={20} aria-hidden="true" />
@@ -92,7 +128,7 @@ export function ThemeToggle() {
           <button key={theme.id} type="button" role="radio" aria-label={theme.label}
             aria-checked={current === theme} tabIndex={current === theme ? 0 : -1}
             className={styles.option} data-color={theme.id}
-            onClick={() => choose(theme)}>
+            onClick={event => choose(theme, event.currentTarget)}>
             <span className={styles.swatch} aria-hidden="true">
               {theme.id === 'winter' ? <Snowflake size={16} /> : current === theme && <Check size={14} strokeWidth={2.5} />}
             </span>
