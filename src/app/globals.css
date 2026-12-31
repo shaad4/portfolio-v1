@@ -75,6 +75,8 @@ a, button, summary { touch-action: manipulation; }
   }
 }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* Keep native focus and text editing intact when a touch opens or closes a dialog. */
+html[data-touch-input] :focus:not(input, textarea, select, [contenteditable]) { outline: none; }
 :where(a, button) svg { flex: none; }
 a svg.lucide-arrow-up-right { transition: transform .32s var(--spring); }
 a[data-pressed] svg.lucide-arrow-up-right { transform: translate(1.5px,-1.5px); }
