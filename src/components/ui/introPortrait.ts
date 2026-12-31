@@ -135,7 +135,7 @@ export function createPortrait(canvas: HTMLCanvasElement, avatar: SVGSVGElement,
 
   let holding = false;
   return (time: number) => {
-    // The garden continues opening while the finished print holds still.
+    // The boat continues moving while the finished print holds still.
     if (holding && time < exitAt) return;
     holding = time >= 2050;
     ctx.clearRect(-left, -top, width, height);

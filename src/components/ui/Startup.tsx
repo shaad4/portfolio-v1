@@ -1,8 +1,8 @@
 'use client';
 
-import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { revealHome } from './introInk';
-import { IntroGarden } from './IntroGarden';
+import { IntroShore } from './IntroShore';
 import { createPortrait, duration, exitAt } from './introPortrait';
 import styles from './Startup.module.css';
 
@@ -12,7 +12,7 @@ export function Startup() {
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const root = document.documentElement;
     if (root.dataset.startup !== 'pending') return;
     const screen = stage.current!;
@@ -59,7 +59,7 @@ export function Startup() {
     function begin() {
       const avatar = document.querySelector<SVGSVGElement>('#top [data-pixel-avatar]');
       if (!avatar || !root.dataset.startup || location.hash || scrollY || reduced.matches) return finish();
-      const size = Math.min(460, screen.clientHeight * .62, screen.clientWidth * .86);
+      const size = Math.min(460, screen.clientHeight * .62, screen.clientWidth * .74);
       screen.style.setProperty('--portrait', size + 'px');
       const draw = createPortrait(canvas.current!, avatar, size);
       if (!draw) return finish();
@@ -90,8 +90,8 @@ export function Startup() {
   return (
     <>
       <div className={styles.stage} ref={stage} aria-hidden="true" style={{ '--exit': exitAt + 'ms' } as CSSProperties}>
-        <canvas ref={canvas} className="absolute inset-0 size-full" />
-        {phase === 'drawing' && <IntroGarden />}
+        <canvas ref={canvas} className={styles.portrait} />
+        {phase === 'drawing' && <IntroShore />}
       </div>
       {phase === 'drawing' && <div ref={ink} aria-hidden="true" className="pointer-events-none fixed inset-0 z-10 select-none" />}
     </>
