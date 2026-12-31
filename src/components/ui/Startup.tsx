@@ -59,7 +59,7 @@ export function Startup() {
     function begin() {
       const avatar = document.querySelector<SVGSVGElement>('#top [data-pixel-avatar]');
       if (!avatar || !root.dataset.startup || location.hash || scrollY || reduced.matches) return finish();
-      const size = Math.min(460, screen.clientHeight * .62, screen.clientWidth * .74);
+      const size = Math.min(460, screen.clientHeight * .62, screen.clientWidth * .66);
       screen.style.setProperty('--portrait', size + 'px');
       const draw = createPortrait(canvas.current!, avatar, size);
       if (!draw) return finish();
