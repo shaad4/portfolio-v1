@@ -69,7 +69,7 @@ export default function Home() {
   }
 
   return (
-    <div id="top">
+    <div data-route-content="" id="top">
       <Link prefetch={false} className="skip-link" href="#projects">Skip to selected work</Link>
       <Startup />
       <Tools />

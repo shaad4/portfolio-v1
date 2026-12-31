@@ -53,6 +53,13 @@ html.blueprint {
   --skeleton-highlight: color-mix(in srgb, var(--text-main) 3%, var(--bg-body));
 }
 @layer base {
+  /* Without scripts React cannot swap a streamed page for its skeleton.
+     Only expose the completed route, never hidden dialogs or popovers. */
+  @media (scripting: none) {
+    body > [hidden]:has(> [data-route-content]) { display: block !important; }
+    body:has([data-route-content]) > [data-route-skeleton] { display: none !important; }
+  }
+
   .skeleton {
     display: block;
     border-radius: .35rem;
