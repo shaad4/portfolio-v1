@@ -68,9 +68,12 @@ export function IntroShore() {
       <div className={styles.horizon} />
       <Palms />
       <svg className={styles.birds} viewBox="0 0 60 24" shapeRendering="crispEdges">
-        <path id="shore-bird" className={styles.wings} d="M0 0h4v1h2v2h2V1h2V0h4v2h-3v1H9v2H5V3H3V2H0Z" />
-        <use href="#shore-bird" transform="translate(24 14) scale(.8)" />
-        <use href="#shore-bird" transform="translate(46 4) scale(.6)" />
+        <defs>
+          <path id="shore-bird" d="M0 0h4v1h2v2h2V1h2V0h4v2h-3v1H9v2H5V3H3V2H0Z" />
+        </defs>
+        <g><use href="#shore-bird" /></g>
+        <g transform="translate(24 14) scale(.8)"><use href="#shore-bird" /></g>
+        <g transform="translate(46 4) scale(.6)"><use href="#shore-bird" /></g>
       </svg>
       <svg className={styles.ripples} viewBox="0 0 400 22" fill="none" stroke="currentColor" strokeWidth=".8" strokeLinecap="square">
         <path d="M22 1h23m5 0h53m8 0h8m11 0h83m5 0h27m21 0h44m40 0h35" opacity=".52" />
