@@ -1,0 +1,29 @@
+.guides {
+  position: absolute;
+  left: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  color: var(--text-main);
+  animation: fade .5s var(--ease) 1.7s forwards;
+}
+.guides line { stroke-opacity: .28; }
+.row { animation: extend-x .6s var(--ease) both; }
+.column { animation: extend-y .65s var(--ease) both; }
+.guides rect {
+  stroke-opacity: .45;
+  animation: trace .45s var(--ease) both;
+}
+@keyframes extend-x {
+  from { clip-path: inset(-2px 50%); }
+  to { clip-path: inset(-2px 0); }
+}
+@keyframes extend-y {
+  from { clip-path: inset(50% -2px); }
+  to { clip-path: inset(0 -2px); }
+}
+@keyframes trace {
+  from { clip-path: inset(-2px -2px -2px 100%); }
+  to { clip-path: inset(-2px); }
+}
+@keyframes fade { to { opacity: 0; } }

@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { Check, Snowflake } from 'lucide-react';
 import { themes, usePortfolioTheme } from '@/providers/ThemeProvider';
+import { Blueprint, measureBlueprint } from './Blueprint';
 import styles from './ThemeToggle.module.css';
 
 type Theme = (typeof themes)[number];
@@ -12,6 +13,8 @@ export function ThemeToggle() {
   const { current, setTheme } = usePortfolioTheme();
   const next = themes[(themes.indexOf(current) + 1) % themes.length];
   const [open, setOpen] = useState(false);
+  const [plan, setPlan] = useState<ReturnType<typeof measureBlueprint> | null>(null);
+  const clearPlan = useCallback(() => setPlan(null), []);
   const picker = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const reveal = useRef<ViewTransition | null>(null);
@@ -56,6 +59,7 @@ export function ThemeToggle() {
     if (theme === current) return;
     const root = document.documentElement;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setPlan(theme.id === 'blueprint' && !reduced ? measureBlueprint() : null);
     if (theme.id === 'blueprint' || reduced || !document.startViewTransition) {
       setTheme(theme.id);
       return;
@@ -113,6 +117,7 @@ export function ThemeToggle() {
       onFocus={event => {
         if (!document.documentElement.hasAttribute('data-touch-input') && event.target.matches(':focus-visible')) setOpen(true);
       }}>
+      {plan && current.id === 'blueprint' && <Blueprint plan={plan} onFinish={clearPlan} />}
       <button ref={trigger} type="button" className={styles.trigger} aria-controls={groupId} aria-expanded={open}
         aria-label={`Switch to ${next.id} theme`}
         onPointerDown={event => { touch.current = event.pointerType !== 'mouse'; }}

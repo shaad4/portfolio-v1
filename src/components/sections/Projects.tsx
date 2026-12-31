@@ -11,7 +11,7 @@ export function Projects({ list = false, onAbout }: { list?: boolean; onAbout?: 
   return (
     <section aria-label="Selected work" className={list ? styles.list : styles.gallery}>
       {visible.map(({ id, title, highlight, category, liveUrl, githubUrl }) => (
-        <article id={`project-${id}`} className={styles.project} key={id}>
+        <article data-blueprint="card" id={`project-${id}`} className={styles.project} key={id}>
           <Link className={styles.open} href={`/work/${id}`} scroll={false}>
             <div className={styles.cover}><Cover id={id} compact={list} /></div>
             <div className={styles.caption}>
@@ -29,7 +29,7 @@ export function Projects({ list = false, onAbout }: { list?: boolean; onAbout?: 
         </article>
       ))}
       {!list && onAbout && (
-        <button type="button" onClick={onAbout} className={styles.postcard}>
+        <button type="button" data-blueprint="card" onClick={onAbout} className={styles.postcard}>
           <span className={styles.photo}>
             <SkeletonImage src="/kerala.webp" alt="" width={1152} height={576} sizes="192px" />
             <span>Kerala, India</span>
