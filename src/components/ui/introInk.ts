@@ -24,6 +24,9 @@ export function revealHome(layer: HTMLElement) {
   const blocks = document.querySelectorAll<HTMLElement>('#top header [data-blueprint], #projects [role=tablist]');
   const cards = document.querySelectorAll<HTMLElement>('#panel [data-blueprint=card], #github-graph, #top footer');
   const dark = document.documentElement.classList.contains('dark');
+  const page = getComputedStyle(document.body);
+  const pink = dark ? '#f08fc0' : '#d0458f';
+  const blue = dark ? '#6fb1ff' : '#1d5fd1';
   const words = Array.from(blocks).flatMap(block => [...visibleWords(block)]);
   const animations: Animation[] = [];
 
@@ -36,16 +39,18 @@ export function revealHome(layer: HTMLElement) {
     baseline = box.bottom;
     const delay = 42 * line + 220 * box.left / innerWidth;
     settled = Math.max(settled, delay + 620);
+    // The mobile contact button has inverse text. The ink layer underneath
+    // it is still the page color until the button itself fades in.
+    const color = style.color === page.backgroundColor ? page.color : style.color;
     const span = document.createElement('span');
     span.textContent = text;
     Object.assign(span.style, {
       position: 'absolute', left: box.left + 'px', top: box.top + 'px', whiteSpace: 'pre',
       fontFamily: style.fontFamily, fontSize: style.fontSize, fontWeight: style.fontWeight,
-      letterSpacing: style.letterSpacing, lineHeight: box.height + 'px', color: style.color,
+      letterSpacing: style.letterSpacing, lineHeight: box.height + 'px', color,
     });
     fragment.append(span);
     const timing = { delay, duration: 620, fill: 'backwards' } as const;
-    const pink = dark ? '#f08fc0' : '#d0458f';
     animations.push(
       span.animate([
         { opacity: 0, transform: 'translateY(3px)', filter: 'blur(7px)' },
@@ -53,7 +58,7 @@ export function revealHome(layer: HTMLElement) {
       ], { ...timing, easing: ease }),
       span.animate([
         { color: pink }, { color: pink, offset: .14 },
-        { color: dark ? '#6fb1ff' : '#1d5fd1', offset: .4 }, { color: style.color },
+        { color: blue, offset: .4 }, { color },
       ], timing),
     );
   }
