@@ -39,9 +39,9 @@ export function Startup() {
     }
 
     function write() {
-      if (root.dataset.startup !== 'playing' || document.fonts.status === 'loading') return finish();
+      if (!ink.current || root.dataset.startup !== 'playing' || document.fonts.status === 'loading') return finish();
       delete root.dataset.startup;
-      animations = revealHome(ink.current!);
+      animations = revealHome(ink.current);
       void Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
         if (!controller.signal.aborted) finish();
       });
@@ -51,6 +51,7 @@ export function Startup() {
       if (animations.length) return finish();
       if (skip) return;
       cancelAnimationFrame(frame);
+      root.dataset.startup = 'skipping';
       skip = screen.animate({ opacity: [1, 0] }, { duration: 180, easing: 'ease-out' });
       skip.onfinish = finish;
     }
@@ -81,7 +82,7 @@ export function Startup() {
     frame = requestAnimationFrame(begin);
     return () => {
       dispose();
-      if (root.dataset.startup === 'playing') delete root.dataset.startup;
+      if (root.dataset.startup !== 'pending') delete root.dataset.startup;
     };
   }, []);
 
@@ -92,7 +93,7 @@ export function Startup() {
         <canvas ref={canvas} className="absolute inset-0 size-full" />
         {phase === 'drawing' && <IntroGarden />}
       </div>
-      <div ref={ink} aria-hidden="true" className="pointer-events-none fixed inset-0 z-10 select-none" />
+      {phase === 'drawing' && <div ref={ink} aria-hidden="true" className="pointer-events-none fixed inset-0 z-10 select-none" />}
     </>
   );
 }

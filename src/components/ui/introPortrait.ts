@@ -20,7 +20,8 @@ function layer(size: number) {
 function proofs(avatar: SVGSVGElement, side: number, paper: string, ink: string, blue: string) {
   const sketch = layer(side);
   const print = layer(side);
-  const unit = side / avatar.viewBox.baseVal.width;
+  const pixels = avatar.viewBox.baseVal.width;
+  const unit = side / pixels;
   for (const brush of [print, sketch]) brush.scale(unit, unit);
   sketch.strokeStyle = blue;
   sketch.lineWidth = .054;
@@ -40,20 +41,21 @@ function proofs(avatar: SVGSVGElement, side: number, paper: string, ink: string,
   // Fine drafting grid in the first pass, a two-tone halftone in the second.
   sketch.globalCompositeOperation = 'source-atop';
   sketch.globalAlpha = .23;
-  for (let i = 0; i <= 26; i++) {
-    sketch.strokeRect(i, 0, 0, 26);
-    sketch.strokeRect(0, i, 26, 0);
+  for (let i = 0; i <= pixels; i++) {
+    sketch.strokeRect(i, 0, 0, pixels);
+    sketch.strokeRect(0, i, pixels, 0);
+  }
+  const tile = layer(16);
+  for (const n of [4, 12]) {
+    tile.fillStyle = n === 4 ? '#ffffff1c' : '#00000025';
+    tile.beginPath();
+    tile.arc(n, n, 3, 0, 2 * Math.PI);
+    tile.fill();
   }
   print.globalCompositeOperation = 'source-atop';
-  for (let y = 0; y < 26; y += .25) {
-    print.fillStyle = y % .5 ? '#ffffff1c' : '#00000025';
-    print.beginPath();
-    for (let x = y % .5; x < 26; x += .5) {
-      print.moveTo(x + .09, y);
-      print.arc(x, y, .09, 0, 2 * Math.PI);
-    }
-    print.fill();
-  }
+  print.scale(1 / 32, 1 / 32);
+  print.fillStyle = print.createPattern(tile.canvas, 'repeat')!;
+  print.fillRect(0, 0, pixels * 32, pixels * 32);
   return { sketch: sketch.canvas, print: print.canvas };
 }
 
@@ -115,7 +117,7 @@ export function createPortrait(canvas: HTMLCanvasElement, avatar: SVGSVGElement,
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const { clientWidth: width, clientHeight: height } = canvas;
-  const dpr = Math.min(devicePixelRatio, 2);
+  const dpr = Math.min(devicePixelRatio, 2, Math.sqrt(4_500_000 / (width * height)));
   canvas.width = width * dpr;
   canvas.height = height * dpr;
   const style = getComputedStyle(document.body);
@@ -131,7 +133,11 @@ export function createPortrait(canvas: HTMLCanvasElement, avatar: SVGSVGElement,
   ctx.font = '10px ' + style.fontFamily;
   const starts = [[-left - 24, -top - 24], [size + left + 24, .62 * size], [-left - 24, size + 24]];
 
+  let holding = false;
   return (time: number) => {
+    // The garden continues opening while the finished print holds still.
+    if (holding && time < exitAt) return;
+    holding = time >= 2050;
     ctx.clearRect(-left, -top, width, height);
     ctx.save();
     if (time >= exitAt) {
