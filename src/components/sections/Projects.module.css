@@ -49,7 +49,12 @@
 .caption p { color: var(--secondary); }
 .gallery .caption p { font-size: .75rem; }
 .arrow, .invite svg { margin-left: auto; }
-.gallery .open:is([data-pressed], :focus-visible), .postcard:is([data-pressed], :focus-visible) { --label-opacity: 1; --label-shift: 0px; }
+.gallery .open[data-pressed], .postcard[data-pressed],
+:global(html:not([data-touch-input])) .gallery .open:focus-visible,
+:global(html:not([data-touch-input])) .postcard:focus-visible {
+  --label-opacity: 1;
+  --label-shift: 0px;
+}
 @media (hover: hover) {
   .postcard:hover .photo { rotate: -2deg; translate: 0 -4%; }
   .postcard:hover .postmark { rotate: 28deg; }

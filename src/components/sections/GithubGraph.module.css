@@ -174,7 +174,7 @@
   cursor: crosshair;
   touch-action: pan-y;
 }
-.plot:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: .35rem; }
+:global(html:not([data-touch-input])) .plot:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: .35rem; }
 .pin {
   position: absolute;
   width: .55rem;
