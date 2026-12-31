@@ -77,9 +77,21 @@ export function ThemeToggle() {
       // An interrupted transition still calls its update callback.
       if (reveal.current === transition) flushSync(() => setTheme(theme.id));
     });
+    // A snapshot can generate a spurious pointerleave even when the mouse
+    // stays over the picker. Only close if it actually moved outside.
     reveal.current = transition;
+    let cursor: PointerEvent | undefined;
+    function track(event: PointerEvent) {
+      if (event.pointerType === 'mouse') cursor = event;
+    }
+    document.addEventListener('pointermove', track);
     void transition.finished.then(() => {
-      if (reveal.current === transition) finishReveal();
+      document.removeEventListener('pointermove', track);
+      if (reveal.current !== transition) return;
+      finishReveal();
+      if (cursor && !picker.current?.contains(document.elementFromPoint(cursor.clientX, cursor.clientY))) {
+        setOpen(false);
+      }
     });
   }
 
@@ -109,7 +121,7 @@ export function ThemeToggle() {
         setOpen(true);
       }}
       onPointerLeave={event => {
-        if (event.pointerType !== 'mouse') return;
+        if (event.pointerType !== 'mouse' || reveal.current) return;
         leaveTimer.current = window.setTimeout(() => {
           if (!picker.current?.querySelector(':focus-visible')) setOpen(false);
         }, 150);
