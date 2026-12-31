@@ -35,7 +35,7 @@ function Hills() {
   return (
     <svg className={styles.hills} viewBox="0 0 160 50" shapeRendering="crispEdges">
       <path className={styles.sun} d="M90 27v-8h2v-4h3v-3h4v-2h8v2h4v3h3v4h2v8h-2v4h-3v3h-4v2h-8v-2h-4v-3h-3v-4Z" />
-      <path opacity=".12" d="M0 50V35h12v-4h9v-4h8v-3h10v-2h7v-3h8v-3h6v-2h6v2h5v2h4v3h6v3h6v2h4v2h7v1h9v-2h5v-3h5v-2h5v-2h6v2h4v3h4v2h5v4h3v3h6v3h4v3h4v3h2v7Z" />
+      <path className={styles.ridge} d="M0 50V35h12v-4h9v-4h8v-3h10v-2h7v-3h8v-3h6v-2h6v2h5v2h4v3h6v3h6v2h4v2h7v1h9v-2h5v-3h5v-2h5v-2h6v2h4v3h4v2h5v4h3v3h6v3h4v3h4v3h2v7Z" />
       <path opacity=".16" d="M0 50V38h13v-3h14v3h10v3h9v-4h8v-3h6v-2h10v-3h9v-2h9v2h8v3h7v2h6v3h9v4h6v-2h7v-3h9v-2h7v3h7v3h6v10Z" />
       <path opacity=".32" d="M0 50v-4h18v-2h16v-2h8v2h12v2h12v2h14v-2h9v-3h12v-2h16v-2h10v2h10v3h7v1h8v3h8v2Z" />
     </svg>
@@ -46,15 +46,13 @@ function Houseboat() {
   return (
     <svg className={styles.boat} viewBox="0 0 72 33" shapeRendering="crispEdges">
       <g className={styles.bob}>
-        <g>
-          {/* Woven roof, open windows and a pennant on the bow. */}
-          <path d="M7 19V9h2V7h2V5h4V4h29v1h5v2h2v2h2v10h-3v-6H9v6Z" />
-          <path d="M10 13h2v6h-2zm7 0h2v6h-2zm7 0h2v6h-2zm7 0h2v6h-2zm7 0h2v6h-2zm7 0h2v6h-2zM58 1h1v18h-1z" />
-          <path className={styles.light} d="M11 10h2V8h3V7h20v1H17v1h-3v2h-3zM39 5h2v1h2v2h2v4h-1V9h-2V7h-3z" />
-          <path className={styles.flag} d="M58 1v4h-5v1h-5V5h2V3h-2V2h5V1Z" />
-          <path d="M0 14h4v2h4v2h52v-1h4v-2h3v-3h4v2h-1v3h-2v2h-3v2h-4v2h-5v1H12v-1H8v-2H5v-2H2v-2H0Z" />
-          <path className={styles.light} d="M11 20h38v1H11z" />
-        </g>
+        {/* Woven roof, open windows and a pennant on the bow. */}
+        <path d="M7 19V9h2V7h2V5h4V4h29v1h5v2h2v2h2v10h-3v-6H9v6Z" />
+        <path d="M10 13h2v6h-2zm7 0h2v6h-2zm7 0h2v6h-2zm7 0h2v6h-2zm7 0h2v6h-2zm7 0h2v6h-2zM58 1h1v18h-1z" />
+        <path className={styles.light} d="M11 10h2V8h3V7h20v1H17v1h-3v2h-3zM39 5h2v1h2v2h2v4h-1V9h-2V7h-3z" />
+        <path className={styles.flag} d="M58 1v4h-5v1h-5V5h2V3h-2V2h5V1Z" />
+        <path d="M0 14h4v2h4v2h52v-1h4v-2h3v-3h4v2h-1v3h-2v2h-3v2h-4v2h-5v1H12v-1H8v-2H5v-2H2v-2H0Z" />
+        <path className={styles.light} d="M11 20h38v1H11z" />
         <path opacity=".42" d="M0 26h24v1H0zm30 0h35v1H30zM9 29h7v1H9zm13 0h32v1H22zm7 3h9v1h-9z" />
       </g>
     </svg>

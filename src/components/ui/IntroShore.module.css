@@ -15,6 +15,22 @@
   animation: dissolve 710ms ease-in var(--exit) forwards;
 }
 
+:global(.dark) .scene {
+  --shore: #c5cbd1;
+  --mist: #bac5d3;
+  --line: #87929e;
+}
+:global(.blueprint) .scene {
+  --shore: #25597e;
+  --mist: #4581aa;
+  --line: var(--blue-ink);
+}
+:global(.winter) .scene {
+  --shore: #6085a3;
+  --mist: #8bb6d2;
+  --line: #8aaec4;
+}
+
 .light { fill: var(--bg-body); }
 .flag { fill: var(--blue-ink); }
 
@@ -47,6 +63,22 @@
     var(--cross) 100% 5px / 11px 1px, var(--cross) right 5px top 0 / 1px 11px;
   background-repeat: no-repeat;
   animation: register 2.3s both;
+}
+/* In Blue, leave the construction marks on the drawing until the ink wipe. */
+:global(.blueprint) .guides {
+  mask-image: radial-gradient(ellipse, black 55%, transparent 86%);
+}
+:global(.blueprint) .registration {
+  animation: rise 460ms var(--ease) backwards;
+  opacity: .65;
+}
+:global(.blueprint) .registration::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  opacity: .5;
+  border: 1px dashed var(--line);
+  border-bottom: none;
 }
 .horizon {
   position: absolute;
@@ -86,6 +118,7 @@
   transform-origin: bottom;
   animation: rise 850ms var(--ease) 1.32s backwards;
 }
+.ridge { fill: color-mix(in srgb, var(--mist) 13%, var(--bg-body)); }
 .sun { opacity: .3; animation: rise 810ms var(--ease) 1.55s backwards; }
 
 .birds {
@@ -93,6 +126,11 @@
   bottom: calc(var(--water) + var(--portrait) * .47);
   right: 13%;
   animation: soar 1.85s ease-out 1.46s both;
+}
+
+.wings {
+  transform-origin: 7px 5px;
+  animation: flap 440ms steps(3) infinite alternate;
 }
 
 .boat {
@@ -104,9 +142,9 @@
 .bob { animation: float 680ms ease-in-out infinite alternate; }
 
 @media (width < 760px) and (orientation: portrait) {
-  .palms { left: 1%; width: 27%; }
-  .hills { right: 0; width: 37%; }
-  .sun { translate: 12% 0; }
+  .palms { left: 1%; width: 24%; }
+  .hills { right: 1%; width: 39%; }
+  .sun { translate: 17% -15%; }
   .boat { width: 24%; bottom: calc(var(--water) - var(--lagoon) * .86); right: 10%; }
   .birds { right: 8%; bottom: calc(var(--water) + var(--portrait) * 1.06); width: 17%; }
 }
@@ -120,6 +158,7 @@
   20% { opacity: 1; }
   100% { transform: translateX(24%); }
 }
+@keyframes flap { to { transform: scaleY(-.48); } }
 @keyframes float { to { transform: translateY(-1px); } }
 @keyframes soar {
   0% { opacity: 0; transform: translate(-24%, 66%); }
