@@ -3,7 +3,7 @@ import styles from './PixelShaad.module.css';
 // Every unit is one pixel. Keep the face and shirt separate so the head can nod.
 export function PixelShaad({ talking }: { talking: boolean }) {
   return (
-    <svg className={styles.portrait} data-talking={talking} width="52" height="52"
+    <svg data-pixel-avatar="" className={styles.portrait} data-talking={talking} width="52" height="52"
       viewBox="0 0 26 26" shapeRendering="crispEdges" aria-hidden="true">
       {/* The open collar */}
       <path fill="#191b2c" d="M8 18h10v1h2v2h3v1h2v2h1v2H0v-2h1v-2h2v-1h3v-2h2z" />
@@ -44,7 +44,7 @@ export function PixelShaad({ talking }: { talking: boolean }) {
         <path fill="#242333" d="M10 6h2V5h2v1h-1v1h-3zM6 8h2v1H6zM20 8h2v2h-1V9h-1z" />
       </g>
       {/* The mobile greeting pivots at the cuff, just outside the shoulder. */}
-      <g className={styles.wave}>
+      <g data-wave="" className={styles.wave}>
         <path fill="#191b2c" d="M23 23h3v-2h2v-2h4v5h-2v2h-7z" />
         <path fill="#688de0" d="M25 24h2v-2h3v1h-1v2h-4z" />
         <path fill="#dae7ff" d="M27 21h2v1h2v1h-2v-1h-2z" />
