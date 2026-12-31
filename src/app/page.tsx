@@ -10,6 +10,7 @@ import { AboutSkeleton, StackSkeleton } from '@/components/sections/TabSkeletons
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { GithubGraph } from '@/components/sections/GithubGraph';
+import { Startup } from '@/components/ui/Startup';
 import { Tools } from '@/components/ui/Tools';
 import styles from './page.module.css';
 
@@ -70,6 +71,7 @@ export default function Home() {
   return (
     <div id="top">
       <Link prefetch={false} className="skip-link" href="#projects">Skip to selected work</Link>
+      <Startup />
       <Tools />
       <Postcard />
       <div className={styles.portfolio}>

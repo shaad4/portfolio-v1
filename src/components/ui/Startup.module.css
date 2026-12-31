@@ -1,0 +1,10 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  background: var(--bg-body);
+  user-select: none;
+}
+
+:global(html:not([data-startup])) .stage { display: none; }

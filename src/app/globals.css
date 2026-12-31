@@ -80,6 +80,14 @@ body {
   font-family: 'Inter Variable', Inter, Arial, sans-serif;
   letter-spacing: -.018em;
 }
+html[data-startup="pending"]::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 21;
+  background: var(--bg-body);
+}
+html[data-startup] [data-pixel-avatar] * { animation-play-state: paused; }
 ::selection { background: #76adfa48; }
 button { cursor: pointer; }
 a, button, summary { touch-action: manipulation; }
